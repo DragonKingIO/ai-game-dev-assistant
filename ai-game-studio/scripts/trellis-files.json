@@ -1,0 +1,68 @@
+[
+  {
+    "path": "dinov2/config.json",
+    "url": "https://huggingface.co/facebook/dinov2-with-registers-large/resolve/e4c89a4e05589de9b3e188688a303d0f3c04d0f3/config.json",
+    "bytes": 1003,
+    "sha256": "03eee42f646659a9480f8911a81fdd81efeedd7ff39083c8e36398068daf72f5"
+  },
+  {
+    "path": "dinov2/model.safetensors",
+    "url": "https://huggingface.co/facebook/dinov2-with-registers-large/resolve/e4c89a4e05589de9b3e188688a303d0f3c04d0f3/model.safetensors",
+    "bytes": 1217539376,
+    "sha256": "edccedab2c4e164e80833096de89a32a6e8d7365870499a066a61dbc8894b42b"
+  },
+  {
+    "path": "ss_dec_conv3d_16l8_fp16.json",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/ss_dec_conv3d_16l8_fp16.json",
+    "bytes": 245,
+    "sha256": "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5"
+  },
+  {
+    "path": "ss_dec_conv3d_16l8_fp16.safetensors",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/ss_dec_conv3d_16l8_fp16.safetensors",
+    "bytes": 147591972,
+    "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+  },
+  {
+    "path": "ss_flow_img_dit_L_16l8_fp16.json",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/ss_flow_img_dit_L_16l8_fp16.json",
+    "bytes": 385,
+    "sha256": "bf69161da7ece9a87394dd4441f0cfa6d4261696a214a8f68388c81fa9a6b5b7"
+  },
+  {
+    "path": "ss_flow_img_dit_L_16l8_fp16.safetensors",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/ss_flow_img_dit_L_16l8_fp16.safetensors",
+    "bytes": 1130770840,
+    "sha256": "96dc6bfd4136fd950af564dd16b4ae533c9ba6af8f26c670646b2a9f2789b1db"
+  },
+  {
+    "path": "pipeline.json",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/pipeline.json",
+    "bytes": 1987,
+    "sha256": "2686b6c9b3b0a100b544d5f9dc7b3ecb15c9d98be9852d68e8731bd8dbe52a42"
+  },
+  {
+    "path": "slat_flow_img_dit_L_64l8p2_fp16.json",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/slat_flow_img_dit_L_64l8p2_fp16.json",
+    "bytes": 442,
+    "sha256": "c0a9bd57227f55cf75ff02562c27bb05c50174f06955f56a79dea2982fd7a8f9"
+  },
+  {
+    "path": "slat_flow_img_dit_L_64l8p2_fp16.safetensors",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/slat_flow_img_dit_L_64l8p2_fp16.safetensors",
+    "bytes": 1203755136,
+    "sha256": "693fb2a58ad497bd222007301eeec49d14d60f8c12d2f2f00c221fa747b4c66c"
+  },
+  {
+    "path": "slat_dec_mesh_swin8_B_64l8m256c_fp16.json",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/slat_dec_mesh_swin8_B_64l8m256c_fp16.json",
+    "bytes": 372,
+    "sha256": "293900795cb69cc972d1a20a4940ee12f7e007952c2ae92d128dda91b96ac317"
+  },
+  {
+    "path": "slat_dec_mesh_swin8_B_64l8m256c_fp16.safetensors",
+    "url": "https://huggingface.co/microsoft/TRELLIS-image-large/resolve/25e0d31ffbebe4b5a97464dd851910efc3002d96/ckpts/slat_dec_mesh_swin8_B_64l8m256c_fp16.safetensors",
+    "bytes": 181903412,
+    "sha256": "3e87aba94b5786407eb06d0502c1ed0885a0027a3f2b8537bfe15b0a92c01859"
+  }
+]

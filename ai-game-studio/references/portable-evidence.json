@@ -1,0 +1,154 @@
+{
+  "schema": "ai-game-studio/evidence-index/v1",
+  "observation": "1.0.0 retains scoped RC evidence and adds the independent T4 development-cache, strict UBT and cross-owner Drive acceptance. Each capability retains its tested hardware and workflow scope.",
+  "published_release_level": "stable",
+  "summary": {
+    "trellis_fixed_l4": {
+      "status": "passed",
+      "inference_seconds": 32.024,
+      "triangles": 547474,
+      "material_count": 0,
+      "scope": "Fixed first-generation recipe; not production art quality."
+    },
+    "ue_project_ddc_cpu": {
+      "status": "passed",
+      "restored_files": 4284,
+      "manifest_verified_files": 4283,
+      "ddc_files": 3943,
+      "scope": "Project/DDC only, not the UE Editor or new engine install."
+    },
+    "ue_editor_full_chain": {
+      "status": "partially_verified_on_rc6_l4",
+      "engine": "5.8.4",
+      "engine_bytes": 39819212076,
+      "restore_seconds": 1840.709,
+      "editor_seconds": 41.052,
+      "vulkan_api": "1.4.312",
+      "pie_movement_metres": 45.66,
+      "compiled_cold_seconds": 70.19,
+      "compiled_noop_seconds": 10.03,
+      "compiled_edited_seconds": 10.03,
+      "linux_package_bytes": 442476330,
+      "linux_package_sha256": "6a06bcf882d1ad7001b1cf8976488bd02d4a16e8606125dfd399102250dfd9b7",
+      "pending": ["new L4 build cache recovery"]
+    },
+    "ue_editor_t4_validation": {
+      "status": "blueprint_and_both_vulkan_frames_passed",
+      "gpu": "Tesla T4",
+      "restore_seconds": 1568.036,
+      "blueprint_asset_sha256": "00f78db96f6c41df68123b91bf9808d4bb061f8af9ceaa1e9bc70af2cefb1bda",
+      "frame_1080p_sha256": "69357ca3056d4bfd3b820bf4d6e1fab2f8480605de2c2ea26b60f1aa44139c40",
+      "frame_640x360_sha256": "cc0e88d18f4035acbdbdb316e5db4fef250d78ae1b14640cf02d8ead5d543d10",
+      "project_snapshot_sha256": "4728be25e07103c588e7682e03ad5124a0994aabd90dcef644e8c6160fc4b1d0",
+      "development_cache_status": "saved_to_drive_and_readback_verified",
+      "development_cache_sha256": "b12c84415ad5acbdeecb332a693c7bb9de07be7d96af721f6ee9222322af0733",
+      "development_cache_bytes": 199918401,
+      "development_cache_files": 4246,
+      "fresh_instance_cache_recovery": "passed_with_updated_cache_schema_see_ue_development_cache_t4"
+    },
+    "ue_development_cache_t4": {
+      "status": "passed_on_independent_t4_boot",
+      "cache_sha256": "079290f18f7caa38b78570a7a56ebccfcfe575c10d33bf6cb271216fffe683e4",
+      "cache_bytes": 200014537,
+      "verified_cache_files": 4252,
+      "restore_seconds": 15.625,
+      "ddc_reused": 3943,
+      "ddc_added": 60,
+      "ubt_configuration_files": 3,
+      "engine_and_project_restore_seconds": 1656.645,
+      "unchanged_build": {
+        "ubt_seconds": 5.88,
+        "compile_actions": 0,
+        "link_actions": 0,
+        "target_up_to_date": true
+      },
+      "incremental_build": {
+        "ubt_seconds": 12.14,
+        "compiled_source": "UE5ColabSmoke.cpp",
+        "compile_actions": 1,
+        "link_actions": 1
+      },
+      "receipt_sha256": {
+        "restore": "50db438141c73a818c48458b5e6c062d21eb65020cda22806c96b7e30a1144ae",
+        "cache": "acb15a62d6ba560d9a167698f999624a45298d8285401fe4a366697263d9e9e5",
+        "unchanged": "b936510521de5840f25190093eba689e78112898cbc21fa174ec38672905b1bf",
+        "edited": "a256d6949f9563e5b080887eb7e31407e152359864fbbbe357b03232ab4e523f"
+      },
+      "scope": "UE 5.8.4, x86_64 Ubuntu 24.04, Tesla T4, .NET SDK 10.0.116. The cache producer and consumer had distinct boot identities. Cross-GPU build cache compatibility was outside this acceptance."
+    },
+    "workspace_metering_degradation": {
+      "status": "passed_live_on_rc6_t4",
+      "grace_seconds": 120,
+      "scope": "Observed usage failures and recovery on the same authenticated workspace during UE5 work. Expiry, unverifiable ownership, budget, and permission cases covered by focused regressions."
+    },
+    "ue_linux_standalone": {
+      "status": "passed_on_rc6_t4",
+      "archive_bytes": 442476330,
+      "restore_seconds": 13.776,
+      "runtime_seconds": 10.002,
+      "movement_metres": 213.151,
+      "frames": 972,
+      "fps": 97.18,
+      "scope": "SHA-256-verified private Drive restore, official Linux launcher, Tesla T4 Vulkan, successful exit. The independent game screenshot returned a frame without the expected scene subject. Editor viewport acceptance is recorded in ue_editor_t4_validation."
+    },
+    "private_blender_to_new_gpu": {
+      "status": "passed_in_independent_v2_executor",
+      "scope": "Owner-staged private archive to real T4; not native Drive mount, cross-owner or RC4 GPU dispatch.",
+      "archive_bytes": 368852356,
+      "accepted_chunks": 178,
+      "frame_sha256": "73106babde3eb4453b86a9809934e2813e21ea5a5994499f1dc43f0ff077b0da"
+    },
+    "cross_owner_drive_write": {
+      "status": "passed_with_live_drive_api",
+      "fixture_bytes": 111,
+      "fixture_sha256": "78709fd2b84cf389cd86f4216b7715f9b242af3598626b7ec582cab7a8147a76",
+      "provider_copies": 1,
+      "repeat_targets": 1,
+      "independent_destination_downloads": 2,
+      "compute_units": 0,
+      "scope": "Two distinct owners. Official authenticated Drive copy, private target write, reuse of the same target object using provider metadata, and raw destination refetch with local SHA-256. Tested on a legally shared small binary file."
+    },
+    "client_model_execution": {
+      "status": "local_and_cloud_tasks_passed_in_fresh_codex_sessions",
+      "scope": "Fresh Codex projects executed a local game sound request and a Colab CPU Kokoro synthesis through the installed skill and standard CLI.",
+      "kokoro_inference_seconds": 10.1391,
+      "kokoro_wav_hz": 24000,
+      "kokoro_wav_frames": 61800,
+      "kokoro_wav_sha256": "30de7064548f63621f1bb7ca02d1c9f80abdd5d69b39e32e9e2b607721c667b7",
+      "provider_debit_observed_cu": 0,
+      "lease_released": true
+    },
+    "standard_blender_workspace_entry": {
+      "status": "offline_regression_pass",
+      "commands": [
+        "workspace-stage",
+        "workspace-blender"
+      ],
+      "scope": "Actual CLI and deterministic provider fixtures; no new GPU/CU."
+    },
+    "native_drive_same_owner": {
+      "status": "passed_in_separate_same_owner_cpu_session",
+      "scope": "Authorized native Drive mount, a 94-byte temporary same-owner write/read/hash/delete, and exact CPU release. This happened before the packaged bridge fix; it is not a patched-build cloud rerun, a native Blender fetch, a cross-owner copy, or a UE installation.",
+      "probe_bytes": 94,
+      "probe_sha256": "8f8f1aeb0392b7e2020d38c79c2e28927f60e10a89a083f0c5c3b99010348543",
+      "readback_matched": true,
+      "probe_removed": true,
+      "ledger_released": true,
+      "active_assignments_and_cu_per_hour_after": [
+        0,
+        0.0
+      ],
+      "known_engine_object": "absent_in_that_mount_only",
+      "engine_bytes_transferred": false
+    },
+    "loopback_handoff_shutdown": {
+      "status": "packaged_local_fix",
+      "scope": "A normal idle browser preconnection no longer blocks the local handoff helper from closing. Bounded loopback reads; original host/path/origin checks and explicit consent unchanged. No live Re-authorization/re-mount by this package check."
+    },
+    "python_interpreter_selection": {
+      "status": "offline_regression_pass",
+      "scope": "Entry scripts re-exec under an installed Python 3.12+ when started by an older python3; UE PNG evidence decodes without Pillow; Blender split-archive extraction refuses interpreters lacking tarfile filters before creating the target. Full suite 405 tests on 3.12.13 and 3.9.6 (via re-exec where applicable), 0 failures. No cloud run."
+    }
+  },
+  "snapshot_version": "1.0.0"
+}

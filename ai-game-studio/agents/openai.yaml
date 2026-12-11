@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Game Studio"
+  short_description: "查询并复用游戏构建、Blender 渲染、模型推理和 Colab 流程"
+  default_prompt: "使用 $ai-game-studio 判断当前任务有哪些现成能力可复用。有任务 ID 时先查状态和已有产物。"

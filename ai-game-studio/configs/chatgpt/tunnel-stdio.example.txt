@@ -1,0 +1,9 @@
+# tunnel-client 参数示例；供获准部署时逐项核对。本文件不是可导入的 profile。
+# 先在目标主机确认绝对路径、现有 profile 与 tunnel 关联。
+# 控制面密钥通过主机秘密管理器注入 CONTROL_PLANE_API_KEY。
+# 以下顺序以官方 named stdio sample 为准。已有 profile 跳过 init。
+tunnel-client help quickstart
+tunnel-client init --sample sample_mcp_stdio_local --profile ai-game-studio --tunnel-id <EXISTING_TUNNEL_ID> --mcp-command "<ABSOLUTE_PYTHON3> -B <ABSOLUTE_STUDIO_ROOT>/scripts/mcp_server.py --zero-cu"
+tunnel-client doctor --profile ai-game-studio --explain
+# 下行会连接 OpenAI，并让获准的调用者访问服务。仅在另行授权部署后运行。
+tunnel-client run --profile ai-game-studio

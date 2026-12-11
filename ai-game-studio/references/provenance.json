@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "source_project": "ue5-colab-feasibility",
+  "evidence": [
+    {
+      "subject": "官方引擎 ZIP 的历史 CRC、大小、SHA-256 回执",
+      "path": "round2/evidence/epic-zip-verification.json",
+      "bytes": 230,
+      "sha256": "ce06fe31fb7789e6525a33279ed333e76b31211e7d9f62aa365d25d8c2238acc"
+    },
+    {
+      "subject": "编辑器离屏渲染",
+      "path": "round4/evidence/editor-runtime.log",
+      "bytes": 324108,
+      "sha256": "b3a3f8e5fef5b4abb4e7cbe4b05160caabd4e4d49e6d4e19b3d389e86c7d5e6f"
+    },
+    {
+      "subject": "编辑器离屏渲染",
+      "path": "round4/evidence/Boulevard-final.png",
+      "bytes": 1497642,
+      "sha256": "84d416ef2c4a44ede4bfd32c77c2742a3ba9bb317834f488040a21d838067fb8"
+    },
+    {
+      "subject": "Epic MCP 工具发现与调用",
+      "path": "round4/evidence/codex-toolsets.json",
+      "bytes": 13217,
+      "sha256": "1c73a7d778a90b9a5954bab8f5878712d94342e241e6dcf306300cdd6849ed0a"
+    },
+    {
+      "subject": "Epic MCP 工具发现与调用",
+      "path": "round4/evidence/codex-city-final.json",
+      "bytes": 106,
+      "sha256": "3190e010000dd8f33c3e3a6e5e80d867b85a02dae25c7276bcd46f9fa0a2623d"
+    },
+    {
+      "subject": "PIE 驾驶采样",
+      "path": "round4/evidence/pie-extended.txt",
+      "bytes": 992,
+      "sha256": "0c058eef03552c391940588041aa14a156c625109225ba2c4da0090abbd6bc22"
+    },
+    {
+      "subject": "Linux 原生编译",
+      "path": "round4/evidence/l4-compile.log",
+      "bytes": 3027,
+      "sha256": "06ca1fabcf626a8e4d7d69cbf87c07d7e1663a02e3153fc9ea4b1a513263a830"
+    },
+    {
+      "subject": "Linux 烹制、打包、独立游戏运行及截图",
+      "path": "round4/evidence/package-final.log",
+      "bytes": 101694,
+      "sha256": "598a392912cf20aa3395ccdd7bbfd0fcf521ddb4fd4de9cde37ff081b5b1fbd8"
+    },
+    {
+      "subject": "Linux 烹制、打包、独立游戏运行及截图",
+      "path": "round4/evidence/packaged-run.log",
+      "bytes": 118435,
+      "sha256": "b27a7250212a6c558142952424c227276520a75c4564b619f5704f61ff23f018"
+    },
+    {
+      "subject": "Linux 烹制、打包、独立游戏运行及截图",
+      "path": "round4/evidence/CityCircuit-Linux-1080p.png",
+      "bytes": 2218598,
+      "sha256": "3df4a58711f9a795f3126d0f05558a93b7afbd1018a1c089b4bce59487835ebb"
+    },
+    {
+      "subject": "最终项目归档与新 CPU 恢复回执",
+      "path": "round4/evidence/CityCircuit-final.tgz",
+      "bytes": 89615879,
+      "sha256": "5577d0106537da0a967a8a71d03a65d2dde564abae60cbdc18c7b1ca17c97385"
+    },
+    {
+      "subject": "最终项目归档与新 CPU 恢复回执",
+      "path": "round4/evidence/restore-final.txt",
+      "bytes": 433,
+      "sha256": "8f3140022fc9f48ab3294339c15c3dd2fa4770806b2686e83d1f38b49d478ed3"
+    },
+    {
+      "subject": "单图生成与重建",
+      "path": "multi-pilot/models/verified/output/sdxl.json",
+      "bytes": 857,
+      "sha256": "1e0e1c2cc93aa801dc25dc6d6fe957ddfc7dc367391350dad162ec9d5a73ba07"
+    },
+    {
+      "subject": "单图生成与重建",
+      "path": "multi-pilot/models/verified/output/concept.png",
+      "bytes": 711970,
+      "sha256": "38534cedf16ccfdad427aac3571bb140ee8a7a212f5448a26338e0fdb2cb2b25"
+    },
+    {
+      "subject": "单图生成与重建",
+      "path": "multi-pilot/models/verified/output/concept.obj",
+      "bytes": 1109302,
+      "sha256": "1e5e95207ff067a83ad76312a3e0db47b1ff5b6d23044fad9265cee550814481"
+    },
+    {
+      "subject": "单图生成与重建",
+      "path": "multi-pilot/models/verified/output/trellis-concept.obj",
+      "bytes": 31684089,
+      "sha256": "2e382b7bb5db684e9a3a42bc52705a021c7ba266399e056be87589dd7f16b7e5"
+    },
+    {
+      "subject": "同一输入恢复后重建及 Blender 渲染",
+      "path": "stage2/evidence/recovery/concept.obj",
+      "bytes": 1109302,
+      "sha256": "1e5e95207ff067a83ad76312a3e0db47b1ff5b6d23044fad9265cee550814481"
+    },
+    {
+      "subject": "同一输入恢复后重建及 Blender 渲染",
+      "path": "stage2/evidence/recovery/taxi/taxi.glb",
+      "bytes": 1154168,
+      "sha256": "d1aff5edec6c2573b3be05fca2ddf8ffd3b8f6ed45bb241485599efe1c0432a0"
+    },
+    {
+      "subject": "同一输入恢复后重建及 Blender 渲染",
+      "path": "stage2/evidence/recovery/taxi/CUDA.png",
+      "bytes": 361708,
+      "sha256": "f669a2ea63a01eeaa508984d647de6cce5d8cee9cb790da2653404668cd06728"
+    },
+    {
+      "subject": "TripoSG 几何输出",
+      "path": "taxi-quality/researchB/result.glb",
+      "bytes": 1567724,
+      "sha256": "5db1b35482d602dd0e7aae3af39ba42ebb01c99c998aa60aea004b20c2ca234a"
+    },
+    {
+      "subject": "固定机位美术比较与导出检查",
+      "path": "taxi-quality/qa/matched-compare.jpg",
+      "bytes": 197496,
+      "sha256": "3257df6c644c2fcb9415bd6d00d8c93e1583a24019724865c3143cd86fe55838"
+    },
+    {
+      "subject": "固定机位美术比较与导出检查",
+      "path": "taxi-quality/qa/matched-detail.jpg",
+      "bytes": 73626,
+      "sha256": "74c49dfedf5390ffed22cba39e55075f0df03889f642c09a3adb0eef21a15ccd"
+    },
+    {
+      "subject": "固定机位美术比较与导出检查",
+      "path": "taxi-quality/qa/highroof-export-check.json",
+      "bytes": 16608,
+      "sha256": "cfd7e740433ae5d3fedb9fa9bc08364f0019bcf81fe980b648418499959b782b"
+    },
+    {
+      "subject": "重建版本的网格及渲染对照",
+      "path": "taxi-quality/matched/results/manifest.json",
+      "bytes": 1250,
+      "sha256": "7938818d4c1509cc6cd3a18066138ec66b2b16ca97b563762e8f5281018215bc"
+    },
+    {
+      "subject": "重建版本的网格及渲染对照",
+      "path": "taxi-quality/matched/results/C-reference.glb",
+      "bytes": 1570828,
+      "sha256": "b96dbfc2c4909626074fddece44eedbe2424cfc2425bd2198fbabb3295cb5636"
+    },
+    {
+      "subject": "重建版本的网格及渲染对照",
+      "path": "taxi-quality/matched/results/beauty-hero.png",
+      "bytes": 3866533,
+      "sha256": "70e54783745b4df917626756571d3f7b23188a68806560a4e604c857254fc5b3"
+    },
+    {
+      "subject": "重建版本的网格及渲染对照",
+      "path": "taxi-quality/matched/results/clay-hero.png",
+      "bytes": 3562967,
+      "sha256": "544da8bd6606e968847337a4e1a4833db457a38ae07d56dcd1888434032e00d4"
+    },
+    {
+      "subject": "重建版本的网格及渲染对照",
+      "path": "taxi-quality/matched/results/wire-hero.png",
+      "bytes": 4396091,
+      "sha256": "cc6a69a538ca93fe3ca7ba5efffdc360d5547d6b322e660ac08821b3f749abd7"
+    },
+    {
+      "subject": "平台构建与恢复检查",
+      "path": "stage2/evidence/platforms-verification.json",
+      "bytes": 325,
+      "sha256": "10ff69d98e19e41c45ff547e94e135530e34e46abcd009542448c194d119b532"
+    },
+    {
+      "subject": "平台构建与恢复检查",
+      "path": "stage2/evidence/godot-verification.json",
+      "bytes": 609,
+      "sha256": "41fc642b1d1350d891195208d6a640a7462728f8b45c187e0bbc1db18c5218f0"
+    },
+    {
+      "subject": "平台构建与恢复检查",
+      "path": "stage2/evidence/unity-verification.json",
+      "bytes": 189,
+      "sha256": "6b9138024ee5735d652e5a06006c59c655923e04a1d1534604fef797717cf2e0"
+    },
+    {
+      "subject": "语音与超分实测回执",
+      "path": "stage2/assets/evidence/audio-receipt.json",
+      "bytes": 973,
+      "sha256": "58723a76d949df290f74cf2f3f0438463b2633d6f1a23b1d1bf17a487e08a91a"
+    },
+    {
+      "subject": "语音与超分实测回执",
+      "path": "stage2/assets/evidence/sr-cloud.json",
+      "bytes": 768,
+      "sha256": "4c9eb84a203b08019f39a13427af074fa6f1d9a91f4062828abc7e91ea0598df"
+    }
+  ]
+}

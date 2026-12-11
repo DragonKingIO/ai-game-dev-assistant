@@ -1,0 +1,1876 @@
+[
+  {
+    "id": "asset-check",
+    "status": "实测通过",
+    "hardware": "local-cpu",
+    "action": "inspect",
+    "script": null,
+    "summary": "本地检查索引三角 GLB；备份与恢复逐字节核验。",
+    "aliases": [
+      "资产检查",
+      "GLB 检查"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "实测通过",
+    "verification": {
+      "entrypoint": "local_job",
+      "current_skill": "local_cpu_verified",
+      "environment": "macOS / Linux 工作站",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "scripts/studio.py call job_submit / job_status / job_result（fixture、inspect、backup、restore）",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "PASS",
+        "limitations": "小型静态网格；不覆盖通用场景、动画或外部纹理。",
+        "evidence": [
+          {
+            "scope": "distribution_run",
+            "source": "tests.log",
+            "source_sha256": "4ea22449b86100284110b55674850efea5d7ab8ccb18a8f25deac767402d63fb",
+            "observation": "实际跨进程 fixture、检查、备份及恢复，528 字节、一个三角形，逐字节相同。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_fixture_backup_restore_across_processes"
+          },
+          {
+            "scope": "older_distribution",
+            "source": "restore.json",
+            "source_sha256": "5d7fa7e67600762c1d0a5e3655111284f2949f7edc67256ce983984528b2fc48",
+            "observation": "GLB 恢复，3357744 字节。",
+            "package": {
+              "version": "1.0.0-preview.1",
+              "sha256": "c211ef4a3256590f95cde606acd5c169f21e3ac5bc36f0dff72d8febaccbf8f7"
+            }
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Python 3.9+",
+      "受支持的索引三角 GLB",
+      "作业模式需私有状态目录"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。"
+  },
+  {
+    "id": "blender-render",
+    "status": "部分通过",
+    "hardware": "T4",
+    "action": "render",
+    "script": "modules/blender_render.py",
+    "summary": "打包的 .blend → 当前相机 PNG；默认同 VM 下载、核验 SHA-256 后解包 Blender 4.3.2。",
+    "aliases": [
+      "Blender",
+      "渲染 Blender 场景",
+      "Cycles",
+      "OptiX",
+      "CUDA 渲染",
+      "render-taxi"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "T4 实测 Cycles CUDA（preview.19）及 OptiX（preview.22）。",
+    "latest_cloud_acceptance": {
+      "skill_version": "1.0.0-preview.22",
+      "allocation": "assigned_and_released",
+      "hardware": "T4",
+      "module_execution": "passed_fixed_fixture",
+      "artifact": "render.png",
+      "sha256": "6bb4ebf0bd28af429ccf882d15810140acb1c6f8fd3ac7e0c83ac8b71417f91d"
+    },
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "colab_t4_fixed_fixture_verified",
+      "environment": "Colab Linux x86_64 Tesla T4",
+      "hardware_requirements": "Blender 4.3.2 兼容的 .blend、活动相机及已打包资源，匹配的 NVIDIA CUDA 或 OptiX 设备。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE run --account ALIAS --recipe t4-blender-render --blend SCENE.blend --batch-cap-cu CU",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "CPU 格式交换与烘焙不能验收 NVIDIA 单帧。",
+        "evidence": [
+          {
+            "scope": "simulation",
+            "source": "modules.log",
+            "source_sha256": "d349e0e678974582bcd905a715613efb5320028d54e316564385c31f7b907294",
+            "observation": "替身程序返回 PNG 文件头；没有运行 Cycles。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_blender_official_download_then_render"
+          },
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "同一输入恢复后重建及 Blender 渲染",
+            "artifact_sha256": "f669a2ea63a01eeaa508984d647de6cce5d8cee9cb790da2653404668cd06728",
+            "observation": "既有索引中的历史产物摘要。"
+          },
+          {
+            "scope": "working_copy",
+            "source": "receipt.json",
+            "source_sha256": "ebbed9a33970c1985a25d911e44492aee3a130e1c1aaef06f27fcbf3304e0256",
+            "observation": "待集成。Blender 5.3.0 macOS CPU 完成 64×64 EMIT 烘焙和两级 GLB 回读（320、112 面）；未验证角色动画、CUDA 或 OptiX。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Blender 4.3.2 / Cycles",
+      "相机与资源已打包的 blend",
+      "兼容驱动及 CUDA 或 OptiX 后端"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。"
+  },
+  {
+    "id": "sdxl",
+    "status": "部分通过",
+    "hardware": "T4",
+    "action": "generate",
+    "script": "modules/sdxl.py",
+    "summary": "提示词 JSON → PNG；需 ComfyUI 原生节点与 SDXL Base 权重。",
+    "aliases": [
+      "原画",
+      "纹理草稿",
+      "ComfyUI",
+      "concept-art"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "T4 上通过固定 SDXL 与 ComfyUI 原生节点生成 PNG，preview.22 已归档共享。",
+    "latest_cloud_acceptance": {
+      "skill_version": "1.0.0-preview.21",
+      "allocation": "assigned_and_released",
+      "hardware": "T4",
+      "module_execution": "passed_fixed_fixture",
+      "artifact": "concept.png",
+      "sha256": "73c3a85090315703c3a7ff806968c52665748581be3226a17492c09117f47510"
+    },
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "colab_t4_fixed_fixture_verified",
+      "environment": "Colab Linux x86_64 Tesla T4",
+      "hardware_requirements": "兼容 PyTorch CUDA、ComfyUI 节点和固定官方 SDXL checkpoint。实测峰值 CUDA 分配约 8.37 GiB。",
+      "invocation": "studio.py campaign --state STATE run --recipe t4-object-infer --batch-cap-cu CAP --weight-url-file TICKET",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "本包缺少完成采样、解码的 GPU PNG 与耗时回执。",
+        "evidence": [
+          {
+            "scope": "simulation",
+            "source": "tests.log",
+            "source_sha256": "4ea22449b86100284110b55674850efea5d7ab8ccb18a8f25deac767402d63fb",
+            "observation": "替身 torch 与故意缺包测试验证诊断；没有运行采样。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_real_infer_wrapper_reports_comfy_import"
+          },
+          {
+            "scope": "older_distribution",
+            "source": "sdxl-receipt.json",
+            "source_sha256": "e765319b18c2de24c034534dd5e90aedba81e1a6ce18e04c0be2f00b1c64bfc5",
+            "observation": "FAILED：T4 推理阶段子进程返回 1，未得到 PNG；具体失败步骤未定。",
+            "package": {
+              "version": "0.1.0-preview.7.unattended.1",
+              "sha256": "6a87b1170b334df36e1e27add695d66100658f21e774e00b84bab1986cf8591e"
+            }
+          },
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "单图生成与重建",
+            "artifact_sha256": "1e0e1c2cc93aa801dc25dc6d6fe957ddfc7dc367391350dad162ec9d5a73ba07",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "ComfyUI 原生节点",
+      "兼容 PyTorch/CUDA",
+      "SDXL Base checkpoint"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "triposr",
+    "status": "部分通过",
+    "hardware": "T4",
+    "action": "reconstruct",
+    "script": "modules/triposr.py",
+    "summary": "居中前景图 → 顶点色 GLB；需 TripoSR 代码、DINO 配置与权重。",
+    "aliases": [
+      "图生3D",
+      "单图重建",
+      "image-to-mesh"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "preview.19 实测 T4 CUDA 推理及 CPU 网格提取，GLB 可导入，原样本资产质量未通过。当前配方使用同实例 SHA-256 权重缓存，支持 HTTPS Range 续传，完整云端权重恢复及推理需新实例复验。",
+    "latest_cloud_acceptance": {
+      "skill_version": "1.0.0-preview.19",
+      "allocation": "assigned_and_released",
+      "hardware": "T4",
+      "module_execution": "passed_fixed_fixture",
+      "artifact": "model.glb",
+      "sha256": "fcd4ffcf4cfe1d101ea27d9a5b299f6061f6bf1ff87869cf0e5808340d45104f"
+    },
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "colab_t4_fixed_fixture_verified",
+      "environment": "Colab Linux x86_64 Tesla T4",
+      "hardware_requirements": "匹配 CUDA 的 PyTorch 及 CPU marching cubes。实测峰值 CUDA 分配约 1.82 GiB。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE run --account ALIAS --recipe t4-triposr --tripo-input FIXTURE.png --batch-cap-cu CU",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "只面向单前景；本包未取得推理 GLB。",
+        "evidence": [
+          {
+            "scope": "older_distribution",
+            "source": "result.json",
+            "source_sha256": "805a35e126f95ce706b77b6f0bc6c83e838df02db53efaa8bb0765a8c8c03f41",
+            "observation": "BLOCKED：T4 分配端报告不可用，未启动推理，无 GLB。",
+            "package": {
+              "version": "0.1.0-preview.7.unattended.1",
+              "sha256": "9057cc59418a05c22dc295172fa6ecb5b260fb1a1d5e28be800b18426209b14a"
+            }
+          },
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "单图生成与重建",
+            "artifact_sha256": "1e5e95207ff067a83ad76312a3e0db47b1ff5b6d23044fad9265cee550814481",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "TripoSR 源码和 checkpoint",
+      "DINO 配置",
+      "PyTorch、OmegaConf、scikit-image、trimesh"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "trellis",
+    "status": "实测通过",
+    "hardware": "L4",
+    "action": "reconstruct",
+    "script": "modules/trellis_mesh.py",
+    "summary": "透明底 RGBA → 第一代 TRELLIS 网格 GLB；需匹配的稀疏扩展与模型。",
+    "aliases": [
+      "trellis-mesh",
+      "第一代 TRELLIS"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "RC2 实测通过：新 L4 推理、网格校验、分段续传和实例释放。",
+    "verification": {
+      "entrypoint": "campaign_cli",
+      "current_skill": "rc2_l4_inference_and_chunked_resume_verified",
+      "environment": "Linux x86_64 worker",
+      "hardware_requirements": "Linux NVIDIA L4 调度目标，匹配驱动及运行时；显存峰值待验。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE run --account ALIAS --recipe l4-trellis --batch-cap-cu CU --trellis-input INPUT。原申请已结算为空时，在已有授权且供应商条件变化时用 retry-blocked --retry-attempt ORIGINAL_ID 代替 run。详见 references/compute.md。",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "要求 RGBA 前景；显存与稀疏扩展需实机核对。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "单图生成与重建",
+            "artifact_sha256": "2e382b7bb5db684e9a3a42bc52705a021c7ba266399e056be87589dd7f16b7e5",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      },
+      "limitations": "固定第一代 TRELLIS L4 配方已通过。输出未含材质或贴图，TRELLIS.2、其他硬件和生产美术质量待验。",
+      "evidence": [
+        {
+          "scope": "rc2_new_instance",
+          "source": "qualification/rc2-pilot.Jkl8QL/trellis-acceptance.json",
+          "glb_sha256": "f42c9a736b4d75f4f094df477baa5273d6843f057846f405df0cffb55af905d9"
+        }
+      ]
+    },
+    "dependencies": [
+      "第一代 TRELLIS 与 DINOv2 权重",
+      "FlexiCubes",
+      "匹配 CUDA ABI 的 spconv、xFormers"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "triposg",
+    "status": "部分通过",
+    "hardware": "L4",
+    "action": "reconstruct",
+    "script": "modules/triposg.py",
+    "summary": "前景图 → 无纹理 GLB；需 TripoSG 分阶段权重及源码。",
+    "aliases": [
+      "几何重建",
+      "形状模型"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "历史实测；预览版待云验",
+    "verification": {
+      "entrypoint": "worker_script",
+      "current_skill": "cloud_run_not_verified",
+      "environment": "Linux x86_64 worker",
+      "hardware_requirements": "Linux NVIDIA L4 调度目标，匹配驱动及运行时；显存峰值待验。",
+      "invocation": "modules/triposg.py",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "产物是纯几何；纹理、显存和本包推理待验。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "TripoSG 几何输出",
+            "artifact_sha256": "5db1b35482d602dd0e7aae3af39ba42ebb01c99c998aa60aea004b20c2ca234a",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "TripoSG 分阶段模型及 DINOv2",
+      "torch、diffusers、transformers",
+      "等值面提取库"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "upscale",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "upscale",
+    "script": "modules/upscale.py",
+    "summary": "图片 → 四倍 PNG；需 Real-ESRGAN general-x4v3 固定权重。",
+    "aliases": [
+      "超分",
+      "Real-ESRGAN",
+      "texture-x4"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "本版 Mac arm64 CPU 统一 CLI 验收；Linux worker 待验",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "local_cpu_inference_verified",
+      "environment": "macOS arm64 CPU；Linux worker 待验",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "scripts/studio.py upscale --input input.png --weights realesr-general-x4v3.pth --output output.png",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "固定四倍放大；本包未处理真实图像。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "语音与超分实测回执",
+            "artifact_sha256": "4c9eb84a203b08019f39a13427af074fa6f1d9a91f4062828abc7e91ea0598df",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Real-ESRGAN general-x4v3 权重",
+      "支持 weights_only 的 PyTorch、NumPy、Pillow"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "kokoro",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "synthesize",
+    "script": "modules/kokoro.py",
+    "summary": "普通话音素 JSON → 24 kHz WAV；需 INT8 ONNX、词表及预设音色。",
+    "aliases": [
+      "配音",
+      "语音合成",
+      "audio-generation"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "候选包已在新 Colab CPU 验证固定音素推理和实例释放",
+    "verification": {
+      "entrypoint": "worker_script",
+      "current_skill": "colab_cpu_fixed_fixture_verified",
+      "environment": "Linux x86_64 worker",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE run --account ALIAS --recipe cpu-kokoro --batch-cap-cu CU",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "只覆盖音素到 24 kHz 单声道 WAV；音色使用范围须单独确认。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "语音与超分实测回执",
+            "artifact_sha256": "58723a76d949df290f74cf2f3f0438463b2633d6f1a23b1d1bf17a487e08a91a",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "CPU ONNX Runtime、NumPy",
+      "INT8 ONNX、词表、预设音色",
+      "已转写音素"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "godot-web",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "build",
+    "script": "modules/game_build.py",
+    "summary": "Godot 项目 ZIP → Web 导出 ZIP；需同版编辑器、Web 模板和 Web preset。",
+    "aliases": [
+      "Godot Web",
+      "Godot 网页"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "preview.39 独立包从两套本地资源库恢复同摘要工程与模板，macOS 断网后台导出，两份 Web ZIP 通过 Apple M4 Metal WebGL 2.0，截图摘要一致。新版 Colab 链路待验。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "macos_godot_web_export_and_webgl_verified_from_local_vault",
+      "environment": "已安装匹配编辑器和模板的 macOS 后台所有者 CLI 或配置齐备的 Linux worker",
+      "hardware_requirements": "CPU 构建；Web 运行需支持 WebAssembly 和 WebGL 2.0 的浏览器。",
+      "invocation": "python3 scripts/studio.py engine-build PROJECT.zip NEW.zip",
+      "tested_package_sha256": "eb1a2f7eecf49aca23a18d71d77ea4ffaa8b0938c18787b2560a6c6fd48709ba",
+      "render_receipt_sha256": "61fcf52048cb7b0d952b85ad8781c1e49455d9ace908384a97080cfcb6f34041",
+      "result_sha256": "6a34c214ffa33e6a3058152c4650457de44cc03cee185f6f1b81231e301f836b",
+      "png_sha256": "b28af461f286cc2c63f5632f900550cea3beba9c79f8894f2f6c3c18d2f9ad1e",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "旧包浏览器三角面回读不覆盖本包导出。",
+        "evidence": [
+          {
+            "scope": "older_distribution",
+            "source": "browser.json",
+            "source_sha256": "93c740d453f13659e1ae23ce32d420bb49e7a9a319981f1c1fbd2e81e500c4d8",
+            "observation": "Web WASM 实际运行，读取 2792 个三角面。",
+            "package": {
+              "version": "1.0.0-preview.1",
+              "sha256": "c211ef4a3256590f95cde606acd5c169f21e3ac5bc36f0dff72d8febaccbf8f7"
+            }
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Godot 编辑器和同版 Web 模板",
+      "project.godot 和 Web 导出 preset",
+      "支持 WASM 的浏览器"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。"
+  },
+  {
+    "id": "godot-android",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "build",
+    "script": "modules/game_build.py",
+    "summary": "Android 目标 Godot 项目 ZIP → 调试 APK 的 ZIP；需模板及 Android SDK/JDK。",
+    "aliases": [
+      "Godot Android",
+      "APK"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "历史实测；预览版待云验",
+    "verification": {
+      "entrypoint": "worker_script",
+      "current_skill": "cloud_run_not_verified",
+      "environment": "已安装匹配编辑器和模板的 macOS 后台所有者 CLI 或配置齐备的 Linux worker",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "python3 scripts/studio.py engine-build PROJECT.zip NEW.zip",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "历史 debug APK；本包构建、设备安装与触摸待验。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "平台构建与恢复检查",
+            "artifact_sha256": "41fc642b1d1350d891195208d6a640a7462728f8b45c187e0bbc1db18c5218f0",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Godot、Android 导出模板",
+      "Android SDK、JDK 和调试签名",
+      "Android preset"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。"
+  },
+  {
+    "id": "laya-wechat",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "build",
+    "script": "modules/game_build.py",
+    "summary": "LayaAir 项目 ZIP → 微信小游戏工程 ZIP，使用 3.4.3 CLI。",
+    "aliases": [
+      "LayaAir",
+      "Laya 微信"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "macOS 后台已实际导出，miniprogram-ci 离线编译及 TapTap 转换已有回执。微信及 TapTap 宿主另验。",
+    "verification": {
+      "entrypoint": "owner_cli_and_worker",
+      "current_skill": "macos_laya_wechat_export_verified",
+      "environment": "macOS 已授权所有者后台 CLI；云端需预备对应 Linux CLI 及运行库。",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "python3 scripts/studio.py engine-build PROJECT.zip NEW.zip（默认微信，也可在 ZIP 根目录声明 studio-target.json 的 target=WeChat）",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "导出与微信真机验收独立；浏览器交互只覆盖其宿主。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "LayaAir 项目 ZIP → 微信工程 ZIP；需 Linux 3.4.3 CLI。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          },
+          {
+            "scope": "historical_project",
+            "source": "interaction.json",
+            "source_sha256": "a6843e2c8f68d570b70d3ee8d7702aa938e1762af19c47c7dc1666971d07ed91",
+            "observation": "旧 LayaAir 样本在浏览器宿主完成点击与撤销；不能证明微信宿主执行。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "LayaAir 3.4.3 CLI 及相邻库",
+      "单一 .laya 工程"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。"
+  },
+  {
+    "id": "laya-web",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "build",
+    "script": "modules/game_build.py",
+    "summary": "用已有官方 LayaAir CLI 将可信项目导出为 Web ZIP。",
+    "aliases": [
+      "LayaAir Web",
+      "LayaAir H5"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "preview.38 从最小工程后台构建。无头 Chrome 的 Apple M4 Metal WebGL 2 已通过场景、资源加载、触控及撤销。微信和 TapTap 宿主分别验收。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "macos_laya_web_export_and_webgl_verified",
+      "environment": "macOS arm64，官方 LayaAir CLI 3.4.3",
+      "hardware_requirements": "构建用 CPU，运行需要 WebGL 浏览器。",
+      "invocation": "在项目 ZIP 根目录写入 studio-target.json，内容为 {\"target\":\"Web\"}，执行 python3 scripts/studio.py engine-build PROJECT.zip NEW.zip",
+      "tested_package_sha256": "80c4bbbfc487b7dbf4f4fd46bd3483259ae3c88fe50a00916e80f35abd0b053e",
+      "render_receipt_sha256": "24a328e45af94401eed38104f89a9f310935224daec8b89e9b2160268e9ef257",
+      "result_sha256": "cb0d4cda6ec2628a41d8419509f67d8b5cc2db66c2fcf9bed44bff462bc40e3f"
+    },
+    "dependencies": [
+      "官方 LayaAir CLI 3.4.3 及运行库",
+      "一个 .laya 项目，根目录含 Web 构建目标声明"
+    ],
+    "authorization": "所有者终端构建可信项目。"
+  },
+  {
+    "id": "drive-sync",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "sync",
+    "script": "modules/drive_sync.py",
+    "summary": "项目 ZIP → 内容寻址快照回执；需私有 Drive 可写。",
+    "aliases": [
+      "增量同步",
+      "Drive 备份"
+    ],
+    "drive": true,
+    "input_required": true,
+    "evidence_status": "历史实测；预览版待云验",
+    "verification": {
+      "entrypoint": "worker_script",
+      "current_skill": "cloud_run_not_verified",
+      "environment": "Linux x86_64 worker",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "modules/drive_sync.py",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "PARTIAL",
+        "limitations": "本包仅验证本机目录的快照、去重、恢复和损坏检测；真实 Drive 和跨实例未复验。",
+        "evidence": [
+          {
+            "scope": "local_fixture",
+            "source": "modules.log",
+            "source_sha256": "d349e0e678974582bcd905a715613efb5320028d54e316564385c31f7b907294",
+            "observation": "本地文件系统实际同步、去重、恢复与损坏拒绝；以临时 vault 代替云挂载。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_sync_dedup_restore_and_corruption"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Python 标准库",
+      "同一实例内已挂载的 Drive vault 和写权限",
+      "项目 ZIP 或快照回执"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 使用私有 Drive 时须获对应目录访问许可。"
+  },
+  {
+    "id": "drive-restore",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "restore",
+    "script": "modules/drive_restore.py",
+    "summary": "快照回执 JSON → 核验后的项目文件 ZIP；需原 Drive 可读。",
+    "aliases": [
+      "快照恢复",
+      "l4-cache-restore"
+    ],
+    "drive": true,
+    "input_required": true,
+    "evidence_status": "历史实测；preview.6 独立 Codex CLI 通过累计账本申请一次 L4，供应商返回 503，本次模块未启动。",
+    "latest_cloud_acceptance": {
+      "skill_version": "0.1.0-preview.6",
+      "allocation": "externally_blocked",
+      "provider_status": 503,
+      "module_execution": "not_started"
+    },
+    "verification": {
+      "entrypoint": "worker_script",
+      "current_skill": "cloud_run_not_verified",
+      "environment": "Linux x86_64 worker",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "modules/drive_restore.py",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "PARTIAL",
+        "limitations": "本包仅验证本机目录的快照、去重、恢复和损坏检测；真实 Drive 和跨实例未复验。",
+        "evidence": [
+          {
+            "scope": "local_fixture",
+            "source": "modules.log",
+            "source_sha256": "d349e0e678974582bcd905a715613efb5320028d54e316564385c31f7b907294",
+            "observation": "本地文件系统实际同步、去重、恢复与损坏拒绝；以临时 vault 代替云挂载。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_sync_dedup_restore_and_corruption"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Python 标准库",
+      "同一实例内已挂载的 Drive vault 和读权限",
+      "项目 ZIP 或快照回执"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 使用私有 Drive 时须获对应目录访问许可。"
+  },
+  {
+    "id": "ue5-restore",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "restore",
+    "script": "unreal/job.py",
+    "summary": "先区分工程及 DDC 文件恢复和完整引擎恢复。固定 cpu-ue-project 可独立恢复已授权的工程归档。",
+    "aliases": [
+      "UE 项目恢复",
+      "ue5-drive"
+    ],
+    "drive": true,
+    "input_required": true,
+    "evidence_status": "已在 L4 和 T4 用标准 CLI 从私有 Drive 恢复经 SHA-256 校验的 UE 5.8.4 引擎与固定工程。工程快照的独立 CPU 恢复记录另行保留。",
+    "verification": {
+      "entrypoint": "owner_cli_and_worker",
+      "current_skill": "colab_staged_engine_and_project_restore_verified",
+      "environment": "Colab Linux x86_64，已批准的原生 Drive 工作区",
+      "hardware_requirements": "单独恢复工程支持 CPU。完整阶段已实测 L4、T4，须有授权引擎 ZIP、匹配工程与足够本地磁盘空间。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE workspace-ue5 launch --id WORKSPACE --name restore --gpu GPU --engine DRIVE_ENGINE --project DRIVE_PROJECT，准备和查询入口见 references/unreal.md。仅恢复固定工程和 DDC 时用 cpu-ue-project。",
+      "tested_package_sha256": "ca4c8486fd10e367fba2f522549d559fe3e9a738d10c4e97eed149d891453667",
+      "result_sha256": "387651eda0665466b488e241e8310f981ae9ae35c9c6c6b0da49057710ac02d8",
+      "verified_snapshot": "3c1b6764515651648a4eac8642c27e9ac3f3c7fc0d20ef19c719a0c7678b9bb8",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "同一 VM 的恢复键不能跨实例使用。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "最终项目归档与新 CPU 恢复回执",
+            "artifact_sha256": "8f3140022fc9f48ab3294339c15c3dd2fa4770806b2686e83d1f38b49d478ed3",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "固定工程恢复需要现有授权连接器签发的单对象短时票据和固定归档摘要",
+      "完整引擎恢复另需已授权 UE5 引擎来源、匹配工程和实例本地盘"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 使用私有 Drive 时须获对应目录访问许可。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "ue5-render",
+    "status": "部分通过",
+    "hardware": "T4",
+    "action": "render",
+    "script": "unreal/job.py",
+    "summary": "在 NVIDIA Vulkan 编辑器从指定地图离屏截图。JSON 或 ZIP 内的 action 须与所选动作一致。",
+    "aliases": [
+      "Unreal 渲染",
+      "UE5 截图"
+    ],
+    "drive": true,
+    "input_required": true,
+    "evidence_status": "RC6 在 Tesla T4 的 NVIDIA Vulkan 编辑器验证了包含场景主体的 640×360 和 1920×1080 图像。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "t4_staged_vulkan_editor_frames_verified",
+      "environment": "Colab Linux x86_64，UE 5.8.4 固定工程",
+      "hardware_requirements": "兼容的 NVIDIA Vulkan 驱动及运行环境，实测 T4。",
+      "invocation": "在已恢复的工作区运行 python3 scripts/studio.py campaign --state STATE workspace-ue5 stage --id WORKSPACE --name screenshot-low --gpu T4；1080p 改用 screenshot-1080。",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "本包无真实 GPU 离屏帧。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "编辑器离屏渲染",
+            "artifact_sha256": "84d416ef2c4a44ede4bfd32c77c2742a3ba9bb317834f488040a21d838067fb8",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "已授权 UE5 引擎和匹配工程",
+      "活动地图、Linux UnrealEditor、NVIDIA Vulkan 驱动"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 使用私有 Drive 时须获对应目录访问许可。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "ue5-compile",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "compile",
+    "script": "unreal/job.py",
+    "summary": "以 UBT 构建 Linux Development 目标。JSON 或 ZIP 内的 action 须与所选动作一致。",
+    "aliases": [
+      "UE C++",
+      "UBT"
+    ],
+    "drive": true,
+    "input_required": true,
+    "evidence_status": "标准 CLI 已实测冷编译、零编译与零链接的无改动构建，以及指定单源文件增量编译。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "colab_staged_ubt_compile_verified",
+      "environment": "Colab Linux x86_64，已恢复的 UE 5.8.4 固定工程",
+      "hardware_requirements": "构建动作使用 CPU。已验收工作区为 L4 或 T4；缓存复用需要匹配的系统、工具链、显卡和项目身份。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE workspace-ue5 stage --id WORKSPACE --name compile-unchanged --gpu GPU，按需要先运行 compile-cold 或 cache-restore，再运行 compile-edited。",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "本包命令组装回归使用模拟 runner。",
+        "evidence": [
+          {
+            "scope": "simulation",
+            "source": "tests.log",
+            "source_sha256": "4ea22449b86100284110b55674850efea5d7ab8ccb18a8f25deac767402d63fb",
+            "observation": "模拟 UBT/UAT 子进程。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_native_build_and_package_commands_and_payload"
+          },
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "Linux 原生编译",
+            "artifact_sha256": "06ca1fabcf626a8e4d7d69cbf87c07d7e1663a02e3153fc9ea4b1a513263a830",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "已授权 UE5 引擎和匹配工程",
+      "Linux UBT、对应编译 SDK 和 C++ 目标"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 使用私有 Drive 时须获对应目录访问许可。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "ue5-package",
+    "status": "部分通过",
+    "hardware": "L4",
+    "action": "package",
+    "script": "unreal/job.py",
+    "summary": "UAT 烹制地图并归档 Linux 游戏。JSON 或 ZIP 内的 action 须与所选动作一致。",
+    "aliases": [
+      "UE 打包",
+      "BuildCookRun"
+    ],
+    "drive": true,
+    "input_required": true,
+    "evidence_status": "L4 实测生成 Linux 包。T4 从私有 Drive 校验恢复 442,476,330 字节的包并用官方启动脚本独立运行。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "colab_staged_linux_package_and_game_verified",
+      "environment": "Colab Linux x86_64，UE 5.8.4 固定工程",
+      "hardware_requirements": "打包实测 L4。独立游戏启动实测 T4 Vulkan，需匹配驱动和足够磁盘。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE workspace-ue5 stage --id WORKSPACE --name package --gpu GPU。独立启动用 game，输入参数见 references/unreal.md。",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "打包命令夹具不证明 Linux 游戏可运行。",
+        "evidence": [
+          {
+            "scope": "simulation",
+            "source": "tests.log",
+            "source_sha256": "4ea22449b86100284110b55674850efea5d7ab8ccb18a8f25deac767402d63fb",
+            "observation": "模拟 UBT/UAT 子进程。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_native_build_and_package_commands_and_payload"
+          },
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "Linux 烹制、打包、独立游戏运行及截图",
+            "artifact_sha256": "598a392912cf20aa3395ccdd7bbfd0fcf521ddb4fd4de9cde37ff081b5b1fbd8",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "已授权 UE5 引擎和匹配工程",
+      "RunUAT、匹配 SDK、可烹制地图和目标"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 使用私有 Drive 时须获对应目录访问许可。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "ue5-mcp",
+    "status": "部分通过",
+    "hardware": "L4",
+    "action": "mcp",
+    "script": "unreal/job.py",
+    "summary": "向同 VM 已启动的 Epic 插件发送工具请求；裸 VM 缺少编辑器会话。JSON 或 ZIP 内的 action 须与所选动作一致。",
+    "aliases": [
+      "Epic MCP",
+      "编辑器工具"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "在 L4 的已启动编辑器实测固定编辑器控制。需要 UE 编辑器适配和授权工程。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "l4_staged_editor_control_verified",
+      "environment": "Colab Linux x86_64 的受监管 UE 5.8.4 编辑器会话",
+      "hardware_requirements": "实测 L4，需匹配驱动和运行时。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE workspace-ue5 editor-control --id WORKSPACE --gpu L4，先启动编辑器。AI 客户端通过 CLI 调用。",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "全新裸 VM 缺少会话；插件发现与工具执行分开核验。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "Epic MCP 工具发现与调用",
+            "artifact_sha256": "3190e010000dd8f33c3e3a6e5e80d867b85a02dae25c7276bcd46f9fa0a2623d",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "已授权 UE5 引擎和匹配工程",
+      "同 VM 已启动的授权编辑器、Epic 插件和本地服务"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 云端执行须获算力授权。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "godot-edit",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "reference",
+    "script": null,
+    "summary": "历史插件实例化并保存航标。",
+    "aliases": [
+      "Godot MCP",
+      "Godot 编辑器"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "开发候选已在新 Colab CPU 完成固定夹具的实际编辑、导入、PCK 导出和独立进程运行。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "cloud_cpu_fixture_verified",
+      "environment": "Colab Linux x86_64；Godot 4.7.2；headless",
+      "hardware_requirements": "固定夹具使用 CPU；NVIDIA 图形后端及原生桌面导出需另验。",
+      "invocation": "scripts/studio.py campaign --state STATE run --account ALIAS --recipe cpu-godot --batch-cap-cu CU",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "历史插件保存单一样本；无分发入口。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "历史插件实例化并保存航标。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      },
+      "tested_package_sha256": "aa875f06ecd3dc8975c6326e41891132d495506fef7081df12ce5e50529d2d36",
+      "result_sha256": "019042edfc78548657467f12e0e01459d065f8ed5936fd3427b3abcb1f5368d5"
+    },
+    "dependencies": [
+      "对应版本的 Godot 编辑器、工程和编辑器插件"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。"
+  },
+  {
+    "id": "godot-linux",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "build",
+    "script": null,
+    "summary": "在新 Colab CPU 导入资源、编辑场景、导出并启动 Linux 原生程序。固定 T4 配方生成两张 Godot Vulkan 帧。",
+    "aliases": [
+      "Godot Linux",
+      "Godot Vulkan"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "preview.25 新 Colab CPU 导出并运行 Linux x86_64 ELF。preview.46 新 Colab T4 实测 Godot 4.7.2 Mobile、NVIDIA Vulkan 1.4.312、两张 800×600 PNG 与整卡采样。适用固定场景和驱动 580.82.07。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "colab_cpu_native_export_and_t4_vulkan_fixture_verified",
+      "environment": "Colab Linux x86_64；Godot 4.7.2；CPU 无窗口导出或 T4 私有 Xvfb",
+      "hardware_requirements": "CPU 构建使用官方 Linux x86_64 模板。GPU 固定场景需要 T4 和 580.82.07 的 NVIDIA GLX Vulkan。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE run --account ALIAS --recipe cpu-godot-native --batch-cap-cu CU；GPU 验收改用 --recipe t4-godot-vulkan --godot-vulkan-input FIXTURE.zip",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "macOS 或 Web 回执不能证明 Linux 原生运行。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "历史 Linux Vulkan 运行及双视角截图。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      },
+      "tested_package_sha256": "73a983f943329a04322a4faafdae49c6234be1be3f671a66067801aaf1e4c936",
+      "result_sha256": "1815e4a2790275d3b29dee288e883bec115c4f1a5f0f81e35b2afa913e5d43bf",
+      "native_elf_sha256": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63",
+      "vulkan_fixture_acceptance": {
+        "skill_version": "1.0.0-preview.46",
+        "tested_package_sha256": "e2a194e0fb0f955b35b9ba0e9c3d6dc84a312df35b0275ece43f03a125807dd0",
+        "result_sha256": "ce2dd98d79ce80c09fddf652e49b92f31870b8ab0c7dfbc4d95d4d1650c97873",
+        "hardware": "Tesla T4",
+        "backend": "Vulkan 1.4.312",
+        "frames": [
+          "front.png",
+          "turn.png"
+        ]
+      }
+    },
+    "dependencies": [
+      "Godot 4.7.2 Linux x86_64 编辑器及同版本标准导出模板，配方在云端获取并校验"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。"
+  },
+  {
+    "id": "h5-webgl",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "reference",
+    "script": null,
+    "summary": "本地 h5-check 可构建可信工程。固定云端配方 cpu-h5 和 t4-h5 运行三种引擎，返回交互截图。",
+    "aliases": [
+      "H5",
+      "WebGL",
+      "WebGPU",
+      "Three.js",
+      "Babylon.js",
+      "Phaser"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "CPU SwiftShader 固定夹具经 MCP 实测；preview.27 的 t4-h5 通过独立包 CLI 在全新 Colab T4 取得三个 NVIDIA Vulkan WebGL 交互截图。",
+    "verification": {
+      "entrypoint": "owner_cli_and_mcp",
+      "current_skill": "colab_cpu_and_t4_fixed_fixture_verified",
+      "renderer": "Chrome SwiftShader / ANGLE NVIDIA Vulkan 1.4.312",
+      "cloud": "cpu_swiftshader_and_t4_vulkan_verified",
+      "environment": "macOS 本地构建；Colab Linux x86_64 CPU 与 Tesla T4 固定测试",
+      "hardware_requirements": "本机构建可使用 CPU 和软件 WebGL。硬件配方要求 NVIDIA T4 及匹配的 Vulkan EGL 用户态驱动。",
+      "invocation": "scripts/studio.py h5-check；Colab 固定配方 cpu-h5、t4-h5（CLI campaign 或已获授权的 stdio MCP）",
+      "tested_package_sha256": "5f03262d65c205b631c3fb9d17b9b67dbe221c502c959ad90205baed583383f8",
+      "result_sha256": "a00592dcb4d3f01fe78847c045103583e23eb6d8ca476ff59ba886f418f57888",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "旧包使用 SwiftShader；云端 GPU 与新包实际运行待验。",
+        "evidence": [
+          {
+            "scope": "older_distribution",
+            "source": "h5.json",
+            "source_sha256": "75de6b7579239cbd74c3f6a35b8af94e0e1e91d56818c8b1aae6dbc1c26208cb",
+            "observation": "本地构建和测试通过，软件渲染。",
+            "package": {
+              "version": "1.0.0-preview.1",
+              "sha256": "c211ef4a3256590f95cde606acd5c169f21e3ac5bc36f0dff72d8febaccbf8f7"
+            }
+          }
+        ]
+      }
+    },
+    "owner_cli": "h5-check",
+    "dependencies": [
+      "Node.js、npm",
+      "可信项目含 build/test",
+      "浏览器和 WebGL 后端"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。"
+  },
+  {
+    "id": "wechat-build",
+    "status": "部分通过",
+    "hardware": "local-cpu",
+    "action": "build",
+    "script": null,
+    "summary": "官方 miniprogram-ci 离线分析并编译可信小游戏 ZIP，输出编译 ZIP 和回执。",
+    "aliases": [
+      "原生微信小游戏",
+      "miniprogram-ci"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "本机 macOS 禁网编译通过；服务端与宿主运行未测。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "command": "wechat-build",
+      "current_skill": "local_cpu_verified",
+      "environment": "macOS 本机 构建；微信 iOS/Android 待验",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "python3 scripts/studio.py wechat-build --sdk SDK --input GAME.zip --output-dir NEW_DIR",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "离线编译不含上传、服务端签名、开发者工具或真机。",
+        "evidence": [
+          {
+            "scope": "working_copy",
+            "source": "receipt.json",
+            "source_sha256": "04f6d9020defe196553322c0641846d3399f46fb0f1ea9f4079323331cbca08d",
+            "observation": "待集成。官方 SDK 2.1.31 离线编译四文件工程；未上传、未测真机。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "9d6fbdfcbc9486df5159beef1fb5d38a0158604d08ac6fae53e7d3345117b86b"
+            },
+            "output_sha256": "9fc8e2bb7cf84588048584a8d2aa6bb35cab4b65edb3c773c651164a4d84d216"
+          },
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "历史原生微信工程与规则包构建；模拟器第三关末步未通过。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      }
+    },
+    "owner_cli": "wechat-build",
+    "dependencies": [
+      "工作副本需 Node.js、miniprogram-ci 2.1.31 和微信小游戏工程"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 本地离线夹具无需业务私钥；上传或发布另需平台权限。"
+  },
+  {
+    "id": "cocos-wechat",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "reference",
+    "script": null,
+    "summary": "历史 Cocos 3.8.8 开源 runtime 编译及微信首屏；Creator 编辑器与触摸待验。",
+    "aliases": [
+      "Cocos Creator",
+      "Cocos 微信"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "历史样本；预览版无入口",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "macOS 本机 构建；微信 iOS/Android 待验",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "历史 runtime 首屏；本包 cocos-web 入口仅目标 Web。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "历史 Cocos 3.8.8 开源 runtime 编译及微信首屏；Creator 编辑器与触摸待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Creator 3.8.8、微信构建适配和小游戏工程",
+      "微信测试宿主"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "taptap-build",
+    "status": "部分通过",
+    "hardware": "local-cpu",
+    "action": "convert",
+    "script": null,
+    "summary": "已导出微信工程 ZIP 经受信任的 TapTap 扩展转为小游戏包，见 studio.py taptap-convert --help。",
+    "aliases": [
+      "TapTap",
+      "TapTap Maker"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "本地实际转换并检查构建产物；尚未在 TapTap 客户端运行。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "command": "taptap-convert",
+      "current_skill": "local_conversion_verified",
+      "environment": "macOS 本机 转换；TapTap 客户端待验",
+      "hardware_requirements": "CPU；内存和磁盘随输入规模。",
+      "invocation": "scripts/studio.py taptap-convert",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "PARTIAL",
+        "limitations": "转换及 ZIP 结构已测；客户端加载、触摸、发布仍待验。",
+        "evidence": [
+          {
+            "scope": "distribution_run",
+            "source": "tests.log",
+            "source_sha256": "4ea22449b86100284110b55674850efea5d7ab8ccb18a8f25deac767402d63fb",
+            "observation": "真实离线扩展转换小游戏夹具，校验 ZIP 内容与哈希，验证拒绝覆盖。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "case": "test_converted_payload_and_no_overwrite"
+          },
+          {
+            "scope": "older_distribution",
+            "source": "tap.json",
+            "source_sha256": "f5909509e562f8e643ab68af240123236261695187dcb5d5cdcda888e00953e6",
+            "observation": "扩展 1.2.2 转换成功，ZIP 为 152368 字节。",
+            "package": {
+              "version": "1.0.0-preview.1",
+              "sha256": "c211ef4a3256590f95cde606acd5c169f21e3ac5bc36f0dff72d8febaccbf8f7"
+            }
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Node.js、已安装的受信任 TapTap 转换扩展",
+      "微信工程 ZIP"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 需合法安装扩展；发布另需平台授权。"
+  },
+  {
+    "id": "unity",
+    "status": "实验性",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "历史 CLI MCP 未连到已授权编辑器；导出和 GPU 渲染待验。",
+    "aliases": [
+      "Unity 编辑器",
+      "unity-payload"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "历史样本；预览版无入口",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "macOS 工作站核查；Linux 编辑器为规划环境。",
+      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。 目录中的 L4 标签不代表本地编辑或 CPU 夹具的最低要求。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "BLOCKED",
+        "limitations": "本机未找到可配对有效许可的 Editor；仅能检查夹具，分发包也未提供可调用入口。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "平台构建与恢复检查",
+            "artifact_sha256": "6b9138024ee5735d652e5a06006c59c655923e04a1d1534604fef797717cf2e0",
+            "observation": "既有索引中的历史产物摘要。"
+          },
+          {
+            "scope": "environment_check",
+            "source": "editor-scope/REPORT.md",
+            "source_sha256": "cc5ec24bed94a969fb064b8f6751d7b1e57d58f6d745de5a86588d18cfaafcc8",
+            "observation": "macOS arm64 静态检查未取得兼容编辑器与有效许可的组合；未启动编辑器，未查询账号席位。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Unity 编辑器及许可证",
+      "对应构建支持、工程",
+      "使用 MCP 时需匹配插件与会话"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "tuanjie",
+    "status": "实验性",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "历史 Linux CLI 与 Codely 包检查；编辑器会话与 MCP 握手待验。",
+    "aliases": [
+      "团结引擎",
+      "Codely"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "历史样本；预览版无入口",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "macOS 工作站核查；Linux 编辑器为规划环境。",
+      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。 目录中的 L4 标签不代表本地编辑或 CPU 夹具的最低要求。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "BLOCKED",
+        "limitations": "本机未找到可配对有效许可的 Editor；仅能检查夹具，分发包也未提供可调用入口。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "历史 Linux CLI 与 Codely 包检查；编辑器会话与 MCP 握手待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          },
+          {
+            "scope": "environment_check",
+            "source": "editor-scope/REPORT.md",
+            "source_sha256": "cc5ec24bed94a969fb064b8f6751d7b1e57d58f6d745de5a86588d18cfaafcc8",
+            "observation": "macOS arm64 静态检查未取得兼容编辑器与有效许可的组合；未启动编辑器，未查询账号席位。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "团结引擎 编辑器及许可证",
+      "对应构建支持、工程",
+      "使用 MCP 时需匹配插件与会话"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "pbr-animation",
+    "status": "部分通过",
+    "hardware": "local-cpu",
+    "action": "reference",
+    "script": null,
+    "summary": "后台 Blender 烘焙固定航标的 PBR 通道、生成双骨骼扫描动画并验证 GLB。",
+    "aliases": [
+      "PBR",
+      "机械绑定",
+      "动画",
+      "rigged-beacon"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "固定航标生产流程。角色自动绑定、动画重定向及 Colab GPU 分开验收。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "fixed_fixture_only",
+      "environment": "macOS 后台 Blender 5.3.0，Cycles CPU",
+      "hardware_requirements": "后台 Blender 与 Cycles CPU。",
+      "invocation": "python3 scripts/studio.py blender-pbr --input beacon.blend --albedo beacon_albedo.png NEW.zip",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "工作副本夹具验证烘焙与贴图；不覆盖角色动作或动画重定向。",
+        "evidence": [
+          {
+            "scope": "working_copy",
+            "source": "receipt.json",
+            "source_sha256": "ebbed9a33970c1985a25d911e44492aee3a130e1c1aaef06f27fcbf3304e0256",
+            "observation": "待集成。Blender 5.3.0 macOS CPU 完成 64×64 EMIT 烘焙和两级 GLB 回读（320、112 面）；未验证角色动画、CUDA 或 OptiX。"
+          },
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "Blender 航标材质、刚性蒙皮、两秒关键帧与 H5 播放有样本。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      },
+      "command": "blender-pbr"
+    },
+    "dependencies": [
+      "可信的原航标 .blend 与对应原始 albedo PNG",
+      "Blender 5.3.0 后台模式与内置 glTF 支持"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。"
+  },
+  {
+    "id": "mesh-lod",
+    "status": "部分通过",
+    "hardware": "local-cpu",
+    "action": "reference",
+    "script": null,
+    "summary": "后台 Blender 生成固定 QA 网格、烘焙基色并构建及验证两级 LOD。",
+    "aliases": [
+      "LOD",
+      "减面",
+      "UV",
+      "烘焙",
+      "FBX"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "集成夹具已在本机 Blender 5.3.0 验证；通用任意网格减面与 Linux GPU 分开验收。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "command": "blender-fixture",
+      "current_skill": "fixed_fixture_only",
+      "environment": "macOS 后台 Blender 5.3.0 已通过烘焙和回读；云端 Blender 单独验收",
+      "hardware_requirements": "固定检验工程使用 CPU 烘焙；GPU 渲染由独立模块承担。",
+      "invocation": "python3 scripts/studio.py blender-fixture NEW.zip",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "球体夹具与历史单一车型不能证明任意模型的质量。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "固定机位美术比较与导出检查",
+            "artifact_sha256": "cfd7e740433ae5d3fedb9fa9bc08364f0019bcf81fe980b648418499959b782b",
+            "observation": "既有索引中的历史产物摘要。"
+          },
+          {
+            "scope": "working_copy",
+            "source": "receipt.json",
+            "source_sha256": "ebbed9a33970c1985a25d911e44492aee3a130e1c1aaef06f27fcbf3304e0256",
+            "observation": "待集成。Blender 5.3.0 macOS CPU 完成 64×64 EMIT 烘焙和两级 GLB 回读（320、112 面）；未验证角色动画、CUDA 或 OptiX。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Blender 减面、UV、贴图及 GLB 回读",
+      "LOD 质量检查"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。"
+  },
+  {
+    "id": "ue5-pie",
+    "status": "部分通过",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "对固定验收工程执行 PIE 或 Blueprint 往返，记录实际编辑器回执。",
+    "aliases": [
+      "PIE",
+      "蓝图",
+      "Chaos 车辆"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "L4 实测 PIE 启停与车辆移动，T4 实测 Blueprint 创建、修改、编译、保存并重开。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "staged_l4_pie_and_t4_blueprint_verified",
+      "environment": "Colab Linux x86_64，已启动的 UE 5.8.4 固定工程",
+      "hardware_requirements": "L4 实测 PIE，T4 实测 Blueprint。",
+      "invocation": "python3 scripts/studio.py campaign --state STATE workspace-ue5 stage --id WORKSPACE --name pie --gpu L4；已启动 T4 编辑器时可用 --name blueprint --gpu T4。",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "历史驾驶与蓝图样本；当前无包级启动入口。",
+        "evidence": [
+          {
+            "scope": "historical_project",
+            "source": "references/provenance.json",
+            "subject": "PIE 驾驶采样",
+            "artifact_sha256": "0c058eef03552c391940588041aa14a156c625109225ba2c4da0090abbd6bc22",
+            "observation": "既有索引中的历史产物摘要。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "授权 UE 编辑器、可驾驶地图、蓝图、PIE 会话"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 需对应编辑器或私有引擎授权。"
+  },
+  {
+    "id": "auto-rig",
+    "status": "尚未验证",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "UniRig 和 Rigify 通用角色绑定及重定向待验。",
+    "aliases": [
+      "自动绑定",
+      "骨骼",
+      "UniRig",
+      "Rigify"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "候选未测",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "Blender / Linux（规划）",
+      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。 目录中的 L4 标签不代表本地编辑或 CPU 夹具的最低要求。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "后端尚未选定；绑定、权重和动作重定向待验。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "UniRig 和 Rigify 通用角色绑定及重定向待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Rigify 或 UniRig、骨架和角色网格"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "music",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "game-audio",
+    "script": "modules/game_audio.py",
+    "summary": "本机 CPU 生成 10 秒益智循环配乐。Flow Music 为用户可选的浏览器流程。",
+    "aliases": [
+      "游戏配乐",
+      "Flow Music",
+      "flowmusic.app",
+      "背景音乐",
+      "BGM",
+      "音乐",
+      "配乐",
+      "ACE-Step",
+      "MusicGen"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "本机 CPU CLI 实际生成并解码",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "local_cpu_wav_verified",
+      "environment": "macOS arm64 CPU",
+      "hardware_requirements": "CPU。",
+      "invocation": "python3 scripts/studio.py game-audio --preset puzzle-loop --output new.wav",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "成曲、时长与发布用途待验。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "ACE-Step、MusicGen 候选；成曲与用途许可须按模型核对。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      },
+      "limitations": "固定音乐预设。ACE-Step、MusicGen 及 Flow Music 已登录生成待验。",
+      "guide": "references/game-audio.md"
+    },
+    "dependencies": [
+      "Python 3 标准库"
+    ],
+    "authorization": "本机 CLI 使用 0 CU。Flow Music 使用已登录的用户账号及用户同意的生成额度。"
+  },
+  {
+    "id": "sound-effects",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "game-audio",
+    "script": "modules/game_audio.py",
+    "summary": "本机 CPU 生成按钮、拾取、失败、脚步、撞击和转场 WAV。",
+    "aliases": [
+      "游戏音效",
+      "SFX",
+      "按钮音效",
+      "拾取音效",
+      "音效",
+      "Stable Audio"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "本机 CPU CLI 实际生成并解码",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "local_cpu_wav_verified",
+      "environment": "macOS arm64 CPU",
+      "hardware_requirements": "CPU。",
+      "invocation": "python3 scripts/studio.py game-audio --preset pickup --output new.wav",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "音效生成、采样率与结果验收待做。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "Stable Audio Open Small 候选，音效生成待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      },
+      "limitations": "固定短音效预设。Stable Audio Open Small 文本生音效待验。",
+      "guide": "references/game-audio.md"
+    },
+    "dependencies": [
+      "Python 3 标准库"
+    ],
+    "authorization": "本机 CLI 使用 0 CU。Flow Music 使用已登录的用户账号及用户同意的生成额度。"
+  },
+  {
+    "id": "promo-video",
+    "status": "尚未验证",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "Wan2.1 1.3B 候选，宣传片生成与跨镜一致性待验。",
+    "aliases": [
+      "宣传视频",
+      "Wan2.1"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "候选未测",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "Linux（规划）",
+      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "显存峰值、实际视频与跨镜一致性待验。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "Wan2.1 1.3B 候选，宣传片生成与跨镜一致性待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Wan2.1 1.3B、匹配的 GPU 推理栈、视频编码器"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "trellis2",
+    "status": "尚未验证",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "TRELLIS.2 的依赖授权、显存与实际推理待验。",
+    "aliases": [
+      "TRELLIS.2",
+      "TRELLIS 2"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "候选未测",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "Linux（规划）",
+      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "第一代 TRELLIS 的证据不覆盖第二代。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "TRELLIS.2 的依赖授权、显存与实际推理待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "TRELLIS.2、对应权重与 CUDA 扩展"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "hunyuan3d",
+    "status": "尚未验证",
+    "hardware": "L4",
+    "action": "reference",
+    "script": null,
+    "summary": "混元 2.0、2.1、2mini 仅有历史选型；形状/PBR 待验。",
+    "aliases": [
+      "Hunyuan3D",
+      "混元3D"
+    ],
+    "drive": false,
+    "input_required": false,
+    "evidence_status": "候选未测",
+    "verification": {
+      "entrypoint": "planning_only",
+      "current_skill": "no_runnable_skill_entry",
+      "environment": "Linux（规划）",
+      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。",
+      "invocation": "仅规划；此包未提供执行命令",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "NOT TESTED",
+        "limitations": "具体版本、形状/PBR 产物及显存待验。",
+        "evidence": [
+          {
+            "scope": "documentation",
+            "source": "references/capabilities.md",
+            "observation": "混元 2.0、2.1、2mini 仅有历史选型；形状/PBR 待验。",
+            "basis": "历史描述或选型说明；未提供本版本运行回执。"
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "选定混元 2.0、2.1 或 2mini 后准备对应权重与依赖"
+    ],
+    "authorization": "须有输入资产和相应工具的合法使用权。 核对所选代码、权重及产物的用途许可。"
+  },
+  {
+    "id": "cocos-web",
+    "status": "部分通过",
+    "hardware": "local-cpu",
+    "action": "build",
+    "script": null,
+    "summary": "用已安装的 Cocos Creator 3.8.8 官方编译模块构建最小 Web 运行时和静态 ZIP。",
+    "aliases": [
+      "Cocos Web",
+      "Cocos HTML5"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "preview.35 通过统一 CLI 构建运行时，实际使用 Cocos GFX 在 Apple M4 Metal 和 SwiftShader 两个 WebGL 后端各输出两帧。Creator 编辑器导出和平台宿主待验。",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "command": "cocos-web",
+      "current_skill": "cocos_runtime_webgl_verified",
+      "environment": "macOS 后台 Node 构建，实际验证 Chrome 的 ANGLE Metal Apple M4 与 SwiftShader WebGL。",
+      "hardware_requirements": "构建使用 CPU；后续运行需支持 WebGL 的浏览器。Colab NVIDIA、Creator 完整场景构建和平台宿主待验。",
+      "invocation": "scripts/studio.py cocos-web --engine ENGINE --input FIXTURE_ZIP --output NEW_ZIP",
+      "tested_package_sha256": "18db914de3fba30b67711d01b62ce9089d2051c88a33e24783c815046b6767fb",
+      "render_receipt_sha256": "d8ce58fdbb941521ffaeb713ea638c5ba90c7f353b9b83ada902fd9d56936a51",
+      "result_sha256": "924d829ae9176e7e47b213e5eb2325da79f490e39bad543aad86a749ba30acad",
+      "previous_package_acceptance": {
+        "package": {
+          "version": "1.0.0-preview.2",
+          "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+        },
+        "status": "PASS",
+        "limitations": "只覆盖最小 Web runtime；未验证 Creator 完整工程导出、通关、微信或真机。",
+        "evidence": [
+          {
+            "scope": "distribution_run",
+            "source": "browser.json",
+            "source_sha256": "6b31f02ab618d6f31314fe8d7847143e66f8ff356c8c9b1f5736f755cd0b70b7",
+            "observation": "最小 runtime ZIP 构建成功，浏览器加载三个响应，摘要与 ZIP 一致，无页面异常。",
+            "package": {
+              "version": "1.0.0-preview.2",
+              "sha256": "15def05ff788ba9f37d2b53e4f7854839bc2fffd2ae97e0ba750dda7890d7344"
+            },
+            "zip_sha256": "6182580cbcb6ae403c53808e59b02ffa979031f7fa7316790f32240cea6dfd4e",
+            "bytes": 362704
+          }
+        ]
+      }
+    },
+    "dependencies": [
+      "Node.js",
+      "Creator 3.8.8 engine with installed @cocos/ccbuild"
+    ],
+    "authorization": "所有者 CLI，使用已合法安装的 Creator"
+  }
+]

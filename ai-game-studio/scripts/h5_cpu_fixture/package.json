@@ -1,0 +1,15 @@
+{
+  "name": "studio-cpu-h5-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node qa.mjs build",
+    "test": "node qa.mjs test"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "babylonjs": "9.38.1",
+    "phaser": "4.2.1",
+    "playwright-core": "1.65.2"
+  }
+}
