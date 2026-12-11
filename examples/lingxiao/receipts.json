@@ -1,0 +1,95 @@
+{
+  "skill_version": "1.0.0",
+  "model_exchange": {
+    "format": "gltf",
+    "blender_version": "5.3.0",
+    "empty_scene_before_reimport": true,
+    "source_geometry": {
+      "mesh_objects": 1,
+      "vertices": 25302,
+      "triangles": 32912
+    },
+    "reimport_geometry": {
+      "mesh_objects": 1,
+      "vertices": 66938,
+      "triangles": 32912
+    },
+    "source_sha256": "9c8e392fdada6878cf196cfcacf7365d813336fabdc7aa103e9bea81d48a96a3",
+    "files": [
+      {
+        "path": "model.bin",
+        "sha256": "e4e11768797d7b5f5a2d64f17f2926ff454a93084a1052496558be3395c8fea2",
+        "bytes": 1803984
+      },
+      {
+        "path": "model.gltf",
+        "sha256": "98c80430bba1bba0152e7b45509896356f4a13b1460077ef8b6b9969f643827a",
+        "bytes": 6787
+      }
+    ]
+  },
+  "local_audio": [
+    {
+      "preset": "whoosh",
+      "seed": 0,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_s": 0.45,
+      "loop": false,
+      "backend": "procedural-cpu",
+      "bytes": 43244,
+      "sha256": "5ec8eb46df273564b0ba2b6cb227616edfaac6cf930b9f7fe72dc7b779c571ab",
+      "compute_units_requested": 0
+    },
+    {
+      "preset": "impact",
+      "seed": 0,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_s": 0.34,
+      "loop": false,
+      "backend": "procedural-cpu",
+      "bytes": 32684,
+      "sha256": "e569e0f91627e7c7b309784c123bbc044a51c28b6526dc57da81e7fa4e067ae2",
+      "compute_units_requested": 0
+    },
+    {
+      "preset": "pickup",
+      "seed": 0,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_s": 0.46,
+      "loop": false,
+      "backend": "procedural-cpu",
+      "bytes": 44204,
+      "sha256": "1ebae9b665f92dc03faa0aa5e9397142a64a498b8e458a6fa9c858a6e1cd47ea",
+      "compute_units_requested": 0
+    }
+  ],
+  "film": {
+    "renderer": "Custom Metal scene for this example",
+    "gpu": "Apple M4",
+    "static_triangles": 2648460,
+    "master_dimensions": [
+      1920,
+      1080
+    ],
+    "samples_per_frame": 4,
+    "frame_count": 576,
+    "fps": 24,
+    "duration_seconds": 24,
+    "render_and_intermediate_encode_wall_seconds": 111.346,
+    "colab_compute_units": 0
+  },
+  "repository_video": {
+    "path": "lingxiao.mp4",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "cfb6aca412d00d72fd0c09e96203d557e89c3c858773f442adc9a89d423675e9"
+  }
+}
