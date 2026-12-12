@@ -130,6 +130,9 @@ def dispatch(args):
     if command == "profiles":
         import profiles
         return profiles.run(args)
+    if command == "auto-rig":
+        import rig_cli
+        return rig_cli.run(args)
     if command == "kokoro":
         sys.path.insert(0, str(ROOT / "modules"))
         from kokoro import synthesize
@@ -274,6 +277,8 @@ def main():
     account.add_argument("--pin-first", action="store_true")
     for cmd in ("doctor","capabilities","tools"):
         sub.add_parser(cmd)
+    import rig_cli
+    rig_cli.configure(sub.add_parser("auto-rig", help="Bind a GLB, retarget an action, or create Rigify controls"))
     sub.add_parser("plan").add_argument("task")
     fixture = sub.add_parser("blender-fixture", help="Bake and verify the fixed Blender QA asset in background")
     fixture.add_argument("output", type=Path, help="New ZIP with scene, texture, LODs and receipt")

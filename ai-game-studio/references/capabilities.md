@@ -49,7 +49,7 @@ python3 scripts/compute.py run --script prepared/job.py --hardware L4 --input pr
 | pbr-animation | 部分通过 | `blender-pbr` 从原航标场景和基色图烘焙 PBR 通道、生成双骨骼扫描动画并验证 GLB。 |
 | mesh-lod | 部分通过 | 出租车历史样本含 LOD 与多角度质检；任意模型批处理待验。 |
 | ue5-pie | 部分通过 | 历史 PIE 车辆控制、蓝图资产创建保存与独立游戏驾驶有回执。 |
-| auto-rig | 尚未验证 | UniRig 和 Rigify 通用角色绑定及重定向待验。 |
+| auto-rig | 部分通过 | [单人 A 姿 GLB 自动绑骨和动作重定向](rig.md)，可另生成 Rigify 控制器。尚未覆盖独立手指和表情。 |
 | music | 部分通过 | 本机 CPU 的 `puzzle-loop` 程序化配乐已通过 CLI 生成和 PCM 解码。通用模型生成及 Flow Music 登录后执行待验。 |
 | sound-effects | 部分通过 | 本机 CPU 的六种程序化短音效已通过 CLI 生成和 PCM 解码。Stable Audio Open Small 的文本生音效待验。 |
 | promo-video | 尚未验证 | Wan2.1 1.3B 候选，宣传片生成与跨镜一致性待验。 |
@@ -124,6 +124,6 @@ preview.39 的独立安装包使用 `profiles restore-file` 从两套本地内�
 python3 scripts/studio.py blender-pbr --input beacon.blend --albedo beacon_albedo.png NEW.zip
 ```
 
-ZIP 包含带嵌入贴图的 GLB、金属度和粗糙度图、三张 480×480 预览和校验回执。配方按航标的结构生成 `Pedestal` 和 `ScanHead` 双骨骼，输出两秒循环。角色自动绑定和动作重定向待验收。
+ZIP 包含带嵌入贴图的 GLB、金属度和粗糙度图、三张 480×480 预览和校验回执。配方按航标的结构生成 `Pedestal` 和 `ScanHead` 双骨骼，输出两秒循环。人形角色请使用独立的 [auto-rig](rig.md) 入口。
 
 Kokoro 的所有者 CLI 命令为 `python3 scripts/studio.py kokoro --input phonemes.json --model-dir /path/to/kokoro --output new.wav`。在装有 NumPy、onnxruntime 的解释器中运行。模型目录布置见上表。标准输出含实际后端、模型载入和推理耗时。既有 WAV 保留。云实例内仍可使用原 worker 环境变量入口。

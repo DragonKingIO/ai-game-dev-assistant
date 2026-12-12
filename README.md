@@ -1,18 +1,25 @@
 # AI Game Dev Assistant
 
-[简体中文](README.zh-CN.md) · [Watch the 24-second demo](examples/lingxiao/lingxiao.mp4) · [Try the example](examples/lingxiao/README.md) · [Skill instructions](ai-game-studio/SKILL.md)
+[简体中文](README.zh-CN.md) · [Character rigging](ai-game-studio/references/rig.md) · [Try a sample](examples/lingxiao/README.md) · [SKILL.md](ai-game-studio/SKILL.md)
 
-**Give your coding agent a game development task in plain language.** AI Game Dev Assistant is an Agent Skill and Python CLI for converting 3D assets with Blender, making game sound effects, and running supported GPU jobs on Google Colab.
+**Ask your coding agent to rig a 3D character, retarget motion, make sound effects or run Blender on a Google Colab GPU.** AI Game Dev Assistant is an Agent Skill and Python CLI for Codex, Antigravity, Claude Code and other agents with file and terminal access. MCP is optional.
 
-[![Above the Clouds. A sword rider flies between mountain pagodas and through golden gates in a 3D scene. Open the video with sound.](examples/lingxiao/preview.gif)](examples/lingxiao/lingxiao.mp4)
+![Sky Rider gliding above the water with his hands folded behind his back](examples/cloud/Sky-Rider.jpg)
 
-**Above the Clouds · 凌霄** — [MP4 with music and bilingual captions](examples/lingxiao/lingxiao.mp4) · [Pagoda GLB](examples/lingxiao/pagoda.glb) · [Run receipts](examples/lingxiao/receipts.json)
+**“Let him settle his feet before he folds his hands behind his back. It should look effortless.”** That was our direction for *Sky Rider*. With GPT-6.3 Astra in Codex, we adjusted the motion, checked all 804 frames for intersections between the left hand and the opposite bracer, and ran GPU rendering through the Skill. The reusable tools rig and retarget 23 body joints. This shot also used the character’s existing finger joints.
 
-The Skill called Blender to convert the pagoda from GLB to glTF, reimported it and confirmed the count stayed at **32,912 triangles**. It also generated the whoosh, impact and chime heard at each gate. The agent wrote a separate Metal renderer for the flight and an original score. The 1080p master was rendered locally on an Apple M4 using **0 Colab compute units**.
+| [Home Lights · Chengqi Lou](examples/cloud/Home-Lights.jpg) | [Inside the Pagoda · Yingxian](examples/cloud/Inside-the-Pagoda.jpg) |
+| --- | --- |
+| ![Timber galleries inside the circular courtyard](examples/cloud/Home-Lights.jpg) | ![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg) |
+| 24 seconds from the gate through the galleries to a view of all four rings. | 36 seconds from an eaves bell into the inner hall and back out. |
+
+These are frames from three cloud renders. Both architectural films use Blender Cycles and interpret details of real sites. Each film used custom scene and camera scripts. This repository ships the reusable tools. Private character assets and production projects remain separate.
+
+[Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
 
 ## Try it with your AI assistant
 
-On **macOS or Linux**, install Git and Python 3.12 or later. Clone the repository and open its folder in your coding tool. While the repository is private, Git needs access to it.
+On **macOS or Linux**, install Git and Python 3.12 or later. Clone the repository and open its folder in your coding tool.
 
 ```sh
 git clone https://github.com/DragonKingIO/ai-game-dev-assistant.git
@@ -52,6 +59,7 @@ Use **`ai-game-studio`** in your prompts. This is the installed name retained fr
 
 | Ask your agent | What you get | Requirements |
 | --- | --- | --- |
+| “Rig this A-pose character and transfer a motion clip.” | [Animated GLB and optional static Rigify controls](ai-game-studio/references/rig.md) | Single humanoid mesh, compatible GLB animation, NumPy and SciPy. Blender for controls. |
 | “Make footsteps, a pickup chime and a loop for a puzzle scene.” | [Local WAV files](ai-game-studio/references/game-audio.md) | Python. Procedural presets. |
 | “Convert this tower GLB to glTF and check the mesh.” | [Model ZIP and geometry receipt](examples/lingxiao/README.md) | Blender on your PATH. |
 | “Plan a GPU render of my packed Blender scene. Do not allocate yet.” | [T4 render plan](ai-game-studio/references/adaptive-workspace.md), then a PNG for an authorized render | Packed dependencies, active camera and available compute. |
@@ -61,7 +69,7 @@ Use **`ai-game-studio`** in your prompts. This is the installed name retained fr
 
 ## What actually ran on Google Colab?
 
-These are separate runs with specific inputs. The video above uses the local workflow.
+The following benchmarks come from separate runs with specific inputs.
 
 | Recorded run | Observed result |
 | --- | --- |

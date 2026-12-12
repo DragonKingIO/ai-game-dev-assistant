@@ -1,18 +1,25 @@
 # AI 游戏开发助手 · AI Game Dev Assistant
 
-[English](README.md) · [看 24 秒演示](examples/lingxiao/lingxiao.mp4) · [用同一个模型试一次](examples/lingxiao/README.zh-CN.md) · [给 AI 的操作说明](ai-game-studio/SKILL.md)
+[English](README.md) · [安装](#怎么安装到自己的游戏项目) · [角色绑骨](ai-game-studio/references/rig.md) · [可复现的小样](examples/lingxiao/README.zh-CN.md) · [SKILL.md](ai-game-studio/SKILL.md)
 
-**用一句话，让 AI 编程助手调用游戏开发工具。** 这套 Agent Skill 和 Python 命令行工具可以在本机调用 Blender 转换三维模型、生成游戏音效，也能用你授权的 Google Colab GPU 执行已支持的渲染、模型推理和游戏构建任务。
+**用自然语言让编程助手处理 3D 角色、制作音效、调用 Blender 和 Google Colab GPU。** AI 游戏开发助手是一套 Agent Skill 和 Python CLI。用 Codex、Antigravity、Claude Code 或其他能读文件、运行命令的助手就可以开始。MCP 可选。
 
-[![《凌霄》御剑穿过山塔、云海和金色阵门。点击查看带音乐的演示视频。](examples/lingxiao/preview.gif)](examples/lingxiao/lingxiao.mp4)
+![《凌霄》落剑后，人物负手穿过水面与红枫](examples/cloud/Sky-Rider.jpg)
 
-**《凌霄》** · [中英字幕有声版 MP4](examples/lingxiao/lingxiao.mp4) · [山塔模型 GLB](examples/lingxiao/pagoda.glb) · [运行回执](examples/lingxiao/receipts.json)
+**「站稳了再背手，看起来要毫不费力。」** 这是我们给《凌霄》的动作反馈。在 Codex 里，我们用 GPT-6.3 Astra 调整了动作，检查了 804 帧中左手与对侧护腕的穿插，并通过 Skill 调用云端 GPU 渲染。通用工具负责 23 关节身体绑定与动作重定向，本片另外复用了角色已有的手指骨骼。
 
-片中的六层山塔经过 Skill 调用 Blender 从 GLB 转成 glTF，清空场景后重新导入，转换前后均为 **32,912 个三角面**。穿过阵门时的破风声、撞击声和提示音也由 Skill 生成。AI 另行编写了本片的 Metal 渲染器并制作原创配乐。1080p 母版由本机 Apple M4 渲染，消耗 **0 CU**。
+| [家山入夜 · 承启楼](examples/cloud/Home-Lights.jpg) | [入塔听风 · 应县木塔](examples/cloud/Inside-the-Pagoda.jpg) |
+| --- | --- |
+| ![承启楼内院木廊](examples/cloud/Home-Lights.jpg) | ![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg) |
+| 24 秒，从门洞穿进内院，绕过木廊再看四环。 | 36 秒，从檐铃进入塔心，掠过莲座后退到远景。 |
+
+三张图取自云端成片。两部建筑短片用 Blender Cycles 制作，取材于真实建筑，细部含艺术推演。三部片均使用专门的场景和镜头脚本，源码仓库提供可复用工具，私有角色和制作工程未随附。
+
+想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
 
 ## 第一次用，直接把这段话交给 AI
 
-在 **macOS 或 Linux** 上准备 Git 和 Python 3.12 或更高版本。下载项目，用 AI 编程工具打开仓库目录。仓库私有期间，需要有读取权限的 GitHub 账号。
+在 **macOS 或 Linux** 上准备 Git 和 Python 3.12 或更高版本。下载项目，用 AI 编程工具打开仓库目录。
 
 ```sh
 git clone https://github.com/DragonKingIO/ai-game-dev-assistant.git
@@ -52,6 +59,7 @@ python3 ai-game-studio/install.py install --client codex --project "/你的游�
 
 | 你可以这样说 | 能拿到什么 | 需要准备 |
 | --- | --- | --- |
+| 「给这个 A 姿角色绑骨，套用另一段 GLB 动作。」 | [带动画的 GLB，另可生成 Rigify 静态控制工程](ai-game-studio/references/rig.md) | 单人网格、兼容的动作源、NumPy 和 SciPy。控制工程另需 Blender |
 | 「给解谜场景做脚步、拾取提示和一段循环配乐。」 | [本地 WAV 文件](ai-game-studio/references/game-audio.md) | Python，使用程序合成预设 |
 | 「把这座塔从 GLB 转成 glTF，检查网格。」 | [模型 ZIP 和几何回执](examples/lingxiao/README.zh-CN.md) | 终端能找到 Blender |
 | 「先评估这个 Blender 场景能否用 T4 渲染，不要开机。」 | [渲染计划](ai-game-studio/references/adaptive-workspace.md)，实际授权执行后可取回 PNG | 依赖已打包且有活动相机的场景、可用算力 |
@@ -61,7 +69,7 @@ python3 ai-game-studio/install.py install --client codex --project "/你的游�
 
 ## 用 Google Colab 真正跑过哪些任务？
 
-下表是独立的云端实测。上方《凌霄》使用本地流程。
+下表记录了其他独立任务的实测范围。
 
 | 实测任务 | 实际结果 |
 | --- | --- |

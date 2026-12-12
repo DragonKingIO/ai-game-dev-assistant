@@ -1553,26 +1553,33 @@
   },
   {
     "id": "auto-rig",
-    "status": "尚未验证",
-    "hardware": "L4",
-    "action": "reference",
-    "script": null,
-    "summary": "UniRig 和 Rigify 通用角色绑定及重定向待验。",
+    "status": "部分通过",
+    "hardware": "cpu",
+    "action": "auto-rig",
+    "script": "scripts/rig_cli.py",
+    "summary": "用 A 姿单人 GLB 自动定位人体关节、蒙皮并转移动作。可选 Blender Rigify 制作控制器。",
     "aliases": [
       "自动绑定",
+      "自动绑骨",
       "骨骼",
-      "UniRig",
-      "Rigify"
+      "蒙皮",
+      "动作重定向",
+      "重定向",
+      "Rigify",
+      "auto-rig",
+      "retarget",
+      "skinning",
+      "rigging"
     ],
     "drive": false,
-    "input_required": false,
-    "evidence_status": "候选未测",
+    "input_required": true,
+    "evidence_status": "实测单人 A 姿 GLB 及 804 帧动作，视觉质量需按角色复核",
     "verification": {
-      "entrypoint": "planning_only",
-      "current_skill": "no_runnable_skill_entry",
-      "environment": "Blender / Linux（规划）",
-      "hardware_requirements": "原目录规划目标 L4；最低配置与显存待测。 目录中的 L4 标签不代表本地编辑或 CPU 夹具的最低要求。",
-      "invocation": "仅规划；此包未提供执行命令",
+      "entrypoint": "owner_cli",
+      "current_skill": "local_glb_body_skin_and_retarget",
+      "environment": "macOS arm64，Rigify 实测 Blender 5.3.0",
+      "hardware_requirements": "CPU。高面数角色需预留额外内存。",
+      "invocation": "python3 scripts/studio.py auto-rig bind character.glb --motion action.glb --output animated.glb",
       "previous_package_acceptance": {
         "package": {
           "version": "1.0.0-preview.2",
@@ -1588,10 +1595,12 @@
             "basis": "历史描述或选型说明；未提供本版本运行回执。"
           }
         ]
-      }
+      },
+      "guide": "references/rig.md"
     },
     "dependencies": [
-      "Rigify 或 UniRig、骨架和角色网格"
+      "Python 3.12+、NumPy、SciPy",
+      "rigify 子命令需要 Blender 和已安装的 Rigify"
     ],
     "authorization": "须有输入资产和相应工具的合法使用权。 核对所选代码、权重及产物的用途许可。"
   },

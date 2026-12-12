@@ -26,6 +26,8 @@ import runtime_profile
 def prepare(module, profile_path, source, destination):
     entries = json.loads((ROOT / "references/catalog.json").read_text())
     entry = next((item for item in entries if item["id"] == module), None)
+    if entry and entry["id"] == "auto-rig":
+        raise ValueError("Use studio.py auto-rig with a local GLB")
     if not entry or not entry["script"] or entry["drive"] or entry["script"] == "unreal/job.py":
         raise ValueError("Choose a registered asset or game build module")
     profile = json.loads(profile_path.read_text())
