@@ -1,8 +1,34 @@
 # AI 游戏开发助手 · AI Game Dev Assistant
 
-[English](README.md) · [安装](#怎么安装到自己的游戏项目) · [角色绑骨](ai-game-studio/references/rig.md) · [可复现的小样](examples/lingxiao/README.zh-CN.md) · [SKILL.md](ai-game-studio/SKILL.md)
+[English](README.md) · [游戏引擎与平台](#游戏引擎与平台) · [快速开始](#快速开始) · [云端案例](#云端制作案例) · [全部 37 项能力](#能力索引) · [SKILL.md](ai-game-studio/SKILL.md)
 
-**用自然语言让编程助手处理 3D 角色、制作音效、调用 Blender 和 Google Colab GPU。** AI 游戏开发助手是一套 Agent Skill 和 Python CLI。用 Codex、Antigravity、Claude Code 或其他能读文件、运行命令的助手就可以开始。MCP 可选。
+**跨引擎开发游戏，让 AI 帮你构建工程、运行测试、取回成果。** AI 游戏开发助手是一套开源 Agent Skill 和 Python CLI，可以在本机调用开发工具，也能调度你已授权的 Google Colab CPU 和 GPU。Codex、Claude Code、Antigravity、OpenCode 等能读文件、执行命令的助手都能使用，MCP 可选。
+
+- **引擎与平台**　编译 UE5 的 C++ 代码，导出 Godot 和 LayaAir 工程，构建 Cocos Web 运行时，测试 Three.js、Babylon.js、Phaser 交互，编译微信小游戏或转换为 TapTap 小游戏包。
+- **素材与声音**　用 SDXL 生成图像，用 TripoSR、TRELLIS 生成三维网格，给角色绑骨、重定向动作，调用 Blender 渲染，制作音效和配乐。
+- **算力与资源**　选择已授权账号，检查预算，恢复缓存，按任务 ID 跨客户端取件并校验文件。
+
+> 「我只改了一个 C++ 文件。帮我恢复 UE5 的编译缓存，确认这次到底重编了哪些文件，再把 Linux 构建包和日志给我。」
+
+在指定的 UE 5.8.4 测试工程中，无改动构建耗时 **5.88 秒**，零编译、零链接。改动一个源文件后耗时 **12.14 秒**，只编译一次、链接一次。以上计时从环境就绪后开始，[引擎和缓存恢复另计](#用-google-colab-真正跑过哪些任务)。
+
+## 游戏引擎与平台
+
+**9 种引擎与 Web 框架，2 个小游戏平台。** 其中 7 种引擎或框架有实际构建或运行记录。Unity 和团结引擎处于实验阶段。
+
+| 引擎或目标平台 | 实际做过什么 | 适用范围与前提 |
+| --- | --- | --- |
+| [Unreal Engine 5（虚幻引擎）](ai-game-studio/references/unreal.md) | 恢复引擎、工程和缓存，控制编辑器，输出 Vulkan 1080p 截图，修改蓝图，运行 PIE，编译 C++，打包并独立运行 Linux 程序。 | Colab L4/T4，已授权的 UE 5.8.4 和指定工程。其他项目需适配，编辑器控制需 UE 端适配器。 |
+| [Godot](ai-game-studio/README.md#云端-godot-cpu-验收) | 云端 CPU 编辑场景、导入资源、导出并运行 Linux 程序，T4 拍摄 Vulkan 画面，macOS 导出 Web。 | 已测指定工程和匹配模板。Android 有构建脚本，云端导出待验。 |
+| [Cocos Creator](ai-game-studio/references/platform-production.md) | 构建 Cocos 3.8.8 Web 运行时 ZIP，检查 WebGL 画面。 | 仅验证运行时。完整 Creator 编辑器导出待验，微信案例为历史记录。 |
+| [LayaAir](ai-game-studio/references/platform-production.md) | 在 macOS 用官方 CLI 3.4.3 导出 Web 和微信工程，验证 WebGL 交互。 | 已导出微信工程，微信真机表现需另测。 |
+| [Three.js · Babylon.js · Phaser](ai-game-studio/README.md#h5-本地构建与无头测试) | 三套样例均检查点击前后的画面变化。T4 使用硬件 WebGL，CPU 使用软件渲染。 | 云端使用固定样例。本机 `h5-check` 可运行可信工程已有的 npm 构建与测试脚本。 |
+| [Unity](ai-game-studio/references/platform-production.md) | **实验性**。历史记录含待导入素材包和 CLI 检查。 | Skill 暂无可执行入口。授权编辑器及 Player 构建待验。 |
+| [团结引擎（Tuanjie）](ai-game-studio/references/platform-production.md) | **实验性**。已检查 CLI 和连接桥。 | Skill 暂无可执行入口。编辑器连接、构建与运行待验。 |
+| [微信小游戏](ai-game-studio/README.md#微信小游戏本地构建) | 在 macOS 使用 `miniprogram-ci` 离线编译小游戏。 | 交付本地构建结果。微信客户端和真机操作需另测。 |
+| [TapTap 小游戏](ai-game-studio/references/platform-production.md) | 使用 TapTap 扩展把已导出的微信工程转为小游戏包。 | 已检查转换产物，TapTap 客户端启动和触控待验。 |
+
+## 云端制作案例
 
 ![《凌霄》落剑后，人物负手穿过水面与红枫](examples/cloud/Sky-Rider.jpg)
 
@@ -13,11 +39,13 @@
 | ![承启楼内院木廊](examples/cloud/Home-Lights.jpg) | ![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg) |
 | 24 秒，从门洞穿进内院，绕过木廊再看四环。 | 36 秒，从檐铃进入塔心，掠过莲座后退到远景。 |
 
-三张图取自云端成片。两部建筑短片用 Blender Cycles 制作，取材于真实建筑，细部含艺术推演。三部片均使用专门的场景和镜头脚本，源码仓库提供可复用工具，私有角色和制作工程未随附。
+**《星门 07》** 用 Blender 4.3.2 在 Colab T4 上通过 Cycles OptiX 渲染。镜头缓慢推近宇航员和传送门，12 秒共 288 帧，分辨率 2560 × 1080。每 48 帧回传一次，核对画面后合并配乐，实例已释放。
+
+四部短片均有专门的场景与镜头脚本。两部古建筑作品包含艺术推演。仓库提供可复用工具，私有制作工程未随附。标准 `blender-render` 命令输出单帧 PNG，动画使用工作区分段执行。
 
 想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
 
-## 第一次用，直接把这段话交给 AI
+## 快速开始
 
 在 **macOS 或 Linux** 上准备 Git 和 Python 3.12 或更高版本。下载项目，用 AI 编程工具打开仓库目录。
 
@@ -55,17 +83,42 @@ python3 ai-game-studio/install.py install --client codex --project "/你的游�
 
 在对话里说 **「使用 `ai-game-studio`」**。这是从 AI Game Studio 1.0.0 沿用的技能名。安装器创建指向同一份源码的链接。全新 Codex 会话已完成本地音效和 Colab CPU 语音任务，其他客户端的安装路径与真实任务验收分别记录。[升级与卸载](ai-game-studio/references/clients.md) · [可选 MCP](ai-game-studio/references/mcp.md)
 
-## 我能让 AI 帮我做什么？
+## 能力索引
 
-| 你可以这样说 | 能拿到什么 | 需要准备 |
+[能力目录](ai-game-studio/references/catalog.json)共有 **37 项**，涵盖实测操作、部分通过的流程和规划参考。用模块 ID 查询输入、依赖和实测范围。以下命令在仓库根目录运行，不启动云实例。
+
+```sh
+python3 ai-game-studio/scripts/studio.py plan ue5-compile
+python3 ai-game-studio/scripts/studio.py plan godot-web
+python3 ai-game-studio/scripts/studio.py plan h5-webgl
+```
+
+| 工作流 | 用于 `plan` 的模块 ID | 实测范围与限制 |
 | --- | --- | --- |
-| 「给这个 A 姿角色绑骨，套用另一段 GLB 动作。」 | [带动画的 GLB，另可生成 Rigify 静态控制工程](ai-game-studio/references/rig.md) | 单人网格、兼容的动作源、NumPy 和 SciPy。控制工程另需 Blender |
-| 「给解谜场景做脚步、拾取提示和一段循环配乐。」 | [本地 WAV 文件](ai-game-studio/references/game-audio.md) | Python，使用程序合成预设 |
-| 「把这座塔从 GLB 转成 glTF，检查网格。」 | [模型 ZIP 和几何回执](examples/lingxiao/README.zh-CN.md) | 终端能找到 Blender |
-| 「先评估这个 Blender 场景能否用 T4 渲染，不要开机。」 | [渲染计划](ai-game-studio/references/adaptive-workspace.md)，实际授权执行后可取回 PNG | 依赖已打包且有活动相机的场景、可用算力 |
-| 「我有一张素材图，哪种模型能把它转成三维网格？」 | [TripoSR 和 TRELLIS 的输入与输出要求](ai-game-studio/references/capabilities.md)，生成图片可查 SDXL | 按模型准备显存、权重和许可 |
-| 「检查这个 Godot 项目或网页场景怎么构建。」 | [Godot 构建与网页测试路径](ai-game-studio/README.md)，涵盖 Three.js、Babylon.js、Phaser | 兼容工程、导出模板或构建工具 |
-| 「接着上次授权的 UE5 工作区做，先取回已完成的成果。」 | [UE5 分阶段操作](ai-game-studio/references/unreal.md)和各阶段回执 | 实测使用指定 UE 5.8.4 私有工程，其他工程需要适配 |
+| [UE5 编辑器与渲染](ai-game-studio/references/unreal.md) | `ue5-restore` · `ue5-render` · `ue5-mcp` · `ue5-pie` | Vulkan 截图、编辑器控制、蓝图保存重开、PIE |
+| [UE5 构建](ai-game-studio/references/unreal.md) | `ue5-compile` · `ue5-package` | C++ 全量、无改动及增量编译，Linux 打包 |
+| [Godot](ai-game-studio/references/capabilities.md) | `godot-edit` · `godot-linux` · `godot-web` · `godot-android` | 场景编辑、Linux 与 Web 导出，Android 云端导出待验 |
+| [H5 / WebGL](ai-game-studio/references/capabilities.md) | `h5-webgl` | Three.js、Babylon.js、Phaser 共用入口 |
+| [Cocos · LayaAir](ai-game-studio/references/platform-production.md) | `cocos-web` · `cocos-wechat` · `laya-web` · `laya-wechat` | Web 与微信目标，Cocos 微信仅有历史参考 |
+| [小游戏](ai-game-studio/references/platform-production.md) | `wechat-build` · `taptap-build` | 本地微信编译、TapTap 转换 |
+| [实验性引擎](ai-game-studio/references/platform-production.md) | `unity` · `tuanjie` | 仅供规划 |
+| [图像](ai-game-studio/references/capabilities.md) | `sdxl` · `upscale` | T4 运行 ComfyUI 节点和 SDXL，本机 CPU 用 Real-ESRGAN 放大 4 倍 |
+| [图片转三维](ai-game-studio/references/capabilities.md) | `triposr` · `trellis` · `triposg` | TripoSR 的 GLB 可导入，样本美术质量未达标。第一代 TRELLIS 输出纯网格，TripoSG 云端待验 |
+| [Blender 与资产](ai-game-studio/references/capabilities.md) | `asset-check` · `blender-render` · `mesh-lod` · `pbr-animation` | GLB 检查、Cycles CUDA 或 OptiX 单帧渲染。LOD 和 PBR 动画限指定样例 |
+| [角色动画](ai-game-studio/references/rig.md) | `auto-rig` | 单人 A 姿 GLB 绑骨、蒙皮、重定向，可选 Rigify 控制器 |
+| [音频](ai-game-studio/references/game-audio.md) | `music` · `sound-effects` · `kokoro` | 本地生成循环配乐与音效，Colab CPU 上用 [Kokoro](ai-game-studio/references/capabilities.md) 将普通话音素转为语音 |
+| [Google Drive](ai-game-studio/references/unattended-storage.md) | `drive-sync` · `drive-restore` | 快照与完整性校验。已有特定工程恢复记录，通用云端脚本待验 |
+| [候选模型](ai-game-studio/references/capabilities.md) | `trellis2` · `hunyuan3d` · `promo-video` | TRELLIS.2、混元 3D 和 Wan 视频未验证，暂无可执行入口 |
+
+[多账号与预算](ai-game-studio/references/account-budget.md) · [工作区启动、恢复和释放](ai-game-studio/references/compute.md) · [大文件传输](ai-game-studio/references/adaptive-workspace.md) · [任务与结果归档](ai-game-studio/README.md#账本平台构建与结果归档)
+
+**把需求直接交给 AI**
+
+> 「读取 `ai-game-studio/SKILL.md`。我的 Godot 工程要导出 Linux 和 Web 版。先检查版本、模板和导出配置，列出缺失项，不启动实例。」
+
+> 「给这个单人 A 姿 GLB 绑骨，套用另一份 GLB 的第一段动作。输出新文件，检查落脚和关节翻转，保留原件。」
+
+> 「检查打包好的 Blender 场景、活动相机和依赖，再估算 T4 渲染预算。等我授权后再开机。」
 
 ## 用 Google Colab 真正跑过哪些任务？
 

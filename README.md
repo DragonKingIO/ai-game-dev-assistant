@@ -1,8 +1,34 @@
 # AI Game Dev Assistant
 
-[简体中文](README.zh-CN.md) · [Character rigging](ai-game-studio/references/rig.md) · [Try a sample](examples/lingxiao/README.md) · [SKILL.md](ai-game-studio/SKILL.md)
+[简体中文](README.zh-CN.md) · [Engines and platforms](#engines-and-platforms) · [Quick start](#try-it-with-your-ai-assistant) · [Cloud showcase](#cloud-showcase) · [All 37 capabilities](#capability-index) · [SKILL.md](ai-game-studio/SKILL.md)
 
-**Ask your coding agent to rig a 3D character, retarget motion, make sound effects or run Blender on a Google Colab GPU.** AI Game Dev Assistant is an Agent Skill and Python CLI for Codex, Antigravity, Claude Code and other agents with file and terminal access. MCP is optional.
+**Build and test games across engines with your AI coding agent.** AI Game Dev Assistant is an open-source Agent Skill and Python CLI for local game development and Google Colab CPU/GPU jobs. It works with agents that can read files and run commands, including Codex, Claude Code, Antigravity and OpenCode. MCP is optional.
+
+- **Engines and platforms** — Compile Unreal Engine 5 C++, export Godot projects, build Cocos Web runtimes and export LayaAir games. Check WebGL interaction in Three.js, Babylon.js and Phaser. Compile WeChat Mini Games and convert packages for TapTap.
+- **Make assets** with SDXL, TripoSR and TRELLIS. Rig characters, retarget motion, render in Blender, and create game audio.
+- **Manage compute** — Choose an authorized account, check the budget, restore caches and retrieve verified outputs by task ID.
+
+> “I changed one C++ file. Restore the UE5 build cache, check which files recompiled, and return the Linux build and its log.”
+
+On the tested UE 5.8.4 project, the unchanged build took **5.88 seconds** with zero compile or link actions. The one-file edit took **12.14 seconds** with one compile and one link. These are build times after [environment recovery](#what-actually-ran-on-google-colab).
+
+## Engines and platforms
+
+**9 engines and web frameworks · 2 mini game platforms.** Seven have recorded builds or test runs on specific projects. Unity and Tuanjie are experimental.
+
+| Engine or target | What ran | Scope and requirements |
+| --- | --- | --- |
+| [Unreal Engine 5](ai-game-studio/references/unreal.md) | Restored the editor, project and caches. Captured 1080p Vulkan frames, edited Blueprints, ran Play In Editor (PIE), compiled C++ and launched a packaged Linux game. | Colab L4/T4, licensed UE 5.8.4 and a pinned project. Other projects need adaptation. Editor control needs the UE adapter. |
+| [Godot](ai-game-studio/README.md#云端-godot-cpu-验收) | Edited a scene, imported assets, exported and ran a Linux executable on Colab CPU. Captured Vulkan frames on T4. Exported to Web on macOS. | Tested projects and matching templates. Android export has a worker but lacks a verified cloud run. |
+| [Cocos Creator](ai-game-studio/references/platform-production.md) | Built a Cocos 3.8.8 Web runtime ZIP and checked WebGL frames. | Runtime only. Full Creator editor export is pending. The WeChat example is historical. |
+| [LayaAir](ai-game-studio/references/platform-production.md) | Exported Web and WeChat projects with CLI 3.4.3 on macOS. Tested interaction in WebGL. | WeChat export does not confirm device behavior. |
+| [Three.js · Babylon.js · Phaser](ai-game-studio/README.md#h5-本地构建与无头测试) | Verified click responses in each demo using hardware WebGL on T4 and software rendering on CPU. | Cloud runs use fixed demos. Locally, `h5-check` runs a trusted project’s existing npm build and test scripts. |
+| [Unity](ai-game-studio/references/platform-production.md) | **Experimental.** Historical asset bundle and CLI checks. | No runnable Skill entry. Licensed Editor and Player builds unverified. |
+| [Tuanjie Engine · 团结引擎](ai-game-studio/references/platform-production.md) | **Experimental.** CLI and bridge diagnostics. | No runnable Skill entry. Editor connection and builds unverified. |
+| [WeChat Mini Games](ai-game-studio/README.md#微信小游戏本地构建) | Compiled a game offline with `miniprogram-ci` on macOS. | Local output only. Test in the WeChat host and on devices separately. |
+| [TapTap Mini Games](ai-game-studio/references/platform-production.md) | Converted exported WeChat packages with the TapTap extension. | Package conversion only. TapTap client launch and touch input remain unverified. |
+
+## Cloud showcase
 
 ![Sky Rider gliding above the water with his hands folded behind his back](examples/cloud/Sky-Rider.jpg)
 
@@ -13,7 +39,9 @@
 | ![Timber galleries inside the circular courtyard](examples/cloud/Home-Lights.jpg) | ![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg) |
 | 24 seconds from the gate through the galleries to a view of all four rings. | 36 seconds from an eaves bell into the inner hall and back out. |
 
-These are frames from three cloud renders. Both architectural films use Blender Cycles and interpret details of real sites. Each film used custom scene and camera scripts. This repository ships the reusable tools. Private character assets and production projects remain separate.
+**Meridian · Gate 07** used Blender 4.3.2 and Cycles OptiX on a Colab T4. A single camera approaches an astronaut at a glowing portal. We retrieved the 12-second shot in six batches of 48 frames at 2560 × 1080, verified the video, added sound and released the runtime.
+
+All four films used custom scene and camera scripts. Both architectural films interpret details of real sites. The repository ships the reusable tools. Private production projects remain separate. The standard `blender-render` command produces one PNG. Animation used staged workspace jobs.
 
 [Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
 
@@ -55,17 +83,42 @@ python3 ai-game-studio/install.py install --client codex --project "/path/to/gam
 
 Use **`ai-game-studio`** in your prompts. This is the installed name retained from AI Game Studio 1.0.0. The installer creates links to one checkout. A fresh Codex session completed local audio and a Colab CPU speech task. Other client entries describe installation layouts, with separate runtime verification. [Upgrade or remove](ai-game-studio/references/clients.md) · [Optional MCP](ai-game-studio/references/mcp.md)
 
-## What can I ask it to do?
+## Capability index
 
-| Ask your agent | What you get | Requirements |
+The **37 entries** in the [catalog](ai-game-studio/references/catalog.json) include verified operations, partially tested workflows and planning references. Run these commands from the repository root to check inputs, dependencies and test scope without starting a cloud runtime.
+
+```sh
+python3 ai-game-studio/scripts/studio.py plan ue5-compile
+python3 ai-game-studio/scripts/studio.py plan godot-web
+python3 ai-game-studio/scripts/studio.py plan h5-webgl
+```
+
+| Workflow | IDs for `plan` | Outputs and limits |
 | --- | --- | --- |
-| “Rig this A-pose character and transfer a motion clip.” | [Animated GLB and optional static Rigify controls](ai-game-studio/references/rig.md) | Single humanoid mesh, compatible GLB animation, NumPy and SciPy. Blender for controls. |
-| “Make footsteps, a pickup chime and a loop for a puzzle scene.” | [Local WAV files](ai-game-studio/references/game-audio.md) | Python. Procedural presets. |
-| “Convert this tower GLB to glTF and check the mesh.” | [Model ZIP and geometry receipt](examples/lingxiao/README.md) | Blender on your PATH. |
-| “Plan a GPU render of my packed Blender scene. Do not allocate yet.” | [T4 render plan](ai-game-studio/references/adaptive-workspace.md), then a PNG for an authorized render | Packed dependencies, active camera and available compute. |
-| “Which model can turn my image into a mesh?” | [TripoSR or TRELLIS input and output requirements](ai-game-studio/references/capabilities.md). SDXL covers image generation. | Each recipe has its own GPU, weight and license requirements. |
-| “Check the build path for my Godot project or WebGL scene.” | [Godot and web build guidance](ai-game-studio/README.md), including Three.js, Babylon.js and Phaser tests | Compatible project, templates and build tools. |
-| “Resume the last authorized Unreal Engine workspace and retrieve its result.” | [Staged UE5 workflow](ai-game-studio/references/unreal.md) with per-stage results | Pinned private UE 5.8.4 test project. Other projects require adaptation. |
+| [UE5 · Editor and rendering](ai-game-studio/references/unreal.md) | `ue5-restore` · `ue5-render` · `ue5-mcp` · `ue5-pie` | Vulkan stills, editor control, Blueprint save and reopen, PIE |
+| [UE5 · Builds](ai-game-studio/references/unreal.md) | `ue5-compile` · `ue5-package` | Cold, unchanged and incremental C++ builds, Linux packaging |
+| [Godot](ai-game-studio/references/capabilities.md) | `godot-edit` · `godot-linux` · `godot-web` · `godot-android` | Scene edits, Linux and Web exports. Android cloud export pending |
+| [H5 / WebGL](ai-game-studio/references/capabilities.md) | `h5-webgl` | Shared entry for Three.js, Babylon.js and Phaser |
+| [Cocos · LayaAir](ai-game-studio/references/platform-production.md) | `cocos-web` · `cocos-wechat` · `laya-web` · `laya-wechat` | Web and WeChat targets. Cocos WeChat is reference only |
+| [Mini games](ai-game-studio/references/platform-production.md) | `wechat-build` · `taptap-build` | Local WeChat compile and TapTap conversion |
+| [Experimental engines](ai-game-studio/references/platform-production.md) | `unity` · `tuanjie` | Planning only |
+| [Images](ai-game-studio/references/capabilities.md) | `sdxl` · `upscale` | SDXL with ComfyUI nodes on T4, Real-ESRGAN 4× on local CPU |
+| [Image to 3D](ai-game-studio/references/capabilities.md) | `triposr` · `trellis` · `triposg` | TripoSR produced an importable GLB but missed the art target. TRELLIS v1 produced geometry only. TripoSG cloud run pending |
+| [Blender and assets](ai-game-studio/references/capabilities.md) | `asset-check` · `blender-render` · `mesh-lod` · `pbr-animation` | GLB checks, Cycles CUDA or OptiX stills. LOD and PBR animation tested on specific assets |
+| [Character animation](ai-game-studio/references/rig.md) | `auto-rig` | Single A-pose humanoid GLB, skinning, motion transfer, optional Rigify controls |
+| [Audio](ai-game-studio/references/game-audio.md) | `music` · `sound-effects` · `kokoro` | Local loops and effects, [Kokoro](ai-game-studio/references/capabilities.md) speech from Mandarin phonemes on Colab CPU |
+| [Google Drive](ai-game-studio/references/unattended-storage.md) | `drive-sync` · `drive-restore` | Snapshots and integrity checks. Generic cloud workers still need verification beyond specific workflows |
+| [Model candidates](ai-game-studio/references/capabilities.md) | `trellis2` · `hunyuan3d` · `promo-video` | TRELLIS.2, Hunyuan3D and Wan video are unverified. No runnable Skill entry |
+
+[Accounts and budgets](ai-game-studio/references/account-budget.md) · [Start, resume and release a workspace](ai-game-studio/references/compute.md) · [Large files](ai-game-studio/references/adaptive-workspace.md) · [Jobs and artifacts](ai-game-studio/README.md#账本平台构建与结果归档)
+
+**Try these requests with your agent**
+
+> “Read `ai-game-studio/SKILL.md`. I want Linux and Web exports of my Godot project. Check the editor version, templates and export presets first. List missing requirements without starting a runtime.”
+
+> “Rig this A-pose humanoid GLB and transfer the first animation from my other GLB. Check foot placement and joint flips. Save a new file and keep the original.”
+
+> “Take my packed Blender scene, check the active camera and dependencies, then estimate the T4 render budget. Wait for approval before allocating compute.”
 
 ## What actually ran on Google Colab?
 
