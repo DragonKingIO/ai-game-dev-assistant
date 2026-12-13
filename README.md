@@ -26,6 +26,14 @@
 
 All four films used custom scene and camera scripts in staged cloud workspace jobs. The standard `blender-render` command outputs one PNG. The repository includes the reusable tools. Production projects stay private.
 
+### Rainline · A wet tyre in 4K
+
+[![Two open-wheel cars enter a wet bend in the spray](examples/cloud/Rainline.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.html)
+
+[Step through the tread and spray](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.html) · [Open the 4K still](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-4K.jpg)
+
+This fictional race study runs Blender Cycles with OptiX on Colab GPUs through the Skill. A localised fluid simulation at the tyre contact patch determines where droplets leave the tread and how fast they travel. Volume scattering approximates the distant mist. The L4 chase shot above links to eight consecutive close-up frames rendered on a T4.
+
 [Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
 
 ## Edit a 3D game prop with a prompt

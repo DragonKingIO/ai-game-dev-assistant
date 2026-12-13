@@ -26,6 +26,14 @@
 
 四部短片使用专门的场景和镜头脚本，通过 Skill 的云端工作区分段执行。标准 `blender-render` 命令输出单帧 PNG。仓库提供可复用工具，私有工程未随附。
 
+### 榛名雨战 · 4K 轮胎特写
+
+[![雨中两辆方程式赛车入弯，前车卷起水雾](examples/cloud/Rainline.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.zh.html)
+
+[逐帧查看水花与胎纹](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.zh.html) · [查看 4K 原图](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-4K.jpg)
+
+这段技术样片来自虚构的方程式比赛。通过 Skill 调用 Colab GPU，用 Blender Cycles 和 OptiX 渲染。轮胎接地处的局部流体模拟给出水滴离开轮胎时的位置和速度。远处的水雾由体积散射近似。封面是 L4 上的追车镜头，点击可看 T4 上的 8 帧连续特写。
+
 想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
 
 ## 给 AI 一句话，修改可编辑的 3D 道具
