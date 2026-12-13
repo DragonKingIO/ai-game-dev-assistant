@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《凌霄》摆臂对照 · AI Game Dev Assistant</title>
+<meta name="description" content="左侧为原片动作，右侧采用真人动捕和关键帧调整。看起跳时前后手的配合，再看落稳时两臂如何依次收回。">
+<link rel="stylesheet" href="style.css">
+<style>video{aspect-ratio:16/9;max-height:68vh} .tools{display:flex;gap:8px;white-space:nowrap} small a{text-decoration:underline} footer{flex-wrap:wrap}</style>
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant"><b>AI Game Dev Assistant</b></a><a href="sky-rider-motion.html">English</a></header>
+<video controls playsinline muted autoplay loop preload="metadata" aria-label="《凌霄》摆臂对照" src="Sky-Rider-Arm-Study.mp4"></video>
+<section><div><h1>《凌霄》摆臂对照</h1><p>左侧为原片动作，右侧采用真人动捕和关键帧调整。看起跳时前后手的配合，再看落稳时两臂如何依次收回。</p><p>同一角色和机位，162 帧，30 fps。光学动捕提供走路和起跳的上肢动作。脚步、负手与镜头节奏保留独立控制。</p></div>
+<div class="tools"><button type="button" data-rate="0.5">半速</button><button type="button" data-rate="1">原速</button></div></section>
+<small>Motion data from <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a> · 16_15 / 127_21 · NSF EIA-0196217</small>
+<footer><a href="index.zh.html">播放完整短片 ↗</a><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/ai-game-studio/references/rig.md">CLI ↗</a><a href="skill.zip" download>skill.zip ↓</a></footer>
+</main>
+<script>
+const clip = document.querySelector('video');
+for(const button of document.querySelectorAll('[data-rate]')) {
+  button.addEventListener('click', () => {
+    clip.playbackRate=Number(button.dataset.rate);
+    clip.play().catch(()=>{clip.controls=true});
+  });
+}
+</script>
+</html>

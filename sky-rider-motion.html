@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Rider · Arm motion study · AI Game Dev Assistant</title>
+<meta name="description" content="Left: original animation. Right: captured motion with hand-keyed adjustments. Watch the lead arm on takeoff and the timing of the hands on landing.">
+<link rel="stylesheet" href="style.css">
+<style>video{aspect-ratio:16/9;max-height:68vh} .tools{display:flex;gap:8px;white-space:nowrap} small a{text-decoration:underline} footer{flex-wrap:wrap}</style>
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant"><b>AI Game Dev Assistant</b></a><a href="sky-rider-motion.zh.html">简体中文</a></header>
+<video controls playsinline muted autoplay loop preload="metadata" aria-label="Sky Rider · Arm motion study" src="Sky-Rider-Arm-Study.mp4"></video>
+<section><div><h1>Sky Rider · Arm motion study</h1><p>Left: original animation. Right: captured motion with hand-keyed adjustments. Watch the lead arm on takeoff and the timing of the hands on landing.</p><p>Same character and camera. 162 frames at 30 fps. Optical motion capture drives the upper body during the walk and takeoff. The foot contacts, folded hands and shot timing are authored separately.</p></div>
+<div class="tools"><button type="button" data-rate="0.5">Half speed</button><button type="button" data-rate="1">Normal speed</button></div></section>
+<small>Motion data from <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a> · 16_15 / 127_21 · NSF EIA-0196217</small>
+<footer><a href="index.html">Watch Sky Rider ↗</a><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/ai-game-studio/references/rig.md">CLI ↗</a><a href="skill.zip" download>skill.zip ↓</a></footer>
+</main>
+<script>
+const clip = document.querySelector('video');
+for(const button of document.querySelectorAll('[data-rate]')) {
+  button.addEventListener('click', () => {
+    clip.playbackRate=Number(button.dataset.rate);
+    clip.play().catch(()=>{clip.controls=true});
+  });
+}
+</script>
+</html>
