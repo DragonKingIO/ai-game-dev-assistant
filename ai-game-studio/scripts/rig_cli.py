@@ -17,10 +17,15 @@ def configure(parser):
         p=actions.add_parser(name)
         p.add_argument("input",type=Path)
         p.add_argument("--output",type=Path,required=True)
+        if name=="bind":
+            p.add_argument("--anigen-height-m",type=float,
+                           help="Replace a static AniGen rig at the specified height in metres")
         if name=="rigify":
             p.add_argument("--blender",type=Path)
         else:
             p.add_argument("--motion",type=Path,required=name=="retarget")
+            p.add_argument("--pose-model",type=Path,help="Trusted local MediaPipe Pose Landmarker .task for video")
+            p.add_argument("--crop",type=int,nargs=4,metavar=("X","Y","W","H"),help="Video region in pixels")
             p.add_argument("--clip",type=int,default=0)
             p.add_argument("--fps",type=int,default=30)
 
@@ -73,6 +78,9 @@ def rigify(args,src,dest):
 
 
 def run(args):
+    if getattr(args,"pose_model",None) or getattr(args,"crop",None):
+        if not args.motion or args.motion.suffix.lower() in (".glb",".c3d"):
+            raise ValueError("Pose model and crop are only for video motion")
     src=args.input.absolute()
     dest=args.output.absolute()
     if src.suffix.lower()!=".glb" or not src.is_file():raise ValueError("Input must be an existing GLB")
@@ -91,15 +99,26 @@ def run(args):
     else:
         if args.rig_command=="bind":
             from rig_fit import skin
+            if args.anigen_height_m is not None:
+                from rig_glb import prepare_anigen
+                doc,buf=prepare_anigen(doc,buf,args.anigen_height_m)
+                result["anigen_rebind_height_m"]=args.anigen_height_m
             p,f=mesh(doc,buf)
             b,ids,w,result["binding"]=skin(p,f)
             doc,buf=bind(doc,buf,b,ids,w)
         if args.motion:
             from rig_motion import retarget
-            if args.motion.suffix.lower()!=".glb":raise ValueError("Motion must be an animated GLB")
-            other,blob=read(args.motion)
+            if not args.motion.is_file():raise ValueError("Motion file missing")
             result["motion_sha256"]=digest(args.motion)
-            t,v,q,result["retarget"]=retarget(doc,other,blob,args.clip,args.fps)
+            if args.motion.suffix.lower()==".glb":
+                other,blob=read(args.motion)
+                t,v,q,result["retarget"]=retarget(doc,other,blob,args.clip,args.fps)
+            else:
+                if args.clip:raise ValueError("Clip index is for animated GLB only")
+                from rig_capture import capture
+                t,v,q,result["retarget"]=capture(doc,args.motion,args.fps,args.pose_model,args.crop)
+                if args.pose_model:result["pose_model_sha256"]=digest(args.pose_model)
+                if args.crop:result["crop"]=args.crop
             doc,buf=add_motion(doc,buf,"Retarget",t,v,q)
         write(dest,doc,buf)
     result.update(ok=True,output=str(dest),bytes=dest.stat().st_size,sha256=digest(dest))

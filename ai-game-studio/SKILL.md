@@ -30,7 +30,7 @@ AI Game Studio 是一份独立、可迁移的 Agent Skill。客户端只需读�
 | 检查、备份或恢复 GLB，转换 GLB、FBX、glTF | `asset-check`，格式转换用所有者 CLI `exchange-file` | [MCP 资产与任务接口](references/mcp.md) · [格式转换](README.md#当前发布状态) |
 | 用 Blender 渲染打包好的 `.blend`，或从已登记的 Drive 工具库恢复 Blender | `blender-render`，T4 Cycles CUDA／OptiX | [GPU 渲染及资源库选择](references/compute.md#独立-t4-blender-帧渲染) |
 | 按固定航标配方烘焙 PBR 贴图并验证刚性动画 GLB | `pbr-animation`，所有者 CLI `blender-pbr` | [航标 PBR 贴图及刚性动画](references/capabilities.md#航标-pbr-贴图及刚性动画) |
-| 给单人 GLB 自动绑骨、生成蒙皮、转移另一段骨骼动作或创建 Rigify 控制器 | 本机 CLI `auto-rig bind`、`auto-rig retarget`、`auto-rig rigify` | [格式、命令和动作验收](references/rig.md) |
+| 给单人 GLB 自动绑骨、重新绑定静态 AniGen 导出、从 GLB、CMU C3D 或单人视频转移动作、创建 Rigify 控制器 | 本机 CLI `auto-rig bind`、`auto-rig retarget`、`auto-rig rigify` | [格式、命令和动作验收](references/rig.md) |
 | 生成原画、音频或网格，处理现有素材 | `sdxl`、`kokoro`、`triposr`、`trellis`、`upscale`、`mesh-lod` | [输入与实测范围](references/capabilities.md#有入口的工序) · [SDXL](references/unattended-storage.md#公开-sdxl-的直接调用) · [图生 3D](references/compute.md#t4-triposr) |
 | 制作游戏交互音效、音乐循环，或试听后选更合适的生成方式 | `sound-effects`、`music` 用 `game-audio` CLI。用户选择后可用 ego-browser 操作 Google Flow Music。 | [游戏音效、配乐与可选的 Flow Music 流程](references/game-audio.md) |
 | 构建或测试游戏 | `godot-web`、`godot-linux`、`h5-webgl`、`cocos-web`、`laya-web`、`laya-wechat`、`wechat-build`、`taptap-build`。UE5 按 `ue5-restore`、`ue5-render`、`ue5-compile`、`ue5-package` 查询 | [引擎能力与环境](references/capabilities.md) · [Godot Vulkan](README.md#云端-godot-vulkan-验收) · [平台构建](references/platform-production.md) · [UE5](references/unreal.md) |

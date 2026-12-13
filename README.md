@@ -18,6 +18,8 @@
 | :---: | :---: |
 | [![Timber galleries inside a circular courtyard](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)<br>**[▶ Home Lights · Chengqi Lou · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)** | [![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)<br>**[▶ Inside the Pagoda · Yingxian · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)** |
 
+**[▶ Compare the original and retargeted arm motion at half speed](https://dragonkingio.github.io/ai-game-dev-assistant/sky-rider-motion.html)** · Same character and camera. Original animation on the left, optical capture with keyframe edits on the right.
+
 - **Character animation.** “Let him settle his feet before he folds his hands behind his back.” We used GPT-6.3 Astra in Codex to refine *Sky Rider* and checked all 804 frames for contact between the left hand and the opposite bracer. The [rigging and retargeting tools](ai-game-studio/references/rig.md) handled 23 body joints. The shot also used existing finger bones.
 - **Cloud rendering.** A single camera pushes toward the portal in *Meridian*. Blender 4.3.2 and Cycles OptiX rendered 288 frames at 2560 × 1080 on a Colab T4. The Skill retrieved them in six batches of 48.
 - **Architectural walkthroughs.** Follow the timber galleries into the courtyard of Chengqi Lou, or travel from an eaves bell into the heart of the Yingxian Wooden Pagoda. Both films interpret details of real sites.
@@ -47,6 +49,8 @@ All four films used custom scene and camera scripts in staged cloud workspace jo
 On the tested UE 5.8.4 project, the unchanged build took **5.88 seconds** with zero compile or link actions. The one-file edit took **12.14 seconds** with one compile and one link. These are build times after [environment recovery](#what-actually-ran-on-google-colab).
 
 ## Try it with your AI assistant
+
+[Download the Skill](https://dragonkingio.github.io/ai-game-dev-assistant/skill.zip) · [SHA-256](https://dragonkingio.github.io/ai-game-dev-assistant/SHA256SUMS) · [MIT](https://dragonkingio.github.io/ai-game-dev-assistant/LICENSE.txt)
 
 On **macOS or Linux**, install Git and Python 3.12 or later. Clone the repository and open its folder in your coding tool.
 
@@ -106,7 +110,7 @@ python3 ai-game-studio/scripts/studio.py plan h5-webgl
 | [Images](ai-game-studio/references/capabilities.md) | `sdxl` · `upscale` | SDXL with ComfyUI nodes on T4, Real-ESRGAN 4× on local CPU |
 | [Image to 3D](ai-game-studio/references/capabilities.md) | `triposr` · `trellis` · `triposg` | TripoSR produced an importable GLB but missed the art target. TRELLIS v1 produced geometry only. TripoSG cloud run pending |
 | [Blender and assets](ai-game-studio/references/capabilities.md) | `asset-check` · `blender-render` · `mesh-lod` · `pbr-animation` | GLB checks, Cycles CUDA or OptiX stills. LOD and PBR animation tested on specific assets |
-| [Character animation](ai-game-studio/references/rig.md) | `auto-rig` | Single A-pose humanoid GLB, skinning, motion transfer, optional Rigify controls |
+| [Character animation](ai-game-studio/references/rig.md) | `auto-rig` | A-pose humanoid GLB, skinning, motion transfer, optional CMU C3D, video capture and Rigify controls |
 | [Audio](ai-game-studio/references/game-audio.md) | `music` · `sound-effects` · `kokoro` | Local loops and effects, [Kokoro](ai-game-studio/references/capabilities.md) speech from Mandarin phonemes on Colab CPU |
 | [Google Drive](ai-game-studio/references/unattended-storage.md) | `drive-sync` · `drive-restore` | Snapshots and integrity checks. Generic cloud workers still need verification beyond specific workflows |
 | [Model candidates](ai-game-studio/references/capabilities.md) | `trellis2` · `hunyuan3d` · `promo-video` | TRELLIS.2, Hunyuan3D and Wan video are unverified. No runnable Skill entry |
@@ -116,6 +120,10 @@ python3 ai-game-studio/scripts/studio.py plan h5-webgl
 **Try these requests with your agent**
 
 > “Read `ai-game-studio/SKILL.md`. I want Linux and Web exports of my Godot project. Check the editor version, templates and export presets first. List missing requirements without starting a runtime.”
+
+> “Transfer the running jump to my character. Keep bone lengths fixed and check for elbow flips and foot sliding. Stop if the performer is obscured.”
+
+[Motion capture](ai-game-studio/references/rig.md) accepts single-performer CMU C3D marker files. Experimental video input uses a local MediaPipe model and produces hip-relative body motion. Author world travel, grips and foot contacts in the shot.
 
 > “Rig this A-pose humanoid GLB and transfer the first animation from my other GLB. Check foot placement and joint flips. Save a new file and keep the original.”
 

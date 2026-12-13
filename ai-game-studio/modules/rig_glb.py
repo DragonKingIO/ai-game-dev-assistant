@@ -433,6 +433,63 @@ class _Builder:
         return self.doc, b"".join(self.parts)
 
 
+def prepare_anigen(doc, binary, height):
+    """Opt-in rebind of static AniGen joint_N exports. Never mutate input."""
+    _validate(doc, len(_data(doc, binary)))
+    _require(np.isfinite(height) and .1 <= height <= 10, "Expected character height in metres")
+    _require(len(_list(doc, "skins")) == len(_list(doc, "meshes")) == 1
+             and len(_list(doc, "scenes")) == 1 and not _list(doc, "animations")
+             and not doc.get("extensions") and not doc.get("cameras"),
+             "Expected a static, single-skinned AniGen GLB")
+    skin=doc["skins"][0]
+    ids=skin["joints"]
+    nodes=doc["nodes"]
+    _require(ids == list(range(1,len(nodes))) and len(ids)>1 and
+             nodes[0].get("mesh")==0 and nodes[0].get("skin")==0 and
+             set(nodes[0]) <= {"name","mesh","skin"} and
+             all(nodes[k].get("name")==f"joint_{k-1}" and
+                 set(nodes[k]) <= {"name","translation","children"} for k in ids),
+             "Unexpected AniGen node hierarchy")
+    parents=_parents(doc)
+    roots=[i for i in ids if parents[i]==-1]
+    _require(roots == [skin.get("skeleton")] and
+             sorted(doc["scenes"][0].get("nodes",[])) == [0,roots[0]],
+             "Expected one AniGen armature and one mesh")
+    ibm=access(doc,binary,skin.get("inverseBindMatrices"))
+    _require(ibm.shape==(len(ids),16), "Expected a bind matrix for every joint")
+    world=-ibm[:,12:15].astype(float)
+    local=np.array([nodes[k].get("translation",[0,0,0]) for k in ids],float)
+    for i,k in enumerate(ids):
+        if parents[k]!=-1:
+            local[i]+=world[parents[k]-1]
+    _require(np.allclose(ibm[:,:12],np.eye(4).reshape(16)[:12],atol=1.e-5) and
+             np.allclose(ibm[:,15],1) and np.allclose(world,local,atol=1.e-5),
+             "Expected the original neutral AniGen bind pose")
+    builder=_Builder(doc,binary)
+    out=builder.doc
+    out.pop("skins")
+    out["nodes"]=[{"mesh":0}]
+    out["scenes"]=[{"nodes":[0]}]
+    parts=out["meshes"][0]["primitives"]
+    _require(len(parts)==1 and set(parts[0]["attributes"]) ==
+             {"POSITION","NORMAL","TEXCOORD_0","JOINTS_0","WEIGHTS_0"},
+             "Expected one textured AniGen primitive")
+    attrs=parts[0]["attributes"]
+    del attrs["JOINTS_0"],attrs["WEIGHTS_0"]
+    points,_,_,_=_geometry(out,binary)
+    # AniGen's tested image pipeline exports a normalized -Z facing body.
+    flip=np.array([-1.,1.,-1.])
+    points=points*flip
+    size=np.ptp(points[:,1])
+    _require(size>1.e-6, "Degenerate mesh height")
+    points[:,1]-=points[:,1].min()
+    normal=access(doc,binary,attrs["NORMAL"])
+    _require(normal.shape==points.shape, "Expected one normal per vertex")
+    attrs["POSITION"]=builder.add(points*(height/size),"VEC3",vertex=True,bounds=True)
+    attrs["NORMAL"]=builder.add(normal*flip,"VEC3",vertex=True)
+    return builder.finish()
+
+
 def _influences(ids, weights, n, joints):
     ids, weights = np.asarray(ids), np.asarray(weights)
     _require(ids.shape == (n, 4) and ids.dtype.kind in "iu"

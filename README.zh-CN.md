@@ -18,6 +18,8 @@
 | :---: | :---: |
 | [![承启楼内院木廊](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)<br>**[▶ 家山入夜 · 承启楼 · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)** | [![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)<br>**[▶ 入塔听风 · 应县木塔 · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)** |
 
+**[▶ 半速看《凌霄》摆臂前后对比](https://dragonkingio.github.io/ai-game-dev-assistant/sky-rider-motion.zh.html)** · 同一角色、同一机位。左侧原动作，右侧光学动捕与关键帧调整。
+
 - **人物动作**　「站稳了再背手，看起来要毫不费力。」我们在 Codex 里用 GPT-6.3 Astra 调整《凌霄》的动作，逐帧检查了 804 帧中左手与护腕的穿插。Skill 的[自动绑骨与动作重定向](ai-game-studio/references/rig.md)负责 23 个身体关节，手指另用了已有骨骼。
 - **云端渲染**　《星门 07》用 Blender 4.3.2 和 Cycles OptiX 在 Colab T4 上渲染。镜头缓慢推近，288 帧按每批 48 帧回传，原片为 2560 × 1080。
 - **建筑漫游**　《家山入夜》穿过承启楼门洞，沿木廊进入内院。《入塔听风》从檐铃移向塔心，再拉远看全塔。两片都对实景做了艺术化处理。
@@ -47,6 +49,8 @@
 在指定的 UE 5.8.4 测试工程中，无改动构建耗时 **5.88 秒**，零编译、零链接。改动一个源文件后耗时 **12.14 秒**，只编译一次、链接一次。以上计时从环境就绪后开始，[引擎和缓存恢复另计](#用-google-colab-真正跑过哪些任务)。
 
 ## 快速开始
+
+[下载 Skill 安装包](https://dragonkingio.github.io/ai-game-dev-assistant/skill.zip) · [SHA-256](https://dragonkingio.github.io/ai-game-dev-assistant/SHA256SUMS) · [MIT](https://dragonkingio.github.io/ai-game-dev-assistant/LICENSE.txt)
 
 在 **macOS 或 Linux** 上准备 Git 和 Python 3.12 或更高版本。下载项目，用 AI 编程工具打开仓库目录。
 
@@ -106,7 +110,7 @@ python3 ai-game-studio/scripts/studio.py plan h5-webgl
 | [图像](ai-game-studio/references/capabilities.md) | `sdxl` · `upscale` | T4 运行 ComfyUI 节点和 SDXL，本机 CPU 用 Real-ESRGAN 放大 4 倍 |
 | [图片转三维](ai-game-studio/references/capabilities.md) | `triposr` · `trellis` · `triposg` | TripoSR 的 GLB 可导入，样本美术质量未达标。第一代 TRELLIS 输出纯网格，TripoSG 云端待验 |
 | [Blender 与资产](ai-game-studio/references/capabilities.md) | `asset-check` · `blender-render` · `mesh-lod` · `pbr-animation` | GLB 检查、Cycles CUDA 或 OptiX 单帧渲染。LOD 和 PBR 动画限指定样例 |
-| [角色动画](ai-game-studio/references/rig.md) | `auto-rig` | 单人 A 姿 GLB 绑骨、蒙皮、重定向，可选 Rigify 控制器 |
+| [角色动画](ai-game-studio/references/rig.md) | `auto-rig` | 单人 A 姿 GLB 绑骨、蒙皮、动作迁移。可选 CMU C3D、单人视频动捕与 Rigify 控制器 |
 | [音频](ai-game-studio/references/game-audio.md) | `music` · `sound-effects` · `kokoro` | 本地生成循环配乐与音效，Colab CPU 上用 [Kokoro](ai-game-studio/references/capabilities.md) 将普通话音素转为语音 |
 | [Google Drive](ai-game-studio/references/unattended-storage.md) | `drive-sync` · `drive-restore` | 快照与完整性校验。已有特定工程恢复记录，通用云端脚本待验 |
 | [候选模型](ai-game-studio/references/capabilities.md) | `trellis2` · `hunyuan3d` · `promo-video` | TRELLIS.2、混元 3D 和 Wan 视频未验证，暂无可执行入口 |
@@ -116,6 +120,10 @@ python3 ai-game-studio/scripts/studio.py plan h5-webgl
 **把需求直接交给 AI**
 
 > 「读取 `ai-game-studio/SKILL.md`。我的 Godot 工程要导出 Linux 和 Web 版。先检查版本、模板和导出配置，列出缺失项，不启动实例。」
+
+> 「把我的助跑起跳录像用到这个角色上，保留骨长，先检查手肘翻转和脚底滑动。如果遮挡太严重就停下来。」
+
+[真人动作迁移](ai-game-studio/references/rig.md)支持单人 CMU 格式 C3D 标记数据。实验性单目视频模式需要自备 MediaPipe 模型，输出以髋部为中心的身体动作。位移、握持和脚与道具的接触需要在具体镜头中调整。
 
 > 「给这个单人 A 姿 GLB 绑骨，套用另一份 GLB 的第一段动作。输出新文件，检查落脚和关节翻转，保留原件。」
 

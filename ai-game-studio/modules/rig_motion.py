@@ -164,14 +164,35 @@ def retarget(target,source,buf,clip=0,fps=30):
             desired=wanted.copy()
             pole=src[j][1:]-src[a][1:]
             if arm:
-                # Some stylised clips animate the length of the arms. Near full
-                # extension preserve their bend instead of hard-clamping to a
-                # straight arm. Keep reachable close contacts in hip space.
-                fore=src[e][1:]-src[j][1:]
-                virtual=A+l1*unit(pole)+l2*unit(fore)
-                influence=np.clip((length(wanted-A)/(l1+l2)-.82)/.23,0.,1.)
-                influence=influence**2*(3.-2.*influence)
-                wanted+=(virtual-wanted)*influence[:,None]
+                # Move the shoulder by rotating (never translating) the clavicle.
+                # Concentrate the change near the edge of the reach envelope.
+                reach=l1+l2
+                D=length(wanted-A)
+                span=A-T[clav]
+                # Only compensate if mapped arm lengths exceed this rig.
+                # A natural full reach on a matched skeleton stays unchanged.
+                animated=ratio*(length(pole)+length(src[e][1:]-src[j][1:]))
+                stretch=np.clip((animated/reach-1.)/0.03,0.,1.)
+                stretch=stretch**2*(3-2*stretch)
+                towards=wanted-T[clav]
+                axis_span=unit(span)
+                normal=np.cross(axis_span,towards)
+                sin=length(normal)
+                theta=np.arctan2(sin,(axis_span*towards).sum(-1))
+                u=np.clip((D/reach-.88)/.20,0.,1.)
+                swing=stretch*u*u*(3-2*u)*np.minimum(theta,np.deg2rad(22))
+                # Collinear goals offer no preferred swing axis.
+                axis=normal/np.maximum(sin,1e-4*reach)[:,None]
+                change=Rotation.from_rotvec(axis*swing[:,None]).as_matrix()
+                R[clav]=change@R[clav]
+                A=T[clav]+rotate(change,span)
+                # Keep a soft elbow bend at full extension. Below the transition
+                # wrist contacts stay exact. Avoid a straight-arm lock and a kink.
+                D=length(wanted-A)
+                margin=0.085*reach
+                above=np.maximum(D-(reach-margin),0.)
+                projected=np.minimum(D,reach-margin)+margin*(-np.expm1(-above/margin))
+                wanted+=unit(wanted-A)*((projected-D)*stretch)[:,None]
             axis=unit(wanted-A)
             dist=np.clip(length(wanted-A),abs(l1-l2)+1e-6*ratio,(l1+l2)*.99998)
             E=A+axis*dist[:,None]
@@ -186,6 +207,28 @@ def retarget(target,source,buf,clip=0,fps=30):
             for bone,child,vec in [(a,j,J-A),(j,e,E-J)]:
                 R[bone]=align(rotate(r[bone],offsets[child]),vec)@r[bone]
             R[e]=r[e]
+            if arm:
+                # A stretched source can leave the palm pointing across the
+                # adjusted forearm. Ease only the excess swing, keeping twist.
+                meta=nodes[b[e]].get('extras')
+                if isinstance(meta,dict) and 'tail' in meta:
+                    tail=np.asarray(meta['tail'],float)
+                    if tail.shape!=(3,) or not np.isfinite(tail).all():
+                        raise ValueError('Invalid hand tail')
+                    if length(tail-rest[e])>1.e-6*reach:
+                        palm=unit(rotate(r[e],tail-rest[e]))
+                        forearm=unit(E-J)
+                        normal=np.cross(palm,forearm)
+                        angle=np.arctan2(length(normal),(palm*forearm).sum(-1))
+                        beyond=np.maximum(angle-np.deg2rad(8),0.)
+                        excess=beyond+np.deg2rad(9)*np.expm1(-beyond/np.deg2rad(9))
+                        open_arm=np.clip((dist/reach-.72)/.18,0.,1.)
+                        lateral=abs(((E-T["Chest"])*R["Chest"][:,:,0]).sum(-1))
+                        free=np.clip((lateral/reach-.2)/.27,0.,1.)
+                        follow=stretch*open_arm**2*(3.-2.*open_arm)*free**2*(3.-2.*free)
+                        turn=follow*np.minimum(excess,np.deg2rad(18))
+                        correction=normal*(turn/length(normal).clip(.01))[:,None]
+                        R[e]=Rotation.from_rotvec(correction).as_matrix()@R[e]
             if not arm:
                 toe='Toe'+s
                 R[toe]=r[toe]
