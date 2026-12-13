@@ -1,0 +1,140 @@
+{
+  "engine": "sculta 0.4.6",
+  "commit": "ad920b892b0e4db71b7876c4367418a1d02ffeca",
+  "platform": "macOS arm64",
+  "render": "Blender 5.3.1 / Colab T4 OptiX",
+  "models": {
+    "orbit": {
+      "source_sha256": "261a5120661a97648453506ef717299fed986ff391a2522fa01a2ae51871473a",
+      "sha256": "449f509b4b7027d7370baaa7961ee39ab23f699ea1622c24040a17ecc8a1b9ce",
+      "bytes": 970900,
+      "parts_checked": 41,
+      "asset": {
+        "meshes": 25,
+        "primitives": 25,
+        "triangles": 43152,
+        "materials": 8,
+        "images": 0
+      },
+      "hero": {
+        "sha256": "70bcfe58951100922ab6f7c30dd2b87ac56174fe71ed01f743e8fca87aea3888",
+        "frames": 1,
+        "samples": 55,
+        "secs": 7.388
+      },
+      "film": {
+        "sha256": "a2d8589926a68b454765919101ab1899907534abbe193624b0255720210130f8",
+        "frames": 96,
+        "samples": 8,
+        "secs": 104.233
+      }
+    },
+    "orbit-alt": {
+      "source_sha256": "015a7fb81e6512f022e022a8043c656cb3e7a9393ef881b108b8aee4636fdf85",
+      "sha256": "6ceb269938da588808f4c013365786dfeeb046d89a27ec316619e8251e4bdd2c",
+      "bytes": 924236,
+      "parts_checked": 41,
+      "asset": {
+        "meshes": 25,
+        "primitives": 25,
+        "triangles": 42288,
+        "materials": 8,
+        "images": 0
+      },
+      "hero": {
+        "sha256": "182a86154d910853aac4294b1abada59cffaf292308e79c72f527050d8b0a381",
+        "frames": 1,
+        "samples": 55,
+        "secs": 12.261
+      }
+    },
+    "rover": {
+      "source_sha256": "d839fa23c2767b14fa641caa595a57fd0a1af9963461a8729795f2ab9e593e48",
+      "sha256": "784e1663be2965299c4c6e43aeccba33d9942d94deb3f6f9ab245eff8616a09d",
+      "bytes": 393040,
+      "parts_checked": 100,
+      "asset": {
+        "meshes": 35,
+        "primitives": 35,
+        "triangles": 15368,
+        "materials": 15,
+        "images": 0
+      },
+      "hero": {
+        "sha256": "3037f4835db6c55bf21257b66d5bc104e7510ca315f3a8af76cb12143a077d2d",
+        "frames": 1,
+        "samples": 55,
+        "secs": 7.148
+      },
+      "film": {
+        "sha256": "a17acdfc11c617aba7ec3d91af4a5427639faa7cbe547d57129eaf4c42cb2168",
+        "frames": 96,
+        "samples": 8,
+        "secs": 96.075
+      }
+    },
+    "rover-alt": {
+      "source_sha256": "343582af76b8fa465826a884a579b1fd45191ebeb9d1ba96ed9cab51d167d611",
+      "sha256": "8d0a609a5f99a35489aa5255f03bcaca660aff5eec349cf8aa7882754ead8e3a",
+      "bytes": 386080,
+      "parts_checked": 100,
+      "asset": {
+        "meshes": 35,
+        "primitives": 35,
+        "triangles": 15236,
+        "materials": 15,
+        "images": 0
+      },
+      "hero": {
+        "sha256": "e7bd5747bb6d4807fba40eddbfec74032a670e8ef44a0d1b5423c653fd9fc5d7",
+        "frames": 1,
+        "samples": 55,
+        "secs": 10.664
+      }
+    },
+    "radio": {
+      "source_sha256": "b984dfd5c5d687ecfe42f92093fcec5104e783fab1507d6a2ffdc7e70ce46e25",
+      "sha256": "73ac9e76f126cff616e7cc93295b1efe7c5dffddd0cf47b4a9f61c5483c7734e",
+      "bytes": 362888,
+      "parts_checked": 44,
+      "asset": {
+        "meshes": 27,
+        "primitives": 27,
+        "triangles": 13728,
+        "materials": 8,
+        "images": 0
+      },
+      "hero": {
+        "sha256": "56900425c6a2b41bf688fcf9afeb3c07437a3ee5c57ae9f79a449f52f01d939b",
+        "frames": 1,
+        "samples": 55,
+        "secs": 7.023
+      },
+      "film": {
+        "sha256": "ed41358d90b82c3f7947740dda9e0844d6859a7a7e08b3252d2f527f74a0dc36",
+        "frames": 96,
+        "samples": 8,
+        "secs": 94.621
+      }
+    },
+    "radio-alt": {
+      "source_sha256": "0ec1b4b3d83e60eeae37a40231d685dda7acae9bda0e3a0719df34a0f8bc07dc",
+      "sha256": "92af0efcde9f248111a027bd5cbf3a56f2933916758a2edce90eb4233c2dd900",
+      "bytes": 348392,
+      "parts_checked": 44,
+      "asset": {
+        "meshes": 27,
+        "primitives": 27,
+        "triangles": 13360,
+        "materials": 8,
+        "images": 0
+      },
+      "hero": {
+        "sha256": "fc397954dcee064e2969f052bc1ed56f4289b92582df42b79fec66231d0b6c55",
+        "frames": 1,
+        "samples": 55,
+        "secs": 10.662
+      }
+    }
+  }
+}

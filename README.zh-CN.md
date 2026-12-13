@@ -2,7 +2,7 @@
 
 [![在 GitHub 上为 AI 游戏开发助手点星](https://img.shields.io/github/stars/DragonKingIO/ai-game-dev-assistant?style=social&label=Star)](https://github.com/DragonKingIO/ai-game-dev-assistant#repo-content-pjax-container) · 如果这个 Skill 帮到了你，欢迎到仓库顶部点亮 **Star**。
 
-[English](README.md) · [游戏引擎与平台](#游戏引擎与平台) · [快速开始](#快速开始) · [云端案例](#云端制作案例) · [全部 37 项能力](#能力索引) · [SKILL.md](ai-game-studio/SKILL.md)
+[English](README.md) · [游戏引擎与平台](#游戏引擎与平台) · [快速开始](#快速开始) · [云端案例](#云端制作案例) · [全部 38 项能力](#能力索引) · [SKILL.md](ai-game-studio/SKILL.md)
 
 **跨引擎开发游戏，让 AI 帮你构建工程、运行测试、取回成果。** AI 游戏开发助手是一套开源 Agent Skill 和 Python CLI，可以在本机调用开发工具，也能调度你已授权的 Google Colab CPU 和 GPU。Codex、Claude Code、Antigravity、OpenCode 等能读文件、执行命令的助手都能使用，MCP 可选。
 
@@ -27,6 +27,17 @@
 四部短片使用专门的场景和镜头脚本，通过 Skill 的云端工作区分段执行。标准 `blender-render` 命令输出单帧 PNG。仓库提供可复用工具，私有工程未随附。
 
 想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
+
+## 给 AI 一句话，修改可编辑的 3D 道具
+
+> 「把薄荷绿收音机换成珊瑚红，格栅从 13 条减到 9 条。保留两个独立旋钮，另存为 GLB。」
+
+AI 编辑 [Sculta](https://github.com/wrong-nebula/sculta) 脚本，Skill 在 CPU 上生成并检查 GLB。点击图片可切换款式、播放环绕视频、下载两版模型和源码。下方画面由云端 T4 上的 Blender OptiX 渲染。
+
+| [![六轮探测车](examples/sculta/rover.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/?lang=zh#rover)<br>[六轮探测车 · 100 个零件](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/?lang=zh#rover) | [![复古收音机](examples/sculta/radio.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/?lang=zh#radio)<br>[复古收音机 · 44 个零件](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/?lang=zh#radio) | [![星轨仪](examples/sculta/orbit.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/?lang=zh#orbit)<br>[星轨仪 · 41 个零件](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/?lang=zh#orbit) |
+| :---: | :---: | :---: |
+
+[安装可选 CLI 与复现步骤](ai-game-studio/references/sculta.md)
 
 ## 游戏引擎与平台
 
@@ -90,7 +101,7 @@ python3 ai-game-studio/install.py install --client codex --project "/你的游�
 
 ## 能力索引
 
-[能力目录](ai-game-studio/references/catalog.json)共有 **37 项**，涵盖实测操作、部分通过的流程和规划参考。用模块 ID 查询输入、依赖和实测范围。以下命令在仓库根目录运行，不启动云实例。
+[能力目录](ai-game-studio/references/catalog.json)共有 **38 项**，涵盖实测操作、部分通过的流程和规划参考。用模块 ID 查询输入、依赖和实测范围。以下命令在仓库根目录运行，不启动云实例。
 
 ```sh
 python3 ai-game-studio/scripts/studio.py plan ue5-compile
@@ -110,6 +121,7 @@ python3 ai-game-studio/scripts/studio.py plan h5-webgl
 | [图像](ai-game-studio/references/capabilities.md) | `sdxl` · `upscale` | T4 运行 ComfyUI 节点和 SDXL，本机 CPU 用 Real-ESRGAN 放大 4 倍 |
 | [图片转三维](ai-game-studio/references/capabilities.md) | `triposr` · `trellis` · `triposg` | TripoSR 的 GLB 可导入，样本美术质量未达标。第一代 TRELLIS 输出纯网格，TripoSG 云端待验 |
 | [Blender 与资产](ai-game-studio/references/capabilities.md) | `asset-check` · `blender-render` · `mesh-lod` · `pbr-animation` | GLB 检查、Cycles CUDA 或 OptiX 单帧渲染。LOD 和 PBR 动画限指定样例 |
+| [Sculta](ai-game-studio/references/sculta.md) | `sculta` | 本机 CPU 参数化建模，校验多零件 GLB。需独立安装 Sculta。 |
 | [角色动画](ai-game-studio/references/rig.md) | `auto-rig` | 单人 A 姿 GLB 绑骨、蒙皮、动作迁移。可选 CMU C3D、单人视频动捕与 Rigify 控制器 |
 | [音频](ai-game-studio/references/game-audio.md) | `music` · `sound-effects` · `kokoro` | 本地生成循环配乐与音效，Colab CPU 上用 [Kokoro](ai-game-studio/references/capabilities.md) 将普通话音素转为语音 |
 | [Google Drive](ai-game-studio/references/unattended-storage.md) | `drive-sync` · `drive-restore` | 快照与完整性校验。已有特定工程恢复记录，通用云端脚本待验 |

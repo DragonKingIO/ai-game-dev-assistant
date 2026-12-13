@@ -130,6 +130,9 @@ def dispatch(args):
     if command == "profiles":
         import profiles
         return profiles.run(args)
+    if command == "sculta":
+        import sculta_cli
+        return sculta_cli.run(args, publish)
     if command == "auto-rig":
         import rig_cli
         return rig_cli.run(args)
@@ -278,6 +281,8 @@ def main():
     for cmd in ("doctor","capabilities","tools"):
         sub.add_parser(cmd)
     import rig_cli
+    import sculta_cli
+    sculta_cli.configure(sub.add_parser("sculta", help="Build a validated GLB from Sculta-Pipe (CPU)"))
     rig_cli.configure(sub.add_parser("auto-rig", help="Bind a GLB, retarget an action, or create Rigify controls"))
     sub.add_parser("plan").add_argument("task")
     fixture = sub.add_parser("blender-fixture", help="Bake and verify the fixed Blender QA asset in background")

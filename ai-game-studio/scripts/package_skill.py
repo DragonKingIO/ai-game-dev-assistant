@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-PATHS=('SKILL.md','VERSION','README.md','client-tests.md','install.py','agents/*.yaml','scripts/*.py','scripts/triposr-files.json', 'scripts/trellis-files.json', 'scripts/trellis-lock.txt', 'scripts/h5_cpu_fixture/*.json', 'scripts/h5_cpu_fixture/*.mjs', 'scripts/h5_cpu_fixture/*.js',
+PATHS=('SKILL.md','examples/sculta/*.sculta','VERSION','README.md','client-tests.md','install.py','agents/*.yaml','scripts/*.py','scripts/triposr-files.json', 'scripts/trellis-files.json', 'scripts/trellis-lock.txt', 'scripts/h5_cpu_fixture/*.json', 'scripts/h5_cpu_fixture/*.mjs', 'scripts/h5_cpu_fixture/*.js',
        'modules/*.py','modules/cocos_web.cjs','modules/wechat_ci.cjs','unreal/*.py','unreal/tests/*.py','references/*.md','references/*.json','tests/*.py','tests/restore-model-manifest.json',
        'configs/chatgpt/private-plugin.example.md','configs/chatgpt/tunnel-stdio.example.txt')
 

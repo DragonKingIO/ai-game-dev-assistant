@@ -1881,5 +1881,34 @@
       "Creator 3.8.8 engine with installed @cocos/ccbuild"
     ],
     "authorization": "所有者 CLI，使用已合法安装的 Creator"
+  },
+  {
+    "id": "sculta",
+    "status": "可选",
+    "hardware": "cpu",
+    "action": "sculta",
+    "script": "scripts/sculta_cli.py",
+    "summary": "使用 Sculta-Pipe 参数化建模并校验多零件 GLB，无需显卡。",
+    "aliases": [
+      "参数化建模",
+      "硬表面建模",
+      "Sculta-Pipe",
+      "parametric modeling",
+      "hard surface modeling"
+    ],
+    "drive": false,
+    "input_required": true,
+    "evidence_status": "macOS arm64 • Sculta CLI 0.4.6 • references/sculta.md",
+    "verification": {
+      "entrypoint": "owner_cli",
+      "current_skill": "local_sculta_glb",
+      "environment": "macOS arm64",
+      "hardware_requirements": "CPU",
+      "invocation": "python3 scripts/studio.py sculta examples/sculta/orbit.sculta --output out/orbit.glb"
+    },
+    "dependencies": [
+      "Sculta CLI 0.4.6"
+    ],
+    "authorization": "本机 CLI，仅读取可信脚本。"
   }
 ]

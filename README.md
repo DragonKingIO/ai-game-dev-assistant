@@ -2,7 +2,7 @@
 
 [![Star AI Game Dev Assistant on GitHub](https://img.shields.io/github/stars/DragonKingIO/ai-game-dev-assistant?style=social&label=Star)](https://github.com/DragonKingIO/ai-game-dev-assistant#repo-content-pjax-container) · If this Skill helps you build a game, click **Star** at the top of the repository.
 
-[简体中文](README.zh-CN.md) · [Engines and platforms](#engines-and-platforms) · [Quick start](#try-it-with-your-ai-assistant) · [Cloud showcase](#cloud-showcase) · [All 37 capabilities](#capability-index) · [SKILL.md](ai-game-studio/SKILL.md)
+[简体中文](README.zh-CN.md) · [Engines and platforms](#engines-and-platforms) · [Quick start](#try-it-with-your-ai-assistant) · [Cloud showcase](#cloud-showcase) · [All 38 capabilities](#capability-index) · [SKILL.md](ai-game-studio/SKILL.md)
 
 **Build and test games across engines with your AI coding agent.** AI Game Dev Assistant is an open-source Agent Skill and Python CLI for local game development and Google Colab CPU/GPU jobs. It works with agents that can read files and run commands, including Codex, Claude Code, Antigravity and OpenCode. MCP is optional.
 
@@ -27,6 +27,17 @@
 All four films used custom scene and camera scripts in staged cloud workspace jobs. The standard `blender-render` command outputs one PNG. The repository includes the reusable tools. Production projects stay private.
 
 [Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
+
+## Edit a 3D game prop with a prompt
+
+> “Change the mint radio to coral. Reduce the grille from 13 bars to 9. Keep the knobs separate and export a new GLB.”
+
+Your agent edits a [Sculta](https://github.com/wrong-nebula/sculta) script. The Skill builds and checks the GLB on CPU. Click a model to compare variants, watch the turntable and download both models and scripts. Blender on a cloud T4 rendered these images with OptiX.
+
+| [![Survey rover](examples/sculta/rover.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/#rover)<br>[Survey rover · 100 parts](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/#rover) | [![Field radio](examples/sculta/radio.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/#radio)<br>[Field radio · 44 parts](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/#radio) | [![Armillary sphere](examples/sculta/orbit.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/#orbit)<br>[Armillary sphere · 41 parts](https://dragonkingio.github.io/ai-game-dev-assistant/sculta/#orbit) |
+| :---: | :---: | :---: |
+
+[Install the optional CLI and reproduce the examples](ai-game-studio/references/sculta.md)
 
 ## Engines and platforms
 
@@ -90,7 +101,7 @@ Use **`ai-game-studio`** in your prompts. This is the installed name retained fr
 
 ## Capability index
 
-The **37 entries** in the [catalog](ai-game-studio/references/catalog.json) include verified operations, partially tested workflows and planning references. Run these commands from the repository root to check inputs, dependencies and test scope without starting a cloud runtime.
+The **38 entries** in the [catalog](ai-game-studio/references/catalog.json) include verified operations, partially tested workflows and planning references. Run these commands from the repository root to check inputs, dependencies and test scope without starting a cloud runtime.
 
 ```sh
 python3 ai-game-studio/scripts/studio.py plan ue5-compile
@@ -110,6 +121,7 @@ python3 ai-game-studio/scripts/studio.py plan h5-webgl
 | [Images](ai-game-studio/references/capabilities.md) | `sdxl` · `upscale` | SDXL with ComfyUI nodes on T4, Real-ESRGAN 4× on local CPU |
 | [Image to 3D](ai-game-studio/references/capabilities.md) | `triposr` · `trellis` · `triposg` | TripoSR produced an importable GLB but missed the art target. TRELLIS v1 produced geometry only. TripoSG cloud run pending |
 | [Blender and assets](ai-game-studio/references/capabilities.md) | `asset-check` · `blender-render` · `mesh-lod` · `pbr-animation` | GLB checks, Cycles CUDA or OptiX stills. LOD and PBR animation tested on specific assets |
+| [Sculta](ai-game-studio/references/sculta.md) | `sculta` | Parametric modeling on CPU, with checked multi-part GLB export. Requires the standalone Sculta CLI. |
 | [Character animation](ai-game-studio/references/rig.md) | `auto-rig` | A-pose humanoid GLB, skinning, motion transfer, optional CMU C3D, video capture and Rigify controls |
 | [Audio](ai-game-studio/references/game-audio.md) | `music` · `sound-effects` · `kokoro` | Local loops and effects, [Kokoro](ai-game-studio/references/capabilities.md) speech from Mandarin phonemes on Colab CPU |
 | [Google Drive](ai-game-studio/references/unattended-storage.md) | `drive-sync` · `drive-restore` | Snapshots and integrity checks. Generic cloud workers still need verification beyond specific workflows |

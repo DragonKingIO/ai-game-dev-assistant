@@ -1,6 +1,6 @@
 ---
 name: ai-game-studio
-description: 复用已登记的游戏构建、资产检查与格式转换、角色自动绑骨和动作重定向、游戏音效与循环配乐、Blender GPU 渲染、AI 模型推理、Colab 算力和 Drive 恢复流程。适用于需要这些工序、想确认当前游戏任务能否使用现成工具，或要凭任务 ID 继续作业及取回结果时。
+description: 复用已登记的游戏构建、资产检查与格式转换、Sculta 参数化建模、角色自动绑骨和动作重定向、游戏音效与循环配乐、Blender GPU 渲染、AI 模型推理、Colab 算力和 Drive 恢复流程。适用于需要这些工序、想确认当前游戏任务能否使用现成工具，或要凭任务 ID 继续作业及取回结果时。
 metadata:
   version: "1.0.0"
 ---
@@ -27,6 +27,7 @@ AI Game Studio 是一份独立、可迁移的 Agent Skill。客户端只需读�
 
 | 当前需要做什么 | 模块 ID 或工具 | 按需查阅 |
 | --- | --- | --- |
+| 参数化建模、机械道具、零件阵列或可编辑硬表面 GLB | 本机 CPU，`sculta`，仅在已安装可选原生程序时使用 | [安装、脚本和 3 个示例](references/sculta.md) |
 | 检查、备份或恢复 GLB，转换 GLB、FBX、glTF | `asset-check`，格式转换用所有者 CLI `exchange-file` | [MCP 资产与任务接口](references/mcp.md) · [格式转换](README.md#当前发布状态) |
 | 用 Blender 渲染打包好的 `.blend`，或从已登记的 Drive 工具库恢复 Blender | `blender-render`，T4 Cycles CUDA／OptiX | [GPU 渲染及资源库选择](references/compute.md#独立-t4-blender-帧渲染) |
 | 按固定航标配方烘焙 PBR 贴图并验证刚性动画 GLB | `pbr-animation`，所有者 CLI `blender-pbr` | [航标 PBR 贴图及刚性动画](references/capabilities.md#航标-pbr-贴图及刚性动画) |
