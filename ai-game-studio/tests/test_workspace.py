@@ -22,6 +22,15 @@ import campaign
 
 
 class WorkspaceRecovery(unittest.TestCase):
+    def test_owner_a100_uses_same_cap_for_plan_and_recovery(self):
+        self.assertNotIn("A100", compute.FLOOR)
+        quote = workspace_cli.estimate("A100", Decimal("5"), 18)
+        self.assertTrue(quote["fits"])
+        self.assertEqual(quote["seconds"], compute.estimate_workspace_seconds("A100", Decimal("5"), 18))
+        self.assertFalse(workspace_cli.estimate("A100", Decimal("5"), 19)["fits"])
+        with self.assertRaises(compute.Failure):
+            compute.estimate_workspace_seconds("A100", Decimal("5"), 19)
+
     def test_cpu_provider_enum_preserves_exact_lease_matching(self):
         with TemporaryDirectory() as tmp:
             state = Path(tmp)
@@ -241,7 +250,9 @@ class WorkspaceTests(unittest.TestCase):
                     patch("time.time", return_value=1100):
                 reply = workspace_cli.route(args)
             self.assertEqual(reply["state"], "released")
-            reconcile.assert_called_once_with(state, rid)
+            reconcile.assert_called_once()
+            self.assertEqual(reconcile.call_args.args[:2], (state, rid))
+            self.assertEqual(reconcile.call_args.args[2].account, subject)
             (runtime / "job.json").unlink()
             with patch("job_service.campaign_dir", return_value=state), \
                     patch("campaign_binding.build", return_value=SimpleNamespace(

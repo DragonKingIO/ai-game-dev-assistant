@@ -693,7 +693,7 @@ def execute(directory, args, *, meter=None):
             if (attempt.get("workspace_hardware") != args.hardware
                     or attempt.get("workspace_minutes") != args.minutes):
                 raise ValueError("Workspace resume requires the original hardware and retention window")
-            if args.hardware not in compute.FLOOR or not 0 < limit <= 5:
+            if args.hardware not in compute.WORKSPACE_FLOOR or not 0 < limit <= 5:
                 raise ValueError("Workspace resume requires its original safe CU cap")
         if blender and native and not attempt.get("native_drive"):
             raise ValueError("Blender resume requires the original runtime source")

@@ -20,7 +20,7 @@ FETCH_LIMIT = 32 << 20
 
 
 def estimate(hardware, cap, minutes):
-    rate = Decimal(str(compute.FLOOR[hardware]))
+    rate = Decimal(str(compute.WORKSPACE_FLOOR[hardware]))
     maximum = max(0, int(cap * 3600 / rate) - compute.RESERVE)
     requested = minutes * 60 if minutes is not None else maximum
     cost = (Decimal(requested + compute.RESERVE) * rate / 3600).quantize(
@@ -34,7 +34,7 @@ def estimate(hardware, cap, minutes):
 def add_arguments(commands):
     for name in ("workspace-plan", "workspace-start"):
         action = commands.add_parser(name)
-        action.add_argument("--hardware", choices=tuple(compute.FLOOR), required=True)
+        action.add_argument("--hardware", choices=tuple(compute.WORKSPACE_FLOOR), required=True)
         action.add_argument("--minutes", type=int, choices=range(1, 301), metavar="MINUTES")
         action.add_argument("--batch-cap-cu", required=name == "workspace-start")
         if name == "workspace-start":
@@ -86,7 +86,7 @@ def private_ledger(state):
     return ledger
 
 
-def reconcile_workspace_release(state, rid):
+def reconcile_workspace_release(state, rid, meter=None):
     """Settle the original subject through its pinned route under the campaign lock."""
     import campaign
     import campaign_binding
@@ -96,7 +96,8 @@ def reconcile_workspace_release(state, rid):
         ledger = private_ledger(state)
         if not ledger["attempts"] or ledger["attempts"][-1].get("id") != rid:
             raise ValueError("Workspace attempt changed before release reconciliation")
-        meter = campaign_binding.build(state, SimpleNamespace(action="resume"))
+        if meter is None:
+            meter = campaign_binding.build(state, SimpleNamespace(action="resume"))
         attempt = ledger["attempts"][-1]
         if meter.origin != ledger["multi_meter"]["origin"] or meter.account != attempt.get("compute_subject"):
             raise ValueError("Workspace release account differs from the original attempt")
@@ -261,13 +262,22 @@ def route(args):
                     lease["workspace_usage_verified_at"] + compute.WORKSPACE_USAGE_GRACE)
         return reply
     if args.action == "workspace-stop":
+        # A completed release unlinks job.json. Bind the original route before
+        # shutdown so settlement still verifies that route after unlinking.
+        import campaign_binding
+        try:
+            meter = campaign_binding.build(state, SimpleNamespace(action="resume"))
+        except (ValueError, OSError):
+            # Do not block a verified stop. Settlement must still fail closed.
+            meter = None
         env = dict(os.environ, STUDIO_COMPUTE_STATE=str(runtime), STUDIO_SUBJECT_LEASE=str(expected_route))
         proc = subprocess.run([sys.executable, "-B", str(Path(compute.__file__)), "release",
                                "--workspace-id", rid], env=env, capture_output=True, text=True, timeout=85)
         if proc.returncode:
             raise ValueError(proc.stderr.strip())
         reply = {"workspace_id": rid, **json.loads(proc.stdout)}
-        reply.update(reconcile_workspace_release(state, rid))
+        if reply.get("phase") == "idle":
+            reply.update(reconcile_workspace_release(state, rid, meter))
         return reply
 
     if lease["phase"] != "workspace" or not lease.get("endpoint"):

@@ -288,7 +288,8 @@ DRIVE_FAILURE = "drive-cli-failure.json"
 EXEC_FAILURE = "exec-cli-failure.json"
 USAGE_FAILURE = "usage-cli-failure.json"
 SESSIONS_FAILURE = "sessions-cli-failure.json"
-POLL_FAILURES = {"usage": USAGE_FAILURE, "sessions": SESSIONS_FAILURE}
+NEW_FAILURE = "allocation-cli-failure.json"
+CLI_FAILURES = {"usage": USAGE_FAILURE, "sessions": SESSIONS_FAILURE, "new": NEW_FAILURE}
 EXEC_PREAMBLE = "import os; os.makedirs('/content', exist_ok=True); os.chdir('/content')"
 DRIVE_CLI_FAILURES = (
     "native_drive_cli_connection_lost", "native_drive_cli_stdin_unavailable",
@@ -360,7 +361,7 @@ def record_drive_failure(home, category, exc, http_status, started, receipt=None
             "http_status": http_status if type(http_status) is int and 400 <= http_status <= 599 else None,
             "last_history_event": last if isinstance(last, str) and re.fullmatch("[a-z_]{1,40}", last) else None,
             "frames": _drive_frames(exc),
-            "op": {EXEC_FAILURE: "exec", USAGE_FAILURE: "usage", SESSIONS_FAILURE: "sessions"}.get(receipt, "drivemount"),
+            "op": {EXEC_FAILURE: "exec", USAGE_FAILURE: "usage", SESSIONS_FAILURE: "sessions", NEW_FAILURE: "new"}.get(receipt, "drivemount"),
             "preamble_retry": _DRIVE_TRACE.get("preamble_retry") if _DRIVE_TRACE.get("preamble_retry") in DRIVE_CLI_FAILURES else None,
             "pre_prompt_retry": _DRIVE_TRACE.get("pre_prompt_retry") if _DRIVE_TRACE.get("pre_prompt_retry") in DRIVE_CLI_FAILURES else None,
             "elapsed_s": round(time.monotonic() - started, 2),
@@ -453,8 +454,8 @@ def main(argv):
         print(str(exc), file=sys.stderr)
         if drive:
             record_drive_failure(argv[0], str(exc), exc, None, started)
-        elif argv[2:] in (["usage"], ["sessions"]):
-            record_drive_failure(argv[0], str(exc), exc, None, started, receipt=POLL_FAILURES[argv[2]])
+        elif argv[2:3] and argv[2] in CLI_FAILURES:
+            record_drive_failure(argv[0], str(exc), exc, None, started, receipt=CLI_FAILURES[argv[2]])
         return 1
     except (Exception, SystemExit) as exc:
         failure = exc
@@ -463,8 +464,8 @@ def main(argv):
             print(f"HTTP {status_code}", file=sys.stderr)
             if drive:
                 record_drive_failure(argv[0], f"HTTP {status_code}", exc, status_code, started)
-            elif argv[2:] in (["usage"], ["sessions"]):
-                record_drive_failure(argv[0], f"HTTP {status_code}", exc, status_code, started, receipt=POLL_FAILURES[argv[2]])
+            elif argv[2:3] and argv[2] in CLI_FAILURES:
+                record_drive_failure(argv[0], f"HTTP {status_code}", exc, status_code, started, receipt=CLI_FAILURES[argv[2]])
             return 1
         diagnostic = str(exc) + "\n" + err.getvalue() + "\n" + out.getvalue()
     statuses = set(re.findall(r"\b(?:HTTP(?: error)?\s+|status(?: code)?\s*[:=]\s*)([45]\d\d)\b", diagnostic, re.I))
@@ -486,9 +487,16 @@ def main(argv):
     elif argv[2:3] == ["exec"]:
         record_drive_failure(argv[0], classify_drive_failure(failure, diagnostic) if category == "provider operation failed" else category,
                              failure, int(category[5:]) if category.startswith("HTTP ") else None, started, receipt=EXEC_FAILURE)
-    elif argv[2:] in (["usage"], ["sessions"]):
+    elif argv[2:3] == ["new"]:
+        if category == "provider operation failed" and isinstance(failure, TimeoutError):
+            category = "allocation_timeout"
+        elif category == "provider operation failed" and type(failure).__name__ in ("ReadTimeout", "ConnectTimeout"):
+            category = "allocation_" + type(failure).__name__
+        record_drive_failure(argv[0], category, failure,
+                             int(category[5:]) if category.startswith("HTTP ") else None, started, receipt=NEW_FAILURE)
+    elif argv[2:3] and argv[2] in CLI_FAILURES:
         record_drive_failure(argv[0], classify_drive_failure(failure, diagnostic) if category == "provider operation failed" else category,
-                             failure, int(category[5:]) if category.startswith("HTTP ") else None, started, receipt=POLL_FAILURES[argv[2]])
+                             failure, int(category[5:]) if category.startswith("HTTP ") else None, started, receipt=CLI_FAILURES[argv[2]])
     print(category, file=sys.stderr)
     return 1
 

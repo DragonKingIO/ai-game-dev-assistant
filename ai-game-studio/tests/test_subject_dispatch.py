@@ -262,15 +262,44 @@ class Bridge(unittest.TestCase):
         self.assertEqual(e.job["campaign_attempt_id"],self.name[7:])
         self.assertEqual(self.events()[0][0],"slot")
 
+    def test_gpu_one_bounded_request_does_not_extend_polling(self):
+        with patch.object(bridge.subprocess,"run") as run:
+            for args, deadline, inner in ((["new","-s",self.name,"--gpu","A100"],90,65),
+                                          (["new","-s",self.name,"--gpu","A100"],30,20),
+                                          (["new","-s",self.name,"--gpu","L4"],90,65),
+                                          (["new","-s",self.name,"--gpu","T4"],90,65),
+                                          (["new","-s",self.name],90,15),
+                                          (["usage"],20,15)):
+                bridge.invoke(self.home,args,deadline)
+                options=run.call_args.kwargs
+                self.assertEqual(options["timeout"],deadline)
+                self.assertEqual(options["env"]["COLAB_CLI_REQUEST_TIMEOUT"],str(inner))
+                self.assertEqual(options["env"]["COLAB_CLI_ASSIGN_RETRIES"],"0")
+
+    def test_allocation_reports_timeout_without_raw_provider_text(self):
+        import subject_worker, logging
+        from contextlib import redirect_stderr
+        from io import StringIO
+        error = type("ReadTimeout", (Exception,), {})("sensitive test value")
+        stream = StringIO()
+        with patch.object(subject_worker, "dispatch", side_effect=error), \
+             patch.object(subject_worker.os, "umask"), patch.object(logging, "disable"), redirect_stderr(stream):
+            status = subject_worker.main([str(self.home), "0"*64, "new", "-s", self.name, "--gpu", "A100"])
+        self.assertEqual(status, 1)
+        raw = (self.home/subject_worker.NEW_FAILURE).read_text()
+        record = json.loads(raw)
+        self.assertEqual((record["op"], record["category"]), ("new", "allocation_ReadTimeout"))
+        self.assertNotIn("sensitive test value", raw + stream.getvalue())
+
     def test_argv(self):
         prefix=["-s",self.name]
-        for cmd,tail in [("new",[]),("new",["--gpu","L4"]),("stop",[]),
+        for cmd,tail in [("new",[]),("new",["--gpu","L4"]),("new",["--gpu","A100"]),("stop",[]),
                          ("drivemount",["/content/drive"]),("exec",["--timeout","10"]),
                          ("upload",["/tmp/i","/content/"+self.name+"/input.zip"]),
                          ("download",["/content/"+self.name+"/output.zip","/tmp/o"])]:
             bridge.check_args(self.name,[cmd,*prefix,*tail])
         for args in [["login"],["whoami"],["stop","-s","another"],["usage","--auth=adc"],
-                     ["new",*prefix,"--high-mem"],["exec",*prefix,"--timeout","nan"]]:
+                     ["new",*prefix,"--gpu","A100","--high-mem"],["new",*prefix,"--high-mem"],["exec",*prefix,"--timeout","nan"]]:
             with self.assertRaises(ValueError):bridge.check_args(self.name,args)
 
 if __name__ == "__main__": unittest.main()

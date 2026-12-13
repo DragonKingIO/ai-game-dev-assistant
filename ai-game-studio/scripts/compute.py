@@ -28,6 +28,8 @@ import uuid
 
 # Planning floors, not provider quotes. Observed account-wide rates can raise them.
 FLOOR = {"cpu": 1.0, "L4": 3.0, "T4": 3.0}
+# A100 is an explicit owner workspace choice only. Keep fixed recipe hardware unchanged.
+WORKSPACE_FLOOR = {**FLOOR, "A100": 15.0}
 RESERVE = 75
 RPC = 20
 DRIVE_PROBE_RPC = 60
@@ -197,9 +199,9 @@ def workspace_read_retryable(command, error):
 def estimate_workspace_seconds(hardware, cap, minutes):
     """Recreate the exact original reservation without allocating another VM."""
     from decimal import Decimal
-    if hardware not in FLOOR or not 0 < cap <= 5:
+    if hardware not in WORKSPACE_FLOOR or not 0 < cap <= 5:
         raise Failure("invalid workspace reservation")
-    maximum = max(0, int(Decimal(cap) * 3600 / Decimal(str(FLOOR[hardware]))) - RESERVE)
+    maximum = max(0, int(Decimal(cap) * 3600 / Decimal(str(WORKSPACE_FLOOR[hardware]))) - RESERVE)
     seconds = minutes * 60 if minutes is not None else maximum
     if not 0 < seconds <= maximum:
         raise Failure("workspace reservation exceeds its original hardware cap")
@@ -835,7 +837,8 @@ class Executor:
         if not route:
             self.job = dict(**spec, budget=cap, timeout=seconds, started=started,
                             name="studio-"+uuid.uuid4().hex)
-        self.job.update(allocation_started=self.now(), peak=max(FLOOR[spec["hardware"]],rate),
+        rates = WORKSPACE_FLOOR if spec.get("workspace") else FLOOR
+        self.job.update(allocation_started=self.now(), peak=max(rates[spec["hardware"]],rate),
                         debit=0, balance=balance, prior=list(rows), endpoint=None, phase="allocating")
         self.job.update(baseline_idle=idle,
                         campaign_attempt_id=route.name[7:] if route else os.environ.get("STUDIO_CAMPAIGN_ATTEMPT_ID"))
@@ -845,7 +848,7 @@ class Executor:
         limit = spec.get("attempt_limit", 1)
         for attempt in range(limit):
             hardware = candidates[min(attempt, len(candidates) - 1)]
-            j.update(hardware=hardware, peak=max(j["peak"], FLOOR[hardware]),
+            j.update(hardware=hardware, peak=max(j["peak"], rates[hardware]),
                      allocation_attempts=attempt + 1, allocation_started=self.now())
             self.left()
             self.persist()
@@ -1363,7 +1366,7 @@ def parser():
     run.add_argument("--input",type=Path)
     run.add_argument("--output",type=Path,required=True)
     workspace = commands.add_parser("workspace")
-    workspace.add_argument("--hardware", choices=list(FLOOR), required=True)
+    workspace.add_argument("--hardware", choices=list(WORKSPACE_FLOOR), required=True)
     workspace.add_argument("--budget-cu", type=number, required=True)
     workspace.add_argument("--timeout", type=number, required=True)
     workspace.add_argument("--drive", action="store_true")

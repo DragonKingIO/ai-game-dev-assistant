@@ -89,7 +89,7 @@ def check_args(name, args):
     if len(args) < 3 or args[1:3] != ["-s", name]:
         raise ValueError("expected the bound session")
     cmd, tail = args[0], args[3:]
-    if cmd == "new" and tail in ([], ["--gpu", "L4"], ["--gpu", "T4"]):
+    if cmd == "new" and tail in ([], ["--gpu", "L4"], ["--gpu", "T4"], ["--gpu", "A100"]):
         return
     if (cmd == "stop" and not tail) or (cmd == "drivemount" and tail == ["/content/drive"]):
         return
@@ -124,6 +124,10 @@ def invoke(home, args, timeout, code=None, *, route_digest=None):
     env = dict(CFFIXED_USER_HOME=pwd.getpwuid(os.getuid()).pw_dir, HOME=str(private), XDG_CONFIG_HOME=str(private / "config"),
                XDG_CACHE_HOME=str(private / "cache"), PATH="/usr/bin:/bin", NO_COLOR="1",
                BROWSER="/usr/bin/false", COLAB_CLI_ASSIGN_RETRIES="0", COLAB_CLI_REQUEST_TIMEOUT="15", REQUEST_TIMEOUT="20")
+    # GPU assignment POST can outlive the ordinary 15 s polling timeout.
+    # Allow one response within the existing outer deadline, never repeat the POST.
+    if argv[0] == "new" and argv[3:4] == ["--gpu"]:
+        env["COLAB_CLI_REQUEST_TIMEOUT"] = str(max(1, min(65, int(timeout) - 10)))
     if route_digest is None:
         route_digest = snapshot(home)
     command = [str(OFFICIAL_PYTHON), "-I", "-B", str(HERE / "subject_worker.py"),
