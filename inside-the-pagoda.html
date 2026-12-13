@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the Pagoda · AI Game Dev Assistant</title>
+<meta name="description" content="Follow a bell beneath the eaves into the heart of the Yingxian Wooden Pagoda.">
+<link rel="stylesheet" href="style.css">
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant"><b>AI Game Dev Assistant</b></a><a href="inside-the-pagoda.zh.html">简体中文</a></header>
+<video controls playsinline muted autoplay preload="metadata" aria-label="Inside the Pagoda" poster="Inside-the-Pagoda.jpg" src="Inside-the-Pagoda.mp4"></video>
+<section><div><h1>Inside the Pagoda</h1><p>Follow a bell beneath the eaves into the heart of the Yingxian Wooden Pagoda.</p></div><button hidden type="button">Play with sound</button></section>
+<nav aria-label="Films"><a href="index.html"><img src="Sky-Rider.jpg" alt=""><small>0:27</small>Sky Rider</a><a href="meridian.html"><img src="Meridian.jpg" alt=""><small>0:12</small>Meridian · Gate 07</a><a href="home-lights.html"><img src="Home-Lights.jpg" alt=""><small>0:24</small>Home Lights</a><a href="inside-the-pagoda.html" aria-current="page"><img src="Inside-the-Pagoda.jpg" alt=""><small>0:36</small>Inside the Pagoda</a></nav>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant">GitHub ↗</a><a href="Inside-the-Pagoda.mp4">Open MP4 ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video'), sound=document.querySelector('button');
+function update(){sound.hidden=!player.muted && player.volume>0}
+sound.onclick=()=>{player.muted=false;if(!player.volume)player.volume=1;player.play().catch(update);update()};
+player.onvolumechange=update;
+update();
+</script>
+</html>

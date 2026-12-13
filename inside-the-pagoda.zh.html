@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入塔听风 · AI Game Dev Assistant</title>
+<meta name="description" content="从檐下一枚风铃进入应县木塔，掠过莲座，最后退到远景。">
+<link rel="stylesheet" href="style.css">
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/README.zh-CN.md"><b>AI Game Dev Assistant</b></a><a href="inside-the-pagoda.html">English</a></header>
+<video controls playsinline muted autoplay preload="metadata" aria-label="入塔听风" poster="Inside-the-Pagoda.jpg" src="Inside-the-Pagoda.mp4"></video>
+<section><div><h1>入塔听风</h1><p>从檐下一枚风铃进入应县木塔，掠过莲座，最后退到远景。</p></div><button hidden type="button">开启声音</button></section>
+<nav aria-label="选片"><a href="index.zh.html"><img src="Sky-Rider.jpg" alt=""><small>0:27</small>凌霄</a><a href="meridian.zh.html"><img src="Meridian.jpg" alt=""><small>0:12</small>星门 07</a><a href="home-lights.zh.html"><img src="Home-Lights.jpg" alt=""><small>0:24</small>家山入夜</a><a href="inside-the-pagoda.zh.html" aria-current="page"><img src="Inside-the-Pagoda.jpg" alt=""><small>0:36</small>入塔听风</a></nav>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/README.zh-CN.md">GitHub ↗</a><a href="Inside-the-Pagoda.mp4">打开 MP4 ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video'), sound=document.querySelector('button');
+function update(){sound.hidden=!player.muted && player.volume>0}
+sound.onclick=()=>{player.muted=false;if(!player.volume)player.volume=1;player.play().catch(update);update()};
+player.onvolumechange=update;
+update();
+</script>
+</html>
