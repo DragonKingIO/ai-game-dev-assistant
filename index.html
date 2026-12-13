@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="style.css">
 <main>
 <header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant"><b>AI Game Dev Assistant</b></a><a href="index.zh.html">简体中文</a></header>
-<video controls playsinline muted autoplay preload="metadata" aria-label="Sky Rider" poster="Sky-Rider.jpg" src="Sky-Rider.mp4"></video>
-<section><div><h1>Sky Rider</h1><p>From takeoff to a hands-behind-back glide. Body rigging and motion retargeting over 804 frames.</p></div><button hidden type="button">Play with sound</button></section>
+<video controls playsinline muted autoplay preload="metadata" aria-label="Sky Rider" poster="Sky-Rider.jpg"><source media="(max-width: 760px)" src="Sky-Rider-lite.mp4" type="video/mp4"><source src="Sky-Rider.mp4" type="video/mp4"></video>
+<section><div><h1>Sky Rider</h1><p>From takeoff to a hands-behind-back glide. Body rigging and motion retargeting over 804 frames.</p></div><div style="display:flex;gap:8px;flex-shrink:0"><button hidden type="button">Play with sound</button><button hidden type="button" id="quality"></button></div></section>
 <nav aria-label="Films"><a href="index.html" aria-current="page"><img src="Sky-Rider.jpg" alt=""><small>0:27</small>Sky Rider</a><a href="meridian.html"><img src="Meridian.jpg" alt=""><small>0:12</small>Meridian · Gate 07</a><a href="home-lights.html"><img src="Home-Lights.jpg" alt=""><small>0:24</small>Home Lights</a><a href="inside-the-pagoda.html"><img src="Inside-the-Pagoda.jpg" alt=""><small>0:36</small>Inside the Pagoda</a></nav>
 <footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant">GitHub ↗</a><a href="Sky-Rider.mp4">Open MP4 ↗</a></footer>
 </main>
@@ -17,6 +17,23 @@ const player=document.querySelector('video'), sound=document.querySelector('butt
 function update(){sound.hidden=!player.muted && player.volume>0}
 sound.onclick=()=>{player.muted=false;if(!player.volume)player.volume=1;player.play().catch(update);update()};
 player.onvolumechange=update;
+const quality=document.getElementById('quality');
+const isLite=()=>player.currentSrc.endsWith('-lite.mp4');
+function showQuality(){
+  if(!player.currentSrc)return;
+  quality.hidden=false;
+  quality.textContent=isLite()?'Switch to HD':'Use less data';
+}
+player.addEventListener('loadstart',showQuality);
+quality.onclick=()=>{
+  const time=player.ended?0:player.currentTime;
+  const resume=!player.paused || player.ended;
+  player.autoplay=false;
+  player.src=isLite()?'Sky-Rider.mp4':'Sky-Rider-lite.mp4';
+  player.currentTime=time;
+  if(resume)player.play().catch(update);
+};
+showQuality();
 update();
 </script>
 </html>
