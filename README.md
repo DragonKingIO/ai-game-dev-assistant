@@ -1,5 +1,7 @@
 # AI Game Dev Assistant
 
+[![Star AI Game Dev Assistant on GitHub](https://img.shields.io/github/stars/DragonKingIO/ai-game-dev-assistant?style=social&label=Star)](https://github.com/DragonKingIO/ai-game-dev-assistant#repo-content-pjax-container) · If this Skill helps you build a game, click **Star** at the top of the repository.
+
 [简体中文](README.zh-CN.md) · [Engines and platforms](#engines-and-platforms) · [Quick start](#try-it-with-your-ai-assistant) · [Cloud showcase](#cloud-showcase) · [All 37 capabilities](#capability-index) · [SKILL.md](ai-game-studio/SKILL.md)
 
 **Build and test games across engines with your AI coding agent.** AI Game Dev Assistant is an open-source Agent Skill and Python CLI for local game development and Google Colab CPU/GPU jobs. It works with agents that can read files and run commands, including Codex, Claude Code, Antigravity and OpenCode. MCP is optional.

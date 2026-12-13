@@ -1,5 +1,7 @@
 # AI 游戏开发助手 · AI Game Dev Assistant
 
+[![在 GitHub 上为 AI 游戏开发助手点星](https://img.shields.io/github/stars/DragonKingIO/ai-game-dev-assistant?style=social&label=Star)](https://github.com/DragonKingIO/ai-game-dev-assistant#repo-content-pjax-container) · 如果这个 Skill 帮到了你，欢迎到仓库顶部点亮 **Star**。
+
 [English](README.md) · [游戏引擎与平台](#游戏引擎与平台) · [快速开始](#快速开始) · [云端案例](#云端制作案例) · [全部 37 项能力](#能力索引) · [SKILL.md](ai-game-studio/SKILL.md)
 
 **跨引擎开发游戏，让 AI 帮你构建工程、运行测试、取回成果。** AI 游戏开发助手是一套开源 Agent Skill 和 Python CLI，可以在本机调用开发工具，也能调度你已授权的 Google Colab CPU 和 GPU。Codex、Claude Code、Antigravity、OpenCode 等能读文件、执行命令的助手都能使用，MCP 可选。
