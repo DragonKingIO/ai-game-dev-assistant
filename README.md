@@ -10,9 +10,21 @@
 - **Make assets** with SDXL, TripoSR and TRELLIS. Rig characters, retarget motion, render in Blender, and create game audio.
 - **Manage compute** — Choose an authorized account, check the budget, restore caches and retrieve verified outputs by task ID.
 
-> “I changed one C++ file. Restore the UE5 build cache, check which files recompiled, and return the Linux build and its log.”
+## Cloud showcase
 
-On the tested UE 5.8.4 project, the unchanged build took **5.88 seconds** with zero compile or link actions. The one-file edit took **12.14 seconds** with one compile and one link. These are build times after [environment recovery](#what-actually-ran-on-google-colab).
+**Click a cover to play the film.** Use **Play with sound** to hear the score.
+
+| [![A rider glides above the water with his hands behind his back](examples/cloud/Sky-Rider.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/index.html)<br>**[▶ Sky Rider · 0:27](https://dragonkingio.github.io/ai-game-dev-assistant/index.html)** | [![An astronaut approaches a glowing portal](examples/cloud/Meridian.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.html)<br>**[▶ Meridian · Gate 07 · 0:12](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.html)** |
+| :---: | :---: |
+| [![Timber galleries inside a circular courtyard](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)<br>**[▶ Home Lights · Chengqi Lou · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)** | [![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)<br>**[▶ Inside the Pagoda · Yingxian · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)** |
+
+- **Character animation.** “Let him settle his feet before he folds his hands behind his back.” We used GPT-6.3 Astra in Codex to refine *Sky Rider* and checked all 804 frames for contact between the left hand and the opposite bracer. The [rigging and retargeting tools](ai-game-studio/references/rig.md) handled 23 body joints. The shot also used existing finger bones.
+- **Cloud rendering.** A single camera pushes toward the portal in *Meridian*. Blender 4.3.2 and Cycles OptiX rendered 288 frames at 2560 × 1080 on a Colab T4. The Skill retrieved them in six batches of 48.
+- **Architectural walkthroughs.** Follow the timber galleries into the courtyard of Chengqi Lou, or travel from an eaves bell into the heart of the Yingxian Wooden Pagoda. Both films interpret details of real sites.
+
+All four films used custom scene and camera scripts in staged cloud workspace jobs. The standard `blender-render` command outputs one PNG. The repository includes the reusable tools. Production projects stay private.
+
+[Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
 
 ## Engines and platforms
 
@@ -30,29 +42,16 @@ On the tested UE 5.8.4 project, the unchanged build took **5.88 seconds** with z
 | [WeChat Mini Games](ai-game-studio/README.md#微信小游戏本地构建) | Compiled a game offline with `miniprogram-ci` on macOS. | Local output only. Test in the WeChat host and on devices separately. |
 | [TapTap Mini Games](ai-game-studio/references/platform-production.md) | Converted exported WeChat packages with the TapTap extension. | Package conversion only. TapTap client launch and touch input remain unverified. |
 
-## Cloud showcase
+> “I changed one C++ file. Restore the UE5 build cache, check which files recompiled, and return the Linux build and its log.”
 
-![Sky Rider gliding above the water with his hands folded behind his back](examples/cloud/Sky-Rider.jpg)
-
-**“Let him settle his feet before he folds his hands behind his back. It should look effortless.”** That was our direction for *Sky Rider*. With GPT-6.3 Astra in Codex, we adjusted the motion, checked all 804 frames for intersections between the left hand and the opposite bracer, and ran GPU rendering through the Skill. The reusable tools rig and retarget 23 body joints. This shot also used the character’s existing finger joints.
-
-| [Home Lights · Chengqi Lou](examples/cloud/Home-Lights.jpg) | [Inside the Pagoda · Yingxian](examples/cloud/Inside-the-Pagoda.jpg) |
-| --- | --- |
-| ![Timber galleries inside the circular courtyard](examples/cloud/Home-Lights.jpg) | ![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg) |
-| 24 seconds from the gate through the galleries to a view of all four rings. | 36 seconds from an eaves bell into the inner hall and back out. |
-
-**Meridian · Gate 07** used Blender 4.3.2 and Cycles OptiX on a Colab T4. A single camera approaches an astronaut at a glowing portal. We retrieved the 12-second shot in six batches of 48 frames at 2560 × 1080, verified the video, added sound and released the runtime.
-
-All four films used custom scene and camera scripts. Both architectural films interpret details of real sites. The repository ships the reusable tools. Private production projects remain separate. The standard `blender-render` command produces one PNG. Animation used staged workspace jobs.
-
-[Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
+On the tested UE 5.8.4 project, the unchanged build took **5.88 seconds** with zero compile or link actions. The one-file edit took **12.14 seconds** with one compile and one link. These are build times after [environment recovery](#what-actually-ran-on-google-colab).
 
 ## Try it with your AI assistant
 
 On **macOS or Linux**, install Git and Python 3.12 or later. Clone the repository and open its folder in your coding tool.
 
 ```sh
-git clone https://github.com/DragonKingIO/ai-game-dev-assistant.git
+git clone --single-branch https://github.com/DragonKingIO/ai-game-dev-assistant.git
 cd ai-game-dev-assistant
 python3 ai-game-studio/scripts/studio.py --version
 ```

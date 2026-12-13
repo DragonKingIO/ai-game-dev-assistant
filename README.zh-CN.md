@@ -10,9 +10,21 @@
 - **素材与声音**　用 SDXL 生成图像，用 TripoSR、TRELLIS 生成三维网格，给角色绑骨、重定向动作，调用 Blender 渲染，制作音效和配乐。
 - **算力与资源**　选择已授权账号，检查预算，恢复缓存，按任务 ID 跨客户端取件并校验文件。
 
-> 「我只改了一个 C++ 文件。帮我恢复 UE5 的编译缓存，确认这次到底重编了哪些文件，再把 Linux 构建包和日志给我。」
+## 云端制作案例
 
-在指定的 UE 5.8.4 测试工程中，无改动构建耗时 **5.88 秒**，零编译、零链接。改动一个源文件后耗时 **12.14 秒**，只编译一次、链接一次。以上计时从环境就绪后开始，[引擎和缓存恢复另计](#用-google-colab-真正跑过哪些任务)。
+**点击封面直接看片**，在播放页点「开启声音」听配乐。
+
+| [![剑客负手飞过水面](examples/cloud/Sky-Rider.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/index.zh.html)<br>**[▶ 凌霄 · 御剑飞行 · 0:27](https://dragonkingio.github.io/ai-game-dev-assistant/index.zh.html)** | [![宇航员站在发光的传送门前](examples/cloud/Meridian.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.zh.html)<br>**[▶ 星门 07 · 0:12](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.zh.html)** |
+| :---: | :---: |
+| [![承启楼内院木廊](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)<br>**[▶ 家山入夜 · 承启楼 · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)** | [![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)<br>**[▶ 入塔听风 · 应县木塔 · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)** |
+
+- **人物动作**　「站稳了再背手，看起来要毫不费力。」我们在 Codex 里用 GPT-6.3 Astra 调整《凌霄》的动作，逐帧检查了 804 帧中左手与护腕的穿插。Skill 的[自动绑骨与动作重定向](ai-game-studio/references/rig.md)负责 23 个身体关节，手指另用了已有骨骼。
+- **云端渲染**　《星门 07》用 Blender 4.3.2 和 Cycles OptiX 在 Colab T4 上渲染。镜头缓慢推近，288 帧按每批 48 帧回传，原片为 2560 × 1080。
+- **建筑漫游**　《家山入夜》穿过承启楼门洞，沿木廊进入内院。《入塔听风》从檐铃移向塔心，再拉远看全塔。两片都对实景做了艺术化处理。
+
+四部短片使用专门的场景和镜头脚本，通过 Skill 的云端工作区分段执行。标准 `blender-render` 命令输出单帧 PNG。仓库提供可复用工具，私有工程未随附。
+
+想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
 
 ## 游戏引擎与平台
 
@@ -30,29 +42,16 @@
 | [微信小游戏](ai-game-studio/README.md#微信小游戏本地构建) | 在 macOS 使用 `miniprogram-ci` 离线编译小游戏。 | 交付本地构建结果。微信客户端和真机操作需另测。 |
 | [TapTap 小游戏](ai-game-studio/references/platform-production.md) | 使用 TapTap 扩展把已导出的微信工程转为小游戏包。 | 已检查转换产物，TapTap 客户端启动和触控待验。 |
 
-## 云端制作案例
+> 「我只改了一个 C++ 文件。帮我恢复 UE5 的编译缓存，确认这次到底重编了哪些文件，再把 Linux 构建包和日志给我。」
 
-![《凌霄》落剑后，人物负手穿过水面与红枫](examples/cloud/Sky-Rider.jpg)
-
-**「站稳了再背手，看起来要毫不费力。」** 这是我们给《凌霄》的动作反馈。在 Codex 里，我们用 GPT-6.3 Astra 调整了动作，检查了 804 帧中左手与对侧护腕的穿插，并通过 Skill 调用云端 GPU 渲染。通用工具负责 23 关节身体绑定与动作重定向，本片另外复用了角色已有的手指骨骼。
-
-| [家山入夜 · 承启楼](examples/cloud/Home-Lights.jpg) | [入塔听风 · 应县木塔](examples/cloud/Inside-the-Pagoda.jpg) |
-| --- | --- |
-| ![承启楼内院木廊](examples/cloud/Home-Lights.jpg) | ![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg) |
-| 24 秒，从门洞穿进内院，绕过木廊再看四环。 | 36 秒，从檐铃进入塔心，掠过莲座后退到远景。 |
-
-**《星门 07》** 用 Blender 4.3.2 在 Colab T4 上通过 Cycles OptiX 渲染。镜头缓慢推近宇航员和传送门，12 秒共 288 帧，分辨率 2560 × 1080。每 48 帧回传一次，核对画面后合并配乐，实例已释放。
-
-四部短片均有专门的场景与镜头脚本。两部古建筑作品包含艺术推演。仓库提供可复用工具，私有制作工程未随附。标准 `blender-render` 命令输出单帧 PNG，动画使用工作区分段执行。
-
-想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
+在指定的 UE 5.8.4 测试工程中，无改动构建耗时 **5.88 秒**，零编译、零链接。改动一个源文件后耗时 **12.14 秒**，只编译一次、链接一次。以上计时从环境就绪后开始，[引擎和缓存恢复另计](#用-google-colab-真正跑过哪些任务)。
 
 ## 快速开始
 
 在 **macOS 或 Linux** 上准备 Git 和 Python 3.12 或更高版本。下载项目，用 AI 编程工具打开仓库目录。
 
 ```sh
-git clone https://github.com/DragonKingIO/ai-game-dev-assistant.git
+git clone --single-branch https://github.com/DragonKingIO/ai-game-dev-assistant.git
 cd ai-game-dev-assistant
 python3 ai-game-studio/scripts/studio.py --version
 ```
