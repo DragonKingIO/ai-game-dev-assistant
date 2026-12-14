@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainline · At the front wheel · AI Game Dev Assistant</title>
+<meta name="description" content="Eight consecutive 4K frames in a silent one-third-second loop. Watch the green sidewall stripe, the reflections on the track and the spray from the car ahead.">
+<link rel="stylesheet" href="style.css">
+<style>video{aspect-ratio:16/9;object-fit:contain}.steps{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}input{accent-color:var(--gold);flex:1;min-width:120px}output{font-variant-numeric:tabular-nums}</style>
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant"><b>AI Game Dev Assistant</b></a><a href="rainline-study.zh.html">简体中文</a></header>
+<video controls playsinline muted loop preload="metadata" aria-label="Rainline · At the front wheel" poster="Rainline-4K.jpg" src="Rainline.mp4"></video>
+<section><div><h1>Rainline · At the front wheel</h1><p>Eight consecutive 4K frames in a silent one-third-second loop. Watch the green sidewall stripe, the reflections on the track and the spray from the car ahead.</p><p>Blender Cycles · NVIDIA T4 · OptiX · 3840 × 2160 · 24 fps</p></div></section>
+<div class="steps"><button type="button">Play at ¼ speed</button>
+<input type="range" min="1" max="8" step="1" value="1" aria-label="Pause and choose a frame"><output>1 / 8</output><a href="Rainline-4K.jpg">Open 4K still ↗</a></div>
+<p style="margin-bottom:24px"><a href="rainline.html">▶ Watch the full 60-second film</a></p>
+<nav aria-label="Films"><a href="index.html"><img src="Sky-Rider.jpg" alt=""><small>0:27</small>Sky Rider</a><a href="meridian.html"><img src="Meridian.jpg" alt=""><small>0:12</small>Meridian · Gate 07</a><a href="home-lights.html"><img src="Home-Lights.jpg" alt=""><small>0:24</small>Home Lights</a><a href="inside-the-pagoda.html"><img src="Inside-the-Pagoda.jpg" alt=""><small>0:36</small>Inside the Pagoda</a></nav>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant">GitHub ↗</a><a href="Rainline.mp4">Open original MP4 ↗</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),slider=document.querySelector('input'),out=document.querySelector('output'),btn=document.querySelector('button');
+v.addEventListener('play',()=>{btn.textContent="Pause";});
+v.addEventListener('pause',()=>{btn.textContent="Play at ¼ speed";});
+btn.onclick=()=>{if(!v.paused){v.pause();return;}v.playbackRate=0.25;v.play().catch(()=>v.pause());};
+slider.oninput=()=>{v.pause();v.currentTime=(Number(slider.value)-0.5)/24;out.value=slider.value+' / 8';};
+function sync(){if(!v.paused){slider.value=Math.min(8,1+Math.floor(v.currentTime*24));out.value=slider.value+' / 8';requestAnimationFrame(sync);}}
+v.addEventListener('playing',sync);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.playbackRate=0.25;v.play().catch(()=>{});}
+</script>
+</html>

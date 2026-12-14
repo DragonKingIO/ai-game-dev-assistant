@@ -2,27 +2,55 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rainline · At the front wheel · AI Game Dev Assistant</title>
-<meta name="description" content="Eight consecutive 4K frames in a silent one-third-second loop. Watch the green sidewall stripe, the reflections on the track and the spray from the car ahead.">
+<title>Rainline · 4K · AI Game Dev Assistant</title>
+<meta name="description" content="Red No. 27 closes on teal No. 08 through the spray. Who will take the inside line at the final bend? A 60-second original racing short rendered with Blender Cycles on cloud GPUs through AI Game Dev Assistant.">
+<meta property="og:title" content="Rainline · Blender Cycles · 4K">
+<meta property="og:image" content="https://dragonkingio.github.io/ai-game-dev-assistant/Rainline.jpg">
+<meta property="og:description" content="Red No. 27 closes on teal No. 08 through the spray. Who will take the inside line at the final bend?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
-<style>video{aspect-ratio:16/9;object-fit:contain}.steps{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}input{accent-color:var(--gold);flex:1;min-width:120px}output{font-variant-numeric:tabular-nums}</style>
+<style>
+video{aspect-ratio:16/9;max-height:74vh;object-fit:contain}
+.controls,.chapters,aside{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls{flex-shrink:0}
+.chapters button{border-color:#424347;color:#eee;background:transparent}
+button:hover,button:focus-visible{border-color:var(--gold)}
+.chapters span{color:var(--gold);margin-right:8px;font-variant-numeric:tabular-nums}
+aside{margin:20px 0 26px;font-size:14px;color:var(--gold);gap:20px}
+@media(max-width:540px){button{padding:9px 12px} .controls{flex-shrink:1}}
+</style>
 <main>
 <header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant"><b>AI Game Dev Assistant</b></a><a href="rainline.zh.html">简体中文</a></header>
-<video controls playsinline muted loop preload="metadata" aria-label="Rainline · At the front wheel" poster="Rainline-4K.jpg" src="Rainline.mp4"></video>
-<section><div><h1>Rainline · At the front wheel</h1><p>Eight consecutive 4K frames in a silent one-third-second loop. Watch the green sidewall stripe, the reflections on the track and the spray from the car ahead.</p><p>Blender Cycles · NVIDIA T4 · OptiX · 3840 × 2160 · 24 fps</p></div></section>
-<div class="steps"><button type="button">Play at ¼ speed</button>
-<input type="range" min="1" max="8" step="1" value="1" aria-label="Pause and choose a frame"><output>1 / 8</output><a href="Rainline-4K.jpg">Open 4K still ↗</a></div>
+<video controls playsinline muted preload="metadata" aria-label="Rainline" poster="Rainline.jpg"><source media="(max-width: 760px)" src="Rainline-HD.mp4" type="video/mp4"><source src="Rainline-Cycles-4K.mp4" type="video/mp4"></video>
+<section><div><h1>Rainline</h1><p>Red No. 27 closes on teal No. 08 through the spray. Who will take the inside line at the final bend?</p><p>01:00 · 3840 × 2160 · 24 fps · Blender Cycles · Colab L4 / T4</p></div>
+<div class="controls"><button id="sound" type="button">Play with sound</button><button id="quality" type="button" hidden></button></div></section>
+<div class="chapters" aria-label="Jump to a shot">
+<button type="button" data-at="0"><span>00:00</span>Pursuit</button>
+<button type="button" data-at="6"><span>00:06</span>Visor</button>
+<button type="button" data-at="22"><span>00:22</span>Tyre spray</button>
+<button type="button" data-at="40"><span>00:40</span>Onboard</button>
+<button type="button" data-at="51"><span>00:51</span>Overtake</button>
+</div>
+<aside><a href="Rainline-Cycles-4K.mp4">4K MP4 ↗</a><a href="Rainline-HD.mp4">1080p MP4 ↗</a><a href="rainline-study.html">Inspect the spray frame by frame ↗</a></aside>
 <nav aria-label="Films"><a href="index.html"><img src="Sky-Rider.jpg" alt=""><small>0:27</small>Sky Rider</a><a href="meridian.html"><img src="Meridian.jpg" alt=""><small>0:12</small>Meridian · Gate 07</a><a href="home-lights.html"><img src="Home-Lights.jpg" alt=""><small>0:24</small>Home Lights</a><a href="inside-the-pagoda.html"><img src="Inside-the-Pagoda.jpg" alt=""><small>0:36</small>Inside the Pagoda</a></nav>
-<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant">GitHub ↗</a><a href="Rainline.mp4">Open original MP4 ↗</a></footer>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant">GitHub ↗</a><a href="rainline-study.html">Eight-frame study ↗</a></footer>
 </main>
 <script>
-const v=document.querySelector('video'),slider=document.querySelector('input'),out=document.querySelector('output'),btn=document.querySelector('button');
-v.addEventListener('play',()=>{btn.textContent="Pause";});
-v.addEventListener('pause',()=>{btn.textContent="Play at ¼ speed";});
-btn.onclick=()=>{if(!v.paused){v.pause();return;}v.playbackRate=0.25;v.play().catch(()=>v.pause());};
-slider.oninput=()=>{v.pause();v.currentTime=(Number(slider.value)-0.5)/24;out.value=slider.value+' / 8';};
-function sync(){if(!v.paused){slider.value=Math.min(8,1+Math.floor(v.currentTime*24));out.value=slider.value+' / 8';requestAnimationFrame(sync);}}
-v.addEventListener('playing',sync);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.playbackRate=0.25;v.play().catch(()=>{});}
+const v=document.querySelector('video'), sound=document.querySelector('#sound'), quality=document.querySelector('#quality');
+const play=()=>v.play().catch(()=>{});
+function update(){
+ sound.hidden=!v.muted && v.volume>0;
+ if(v.currentSrc){quality.hidden=false;quality.textContent=v.currentSrc.endsWith('Rainline-HD.mp4')?'Switch to 4K':'Switch to 1080p';}
+}
+sound.onclick=()=>{v.muted=false;if(!v.volume)v.volume=1;play();update();};
+quality.onclick=()=>{
+ const time=v.currentTime, resume=!v.paused;
+ v.src=v.currentSrc.endsWith('Rainline-HD.mp4')?'Rainline-Cycles-4K.mp4':'Rainline-HD.mp4';
+ v.currentTime=time;if(resume)play();
+};
+for(const b of document.querySelectorAll('[data-at]'))b.onclick=()=>{v.currentTime=Number(b.dataset.at);play();};
+for(const e of ['volumechange','loadedmetadata','loadstart'])v.addEventListener(e,update);
+update();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)play();
 </script>
 </html>

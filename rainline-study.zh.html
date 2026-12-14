@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>榛名雨战 · 贴近前轮 · AI Game Dev Assistant</title>
+<meta name="description" content="8 帧连续 4K 画面，共 1/3 秒，无声循环。留意胎壁的绿色标记、路面反光和前车抛起的水滴。">
+<link rel="stylesheet" href="style.css">
+<style>video{aspect-ratio:16/9;object-fit:contain}.steps{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}input{accent-color:var(--gold);flex:1;min-width:120px}output{font-variant-numeric:tabular-nums}</style>
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/README.zh-CN.md"><b>AI Game Dev Assistant</b></a><a href="rainline-study.html">English</a></header>
+<video controls playsinline muted loop preload="metadata" aria-label="榛名雨战 · 贴近前轮" poster="Rainline-4K.jpg" src="Rainline.mp4"></video>
+<section><div><h1>榛名雨战 · 贴近前轮</h1><p>8 帧连续 4K 画面，共 1/3 秒，无声循环。留意胎壁的绿色标记、路面反光和前车抛起的水滴。</p><p>Blender Cycles · NVIDIA T4 · OptiX · 3840 × 2160 · 24 fps</p></div></section>
+<div class="steps"><button type="button">四分之一速</button>
+<input type="range" min="1" max="8" step="1" value="1" aria-label="暂停并选择画面"><output>1 / 8</output><a href="Rainline-4K.jpg">查看 4K 静帧 ↗</a></div>
+<p style="margin-bottom:24px"><a href="rainline.zh.html">▶ 观看 60 秒有声正片</a></p>
+<nav aria-label="选片"><a href="index.zh.html"><img src="Sky-Rider.jpg" alt=""><small>0:27</small>凌霄</a><a href="meridian.zh.html"><img src="Meridian.jpg" alt=""><small>0:12</small>星门 07</a><a href="home-lights.zh.html"><img src="Home-Lights.jpg" alt=""><small>0:24</small>家山入夜</a><a href="inside-the-pagoda.zh.html"><img src="Inside-the-Pagoda.jpg" alt=""><small>0:36</small>入塔听风</a></nav>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/README.zh-CN.md">GitHub ↗</a><a href="Rainline.mp4">打开原速 MP4 ↗</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),slider=document.querySelector('input'),out=document.querySelector('output'),btn=document.querySelector('button');
+v.addEventListener('play',()=>{btn.textContent="暂停";});
+v.addEventListener('pause',()=>{btn.textContent="四分之一速";});
+btn.onclick=()=>{if(!v.paused){v.pause();return;}v.playbackRate=0.25;v.play().catch(()=>v.pause());};
+slider.oninput=()=>{v.pause();v.currentTime=(Number(slider.value)-0.5)/24;out.value=slider.value+' / 8';};
+function sync(){if(!v.paused){slider.value=Math.min(8,1+Math.floor(v.currentTime*24));out.value=slider.value+' / 8';requestAnimationFrame(sync);}}
+v.addEventListener('playing',sync);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.playbackRate=0.25;v.play().catch(()=>{});}
+</script>
+</html>
