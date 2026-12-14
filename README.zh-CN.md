@@ -14,6 +14,16 @@
 
 **点击封面直接看片**，在播放页点「开启声音」听配乐。
 
+**[▶ 榛名雨战 · 60 秒有声正片 · 4K](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.zh.html)**
+
+[![雨中，红色 27 号与青绿色 08 号赛车并排入弯](examples/cloud/Rainline.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.zh.html)
+
+看红色 27 号如何穿过水雾，在最后一个弯道完成超越。播放页可切换 4K 和 1080p。跳到 **00:22** 看轮胎排水，**00:40** 切入座舱，**00:51** 看两车争线。
+
+这场虚构比赛的 1,440 帧由 Skill 调度 Colab L4 和 T4，使用 Blender Cycles 与 OptiX 渲染。轮胎接地处用局部流体模拟计算水滴的出射位置和速度，远处的水雾用体积散射近似。每 8 帧保存一段，换实例后从未完成的分段继续。声轨和成片也在云端合成。
+
+[逐帧看轮胎特写](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-study.zh.html) · [4K MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-Cycles-4K.mp4) · [1080p MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-HD.mp4)
+
 | [![剑客负手飞过水面](examples/cloud/Sky-Rider.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/index.zh.html)<br>**[▶ 凌霄 · 御剑飞行 · 0:27](https://dragonkingio.github.io/ai-game-dev-assistant/index.zh.html)** | [![宇航员站在发光的传送门前](examples/cloud/Meridian.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.zh.html)<br>**[▶ 星门 07 · 0:12](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.zh.html)** |
 | :---: | :---: |
 | [![承启楼内院木廊](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)<br>**[▶ 家山入夜 · 承启楼 · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)** | [![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)<br>**[▶ 入塔听风 · 应县木塔 · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)** |
@@ -24,15 +34,7 @@
 - **云端渲染**　《星门 07》用 Blender 4.3.2 和 Cycles OptiX 在 Colab T4 上渲染。镜头缓慢推近，288 帧按每批 48 帧回传，原片为 2560 × 1080。
 - **建筑漫游**　《家山入夜》穿过承启楼门洞，沿木廊进入内院。《入塔听风》从檐铃移向塔心，再拉远看全塔。两片都对实景做了艺术化处理。
 
-四部短片使用专门的场景和镜头脚本，通过 Skill 的云端工作区分段执行。标准 `blender-render` 命令输出单帧 PNG。仓库提供可复用工具，私有工程未随附。
-
-### 榛名雨战 · 4K 轮胎特写
-
-[![雨中两辆方程式赛车入弯，前车卷起水雾](examples/cloud/Rainline.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.zh.html)
-
-[逐帧查看水花与胎纹](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.zh.html) · [查看 4K 原图](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-4K.jpg)
-
-这段技术样片来自虚构的方程式比赛。通过 Skill 调用 Colab GPU，用 Blender Cycles 和 OptiX 渲染。轮胎接地处的局部流体模拟给出水滴离开轮胎时的位置和速度。远处的水雾由体积散射近似。封面是 L4 上的追车镜头，点击可看 T4 上的 8 帧连续特写。
+五部短片使用专门的场景和镜头脚本，通过 Skill 的云端工作区分段执行。标准 `blender-render` 命令输出单帧 PNG。仓库提供可复用工具，私有工程未随附。
 
 想先试试？[打开早期 24 秒本地样片](examples/lingxiao/lingxiao.mp4)，用随附的[山塔模型](examples/lingxiao/pagoda.glb)复现 Blender 格式转换和三层音效。这个示例与上面的云端影片分开制作。
 

@@ -14,6 +14,16 @@
 
 **Click a cover to play the film.** Use **Play with sound** to hear the score.
 
+**[▶ Rainline · 60 seconds with sound · 4K](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.html)**
+
+[![Red No. 27 draws alongside teal No. 08 on a wet circuit](examples/cloud/Rainline.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.html)
+
+Follow No. 27 through the spray into a late pass. Switch between 4K and 1080p, or jump to **00:22** for tyre spray, **00:40** for the onboard view and **00:51** for the overtake.
+
+The Skill ran Blender Cycles with OptiX on Colab L4 and T4 GPUs to render all 1,440 frames of this fictional race. A fluid simulation at the tyre contact patch supplied droplet positions and velocities. Volume scattering approximated the distant mist. Saving every eight frames let each new instance pick up at the first missing segment. Sound and final assembly also ran in the cloud.
+
+[Inspect the tyre shot frame by frame](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-study.html) · [4K MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-Cycles-4K.mp4) · [1080p MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-HD.mp4)
+
 | [![A rider glides above the water with his hands behind his back](examples/cloud/Sky-Rider.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/index.html)<br>**[▶ Sky Rider · 0:27](https://dragonkingio.github.io/ai-game-dev-assistant/index.html)** | [![An astronaut approaches a glowing portal](examples/cloud/Meridian.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.html)<br>**[▶ Meridian · Gate 07 · 0:12](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.html)** |
 | :---: | :---: |
 | [![Timber galleries inside a circular courtyard](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)<br>**[▶ Home Lights · Chengqi Lou · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)** | [![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)<br>**[▶ Inside the Pagoda · Yingxian · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)** |
@@ -24,15 +34,7 @@
 - **Cloud rendering.** A single camera pushes toward the portal in *Meridian*. Blender 4.3.2 and Cycles OptiX rendered 288 frames at 2560 × 1080 on a Colab T4. The Skill retrieved them in six batches of 48.
 - **Architectural walkthroughs.** Follow the timber galleries into the courtyard of Chengqi Lou, or travel from an eaves bell into the heart of the Yingxian Wooden Pagoda. Both films interpret details of real sites.
 
-All four films used custom scene and camera scripts in staged cloud workspace jobs. The standard `blender-render` command outputs one PNG. The repository includes the reusable tools. Production projects stay private.
-
-### Rainline · A wet tyre in 4K
-
-[![Two open-wheel cars enter a wet bend in the spray](examples/cloud/Rainline.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.html)
-
-[Step through the tread and spray](https://dragonkingio.github.io/ai-game-dev-assistant/rainline.html) · [Open the 4K still](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-4K.jpg)
-
-This fictional race study runs Blender Cycles with OptiX on Colab GPUs through the Skill. A localised fluid simulation at the tyre contact patch determines where droplets leave the tread and how fast they travel. Volume scattering approximates the distant mist. The L4 chase shot above links to eight consecutive close-up frames rendered on a T4.
+All five films used custom scene and camera scripts in staged cloud workspace jobs. The standard `blender-render` command outputs one PNG. The repository includes the reusable tools. Production projects stay private.
 
 [Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
 
