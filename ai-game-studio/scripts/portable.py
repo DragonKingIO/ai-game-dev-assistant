@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 EVIDENCE = ROOT / "references/portable-evidence.json"
 TOOLS = {
+    "review-plan": ("review_plan.py","Select shot stills, cut pairs and motion ranges from supplied timing. No media or visual judgement. See references/quality.md.", "json"),
     "drive-plan": ("migration_plan.py","Plan deduplication against caller-provided metadata; no login, copy or upload.", "json"),
     "blender-source": ("blender_cache_preflight.py","Inspect an explicitly supplied local/previously mounted cache.", "json"),
     "blender-join": ("restore_blender_parts.py","Verify the pinned split archive and assemble into a NEW local output.", "json"),

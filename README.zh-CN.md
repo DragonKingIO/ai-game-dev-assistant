@@ -24,6 +24,12 @@
 
 [逐帧看轮胎特写](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-study.zh.html) · [4K MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-Cycles-4K.mp4) · [1080p MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-HD.mp4)
 
+**[看云端返修前后的 48 帧对照](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-review.zh.html)** · [镜头审片表](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-shots.jpg)
+
+> 用 AI Game Studio 帮我把这段雨战拍得更真实，保留原片，全部在云端做。
+
+给能看画面的 AI 提供影片和可编辑工程后，它会按[创作与审片流程](ai-game-studio/references/quality.md)先试关键片段。这次按镜头取了 30 张图，覆盖 9 个切点，发现前轮在切换时像停了一帧。再用同一台 T4 对照返修轮胎和尾雾。原版 4K 正片保留，链接展示选定镜头的预览。只有成片时，助手可以定位问题，重渲染需要相应场景和资源。
+
 | [![剑客负手飞过水面](examples/cloud/Sky-Rider.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/index.zh.html)<br>**[▶ 凌霄 · 御剑飞行 · 0:27](https://dragonkingio.github.io/ai-game-dev-assistant/index.zh.html)** | [![宇航员站在发光的传送门前](examples/cloud/Meridian.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.zh.html)<br>**[▶ 星门 07 · 0:12](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.zh.html)** |
 | :---: | :---: |
 | [![承启楼内院木廊](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)<br>**[▶ 家山入夜 · 承启楼 · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.zh.html)** | [![从塔内退到远景](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)<br>**[▶ 入塔听风 · 应县木塔 · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.zh.html)** |

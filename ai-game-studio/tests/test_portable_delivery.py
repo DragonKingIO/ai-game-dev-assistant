@@ -17,7 +17,11 @@ class Delivery(unittest.TestCase):
     def test_manifest_and_evidence(self):
         c=self.cli("portable","describe");self.assertFalse(c["model_provider_required"])
         self.assertEqual(c["version"],(ROOT/"VERSION").read_text().strip());self.assertFalse(c['optional_mcp']['auto_register'])
-        self.assertEqual(len(c["offline_tools"]), 5)
+        self.assertEqual({tool["name"] for tool in c["offline_tools"]},
+                         {"drive-plan","blender-source","blender-join","ue-validate","ue-payload","review-plan"})
+        review=self.cli("portable","review-plan","--frames","48","--fps","24","--cuts","1")
+        self.assertEqual(review["cut_pairs"],[[23,24]])
+        self.assertFalse(review["reviewed"])
         evidence = self.cli("portable", "evidence")
         self.assertEqual(c["version"], evidence["snapshot_version"])
         self.assertEqual(c["release_level"], evidence["published_release_level"])

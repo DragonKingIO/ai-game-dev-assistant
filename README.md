@@ -24,6 +24,12 @@ The Skill ran Blender Cycles with OptiX on Colab L4 and T4 GPUs to render all 1,
 
 [Inspect the tyre shot frame by frame](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-study.html) · [4K MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-Cycles-4K.mp4) · [1080p MP4](https://dragonkingio.github.io/ai-game-dev-assistant/Rainline-HD.mp4)
 
+**[Watch the 48-frame cloud comparison](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-review.html)** · [Original shot sheet](https://dragonkingio.github.io/ai-game-dev-assistant/rainline-shots.jpg)
+
+> Use AI Game Studio to make this wet race feel more real. Keep the original and work in the cloud.
+
+Give a vision-capable agent the film and editable scene. The [review workflow](ai-game-studio/references/quality.md) starts with the hardest moments. Here, 30 stills covered all nine cuts and exposed a frozen-looking tyre at the edit. We tested the wheel and spray on the same T4. The comparison shows selected previews. The original 4K film is unchanged. A film alone supports critique. Rendering revisions requires scene assets.
+
 | [![A rider glides above the water with his hands behind his back](examples/cloud/Sky-Rider.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/index.html)<br>**[▶ Sky Rider · 0:27](https://dragonkingio.github.io/ai-game-dev-assistant/index.html)** | [![An astronaut approaches a glowing portal](examples/cloud/Meridian.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.html)<br>**[▶ Meridian · Gate 07 · 0:12](https://dragonkingio.github.io/ai-game-dev-assistant/meridian.html)** |
 | :---: | :---: |
 | [![Timber galleries inside a circular courtyard](examples/cloud/Home-Lights.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)<br>**[▶ Home Lights · Chengqi Lou · 0:24](https://dragonkingio.github.io/ai-game-dev-assistant/home-lights.html)** | [![The wooden pagoda as the camera pulls away](examples/cloud/Inside-the-Pagoda.jpg)](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)<br>**[▶ Inside the Pagoda · Yingxian · 0:36](https://dragonkingio.github.io/ai-game-dev-assistant/inside-the-pagoda.html)** |

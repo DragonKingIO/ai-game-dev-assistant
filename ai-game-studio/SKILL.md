@@ -1,6 +1,6 @@
 ---
 name: ai-game-studio
-description: 复用已登记的游戏构建、资产检查与格式转换、Sculta 参数化建模、角色自动绑骨和动作重定向、游戏音效与循环配乐、Blender GPU 渲染、AI 模型推理、Colab 算力和 Drive 恢复流程。适用于需要这些工序、想确认当前游戏任务能否使用现成工具，或要凭任务 ID 继续作业及取回结果时。
+description: 创作或改善 3D 场景、角色动作、动画和影片，按镜头审片、对比与返修。复用已登记的游戏构建、资产检查与格式转换、Sculta 参数化建模、角色自动绑骨和动作重定向、游戏音效与循环配乐、Blender GPU 渲染、AI 模型推理、Colab 算力和 Drive 恢复流程。适用于需要这些工序、想确认当前游戏任务能否使用现成工具，或要凭任务 ID 继续作业及取回结果时。
 metadata:
   version: "1.0.0"
 ---
@@ -19,6 +19,11 @@ UE5 云端任务统一使用 `campaign workspace-ue5`。续接时先核对原工
 AI Game Studio 是一份独立、可迁移的 Agent Skill。客户端只需读取本文件并执行包内 CLI，就可以使用已登记的本机、Colab、Drive、模型和游戏引擎入口。MCP 是可选适配层，网页插件、Cloudflare Tunnel 和任何特定 AI 服务商账号都不是核心依赖。
 
 没有 MCP 时，直接从技能根目录运行 `python3 scripts/studio.py ...`。账号凭据、预算账本、资源登记和租约状态由所有者本机保存，客户端只读取技能说明并调用 CLI。
+
+## 创作和审片默认流程
+
+收到“做一段动画”“优化这个角色”“让镜头更真实”等简短需求时，先读[创作和审片](references/quality.md#创作和审片)，角色动作加读[绑定与重定向](references/rig.md)。自行提炼观众应看懂的事件和最难的细节，在用户指定环境先试最难的一小段。实际查看输出，按同一时刻和机位对照返修，再决定是否批量制作。从已有剪辑表选帧用 `python3 scripts/studio.py portable review-plan`，必要时检查连续动作和声音。记录看过的范围和未解决的问题。沿用用户的授权和云端限制，无需用户逐项指定工序。仅取件、按定稿执行或查询能力时跳过创作步骤。
+
 ## 判断当前任务是否需要这个技能
 
 1. 有 `job_id` 时先查 `job_status`。任务成功后，用 `job_result` 的 `metadata_only: true` 查询文件名、大小、SHA-256 和归档清单。查看已归档的 PNG 时，给同一工具传 `artifact: "文件名.png"`。需要完整文件时，从 `offset: 0` 取件，后续沿用返回的 `next_offset`。运行中的任务可用 `job_logs` 查看进度。跨窗口继续使用同一个任务 ID。

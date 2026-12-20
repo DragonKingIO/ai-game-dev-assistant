@@ -31,6 +31,7 @@
 安装器仅写入你显式指定的项目或 home。卸载使用相同范围的 `python3 install.py uninstall --client gemini --project "/path/to/project"`（按需替换客户端）。支持 POSIX 文件链接/锁；普通命令行集成不等同 Windows 原生安装支持。完整流程需要 Python 3.12+，入口脚本会自动选择已安装的兼容解释器；UE 证据 PNG 在没有 Pillow 时用标准库解码校验；Blender、引擎、Drive 与 Colab 仅对应各自可选工序。应用本身的沙盒和用户权限始终适用。官方发现说明：[OpenAI Skills](https://developers.openai.com/plugins/concepts/skills)、[Gemini CLI Skills](https://geminicli.com/docs/cli/skills/)、[Claude Code Skills](https://code.claude.com/docs/en/skills)。
 
 ## 离线检查与准备
+- `portable review-plan --frames 48 --fps 24 --cuts 1 --motion 0 1` 根据剪辑表返回每镜首中尾、切点两侧和动作区间。仅生成选帧清单，后续由助手[实际查看并对照](quality.md#创作和审片)。
 - `portable blender-source --parts-dir /path/to/parts`：只检验四段大小与 SHA；仅有分段而未确认挂载完整对象时，JSON 为部分通过，退出码 2，不代表运行时可读或 GPU 渲染。已挂载 Drive 时可显式指定 `--drive-root` 以及相对 MyDrive 的 `--vault-relative`。
 - `portable blender-join --parts DIR --out NEW.tar.xz`：先核对四段和总摘要，再写不覆盖的本地结果；可选 `--extract-to NEWDIR` 使用安全解包过滤（Python 3.12+）。不启动 Blender 或申请 GPU。
 - `portable ue-validate --help`：离线核对 render、editor、pie、compile、package、recovery 证据。新租约恢复必须传入从可信发行记录获得的 `--candidate-sha256`，不能用相同待验数据自证。成功仅说明内容门槛匹配，并非云端部署认证。
