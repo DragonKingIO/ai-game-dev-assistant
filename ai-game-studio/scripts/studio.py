@@ -342,7 +342,7 @@ def main():
     campaign.add_argument("--state", required=True, type=Path)
     campaign.add_argument("campaign_action", choices=["status", "run", "resume", "retry-blocked", "extend-budget", "authorize-account-balance",
                           "workspace-plan", "workspace-start", "workspace-status", "workspace-drive-confirm", "workspace-exec", "workspace-fetch",
-                          "workspace-stop", "workspace-stage", "workspace-blender", "workspace-ue5"])
+                          "workspace-stop", "workspace-stage", "workspace-blender", "workspace-ue5", "workspace-benchmark"])
     campaign.add_argument("parameters", nargs=argparse.REMAINDER)
     run = sub.add_parser("run", help="Submit a registered job and return its ID")
     run.add_argument("operation", choices=["fixture", "inspect", "backup", "restore", "cloud"])

@@ -13,9 +13,10 @@ from types import SimpleNamespace
 
 import compute
 import multi_meter
+import gpu_schedule
 
 
-DIRECT_ACTIONS = ("workspace-plan", "workspace-status", "workspace-drive-confirm", "workspace-exec", "workspace-fetch", "workspace-stage", "workspace-blender", "workspace-stop", "workspace-ue5")
+DIRECT_ACTIONS = ("workspace-benchmark", "workspace-plan", "workspace-status", "workspace-drive-confirm", "workspace-exec", "workspace-fetch", "workspace-stage", "workspace-blender", "workspace-stop", "workspace-ue5")
 FETCH_LIMIT = 32 << 20
 
 
@@ -32,9 +33,13 @@ def estimate(hardware, cap, minutes):
 
 
 def add_arguments(commands):
+    gpu_schedule.arguments(commands)
     for name in ("workspace-plan", "workspace-start"):
         action = commands.add_parser(name)
-        action.add_argument("--hardware", choices=tuple(compute.WORKSPACE_FLOOR), required=True)
+        action.add_argument("--hardware", choices=(*compute.WORKSPACE_FLOOR, "auto"), required=True)
+        action.add_argument("--benchmarks", nargs="+", type=Path, help="comparable workspace-benchmark archives for auto")
+        action.add_argument("--exclude-gpu", action="append", choices=tuple(gpu_schedule.gpu_preflight.MODELS), default=[])
+        action.add_argument("--min-memory-mib", type=int, default=0)
         action.add_argument("--minutes", type=int, choices=range(1, 301), metavar="MINUTES")
         action.add_argument("--batch-cap-cu", required=name == "workspace-start")
         if name == "workspace-start":
@@ -202,6 +207,8 @@ def start_background(args):
 def route(args):
     import campaign
 
+    if args.action == "workspace-benchmark":
+        return gpu_schedule.benchmark(args, route)
     if args.action == "workspace-ue5":
         import ue_stage_control
         return ue_stage_control.command(args)
@@ -227,11 +234,11 @@ def route(args):
         raise ValueError("No matching workspace")
     runtime = multi_meter.compute_dir(state, ledger, attempt["compute_subject"])
     if args.action == "workspace-drive-confirm":
-        route = state / "subject-routes" / ("studio-" + rid)
-        link = route / "drive-authorization.url"
+        route_dir = state / "subject-routes" / ("studio-" + rid)
+        link = route_dir / "drive-authorization.url"
         if not link.is_file() or not link.stat().st_size:
             raise ValueError("No current official Drive authorization request")
-        ack = route / "drive-authorization.done"
+        ack = route_dir / "drive-authorization.done"
         if os.path.lexists(ack):
             return {"ok": True, "workspace_id": rid, "phase": "confirmation_already_recorded"}
         ack.touch(mode=0o600)

@@ -28,8 +28,9 @@ import uuid
 
 # Planning floors, not provider quotes. Observed account-wide rates can raise them.
 FLOOR = {"cpu": 1.0, "L4": 3.0, "T4": 3.0}
-# A100 is an explicit owner workspace choice only. Keep fixed recipe hardware unchanged.
-WORKSPACE_FLOOR = {**FLOOR, "A100": 15.0}
+# Conservative reservation rates for owner workspaces, not price quotes.
+# The higher live rate always wins. Fixed recipes retain their verified devices.
+WORKSPACE_FLOOR = {**FLOOR, "A100": 15.0, "G4": 20.0, "H100": 36.0}
 RESERVE = 75
 RPC = 20
 DRIVE_PROBE_RPC = 60
@@ -549,6 +550,9 @@ class Executor:
     def call(self, *args, code=None):
         limit = (90 if args[0] == "new" else DOWNLOAD_RPC if args[0] == "download"
                  and self.job.get("chunked_download") else RPC if args[0] != "drivemount" else 480)
+        # One assignment request only. Live funds, lease and release reserve still bound it.
+        if args[0] == "new" and self.job.get("workspace") and "--gpu" in args:
+            limit = 145
         if code is not None and "STUDIO_DRIVE_READY" in code:
             limit = DRIVE_PROBE_RPC
         if args[0] == "drivemount" and os.environ.get("STUDIO_INTERACTIVE_DRIVE") == "1":

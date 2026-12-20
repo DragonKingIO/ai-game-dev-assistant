@@ -26,7 +26,7 @@ def contract():
         "cli":["python3","scripts/studio.py"],"discovery_commands":["portable describe","capabilities","tools","plan <module>"],
         "optional_mcp":{"transport":"stdio","entrypoint":"scripts/mcp_server.py","auto_register":False},
         "release_evidence":"portable evidence","release_level":evidence()["published_release_level"],"host_scope":"CLI / terminal-capable agents; POSIX installer; cloud jobs require separately configured authorization.",
-        "owner_workspace_tools":{"entry":["python3","scripts/studio.py","campaign","--state","<private-campaign>"],"commands":["workspace-stage","workspace-blender","workspace-ue5"],"requires_existing_supervised_lease":True,"automatically_allocates":False,"docs":"references/adaptive-workspace.md","ue5_docs":"references/unreal.md#ue5-分阶段执行"},
+        "owner_workspace_tools":{"entry":["python3","scripts/studio.py","campaign","--state","<private-campaign>"],"commands":["workspace-stage","workspace-blender","workspace-ue5","workspace-benchmark"],"requires_existing_supervised_lease":True,"automatically_allocates":False,"docs":"references/adaptive-workspace.md","ue5_docs":"references/unreal.md#ue5-分阶段执行"},
         "offline_tools":[{"name":n,"help":d,"output_format_on_success":fmt,"cloud_compute_units":0} for n,(_,d,fmt) in TOOLS.items()]}
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)

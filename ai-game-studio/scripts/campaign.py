@@ -1159,13 +1159,20 @@ def main(*, meter=None):
         args.account = args.global_account
     os.umask(0o077)
     args.state = private_state_path(args.state)
+    if args.action in ("workspace-plan", "workspace-start"):
+        workspace_cli.gpu_schedule.choose(args, workspace_cli.estimate)
     if args.action in workspace_cli.DIRECT_ACTIONS:
         reply = workspace_cli.route(args)
+        if hasattr(args, "selection"):
+            reply["selection"] = args.selection
         print(json.dumps(reply))
         return
     if args.action == "workspace-start":
         if args.background:
-            print(json.dumps(workspace_cli.start_background(args)))
+            reply = workspace_cli.start_background(args)
+            if hasattr(args, "selection"):
+                reply["selection"] = args.selection
+            print(json.dumps(reply))
             return
         args.action = "retry-blocked" if args.retry_blocked else "run"
         args.recipe = "workspace"

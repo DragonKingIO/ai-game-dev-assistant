@@ -44,6 +44,21 @@ All five films used custom scene and camera scripts in staged cloud workspace jo
 
 [Watch the earlier 24-second local demo](examples/lingxiao/lingxiao.mp4) and [try its pagoda GLB](examples/lingxiao/pagoda.glb) to reproduce the Blender conversion and three sound effects. This sample is separate from the cloud films above.
 
+## Choose a cloud GPU with a real racing shot
+
+> Benchmark the front wheel close-up in 4K. Keep the quality and motion blur. Use my authorized account and pick the fastest measured GPU with enough memory and time.
+
+[Pre-render benchmarking](ai-game-studio/references/compute.md#cycles-渲染前测速与自动选卡) runs Blender Cycles inside an existing supervised Colab workspace. `workspace-benchmark` returns frames and timings. `workspace-plan --hardware auto` compares matching inputs and settings from the last seven days. `workspace-start` can request one card using the same ranking. T4, L4, A100, G4 and H100 can be requested. The last three are experimental. Failed allocations have no speed rank.
+
+**Rainline frame times in seconds** · 3840 × 2160, Cycles OptiX, 8 samples.
+
+| GPU | 541 | 542 | 543 | Median |
+| :-- | --: | --: | --: | --: |
+| L4 original log | 13.924 | 13.747 | 13.725 | 13.747 |
+| T4 | 48.362 | 47.317 | 48.900 | 48.362 |
+
+The original L4 run and the new sample used the same scene scripts in separate sessions. Each session simulated its own spray, so individual droplets may differ. Timing includes frame updates and image writes, excluding setup, warm-up and transfer. Historical logs are for context. Only new benchmark archives enter automatic selection.
+
 ## Edit a 3D game prop with a prompt
 
 > “Change the mint radio to coral. Reduce the grille from 13 bars to 9. Keep the knobs separate and export a new GLB.”

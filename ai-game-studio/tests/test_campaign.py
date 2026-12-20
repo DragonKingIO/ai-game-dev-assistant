@@ -187,7 +187,8 @@ class CampaignCLITest(unittest.TestCase):
         self.state = root / "ledger"
         self.script = root / "campaign.py"
         scripts = Path(__file__).resolve().parents[1] / "scripts"
-        for name in ("campaign.py", "compute.py", "multi_meter.py", "workspace_cli.py"):
+        for name in ("campaign.py", "compute.py", "multi_meter.py", "workspace_cli.py",
+                     "gpu_schedule.py", "gpu_preflight.py", "cycles_probe.py"):
             shutil.copyfile(scripts / name, root / name)
         provider = root / "local-meter"
         provider.write_text(

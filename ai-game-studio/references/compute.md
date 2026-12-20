@@ -2,9 +2,30 @@
 
 入口为 `python3 scripts/compute.py run`。必填参数为 `--script FILE`、`--hardware cpu|L4|T4`、`--budget-cu CU`、`--timeout SECONDS` 和 `--output FILE`。预算与超时都必须是有限正数。脚本从环境变量 `STUDIO_INPUT`（省略 `--input FILE` 时为空）读取输入，并向 `STUDIO_OUTPUT` 写入结果。下载经过 SHA-256 校验和最后一次预算检查后才替换目标文件。
 
+## Cycles 渲染前测速与自动选卡
+
+收到长片或提速需求，先查现有工作区、已有测速包和可用时段。只用本人可核实来源的测速包。没有有效记录时，在用户授权的账号和费用内，按规格逐台实测。优先试同工程、同画质已有最好记录的规格。例如《雨战》4K 前轮镜头，L4 原片日志的三帧中位数为 13.747 秒，本轮 T4 复测为 48.362 秒。此工程先试 L4，库存不足时用已测的可用卡。历史日志只指导首选测速顺序。只测能完成部署、取件及释放的配置。某卡申请失败不等于渲染慢。禁止并发抢占、盲目重试、换账号绕过限制。原会话释放并对账后才能申请下一台。
+
+在原工作区准备匹配版本的 bpy、Pillow 和已打包依赖的 .blend。用 `workspace-stage` 或可信恢复流程把文件放进对应工作目录。选同一组 3–12 帧，覆盖复杂镜头，首帧单列。以下路径和参数由 AI 依据已有账号、私有账本和实际素材填写。
+
+```sh
+studio_owner() { python3 -B scripts/studio.py campaign --state "$STATE" "$@"; }
+studio_owner workspace-benchmark --id "$ID" --scene race.blend \
+  --frames 1350 1379 1404 --size 960 540 --samples 8 --backend OPTIX --output "$REPORT"
+```
+
+测速只使用当前受监督、正常计量的单卡 GPU 工作区。默认 OptiX，可改 CUDA。脚本场景可把 `--scene` 换成 `--driver scene.py`，由可信云端脚本提供 `prepare_frame(index)`，每个额外依赖用一次 `--input 文件名`。所有路径限工作区内的文件名。固定随机种子和生成资产，列全外部输入。包内含 JPEG 原帧与 report.json，合计不超过 32 MiB。先验画面。测速完毕不会替你关机，按约定复用原实例或取件后执行 `workspace-stop --id "$ID"` 并确认结算。
+
+```sh
+studio_owner workspace-plan --account "$ACCOUNT" --hardware auto \
+  --benchmarks "$REPORT_A" "$REPORT_B" --minutes 5 --batch-cap-cu 5
+```
+
+计划只读。拿同一组参数调用 `workspace-start --confirm-start --background` 才申请选中的一台。按需加 `--min-memory-mib`（总显存）或 `--exclude-gpu G4`（可重复）。仅比较 7 天内同输入摘要、帧号、分辨率、采样、后端及 Blender 版本的记录。每种卡取最新一份，排除时长或显存不足者。按首帧后每帧用时的中位数从低到高排序，包含逐帧场景更新和写图，同速优先首帧快的。一次只选一张。旧记录、破损包、混用场景会阻止自动启动。只有一种有效卡时只能作为基线。没有结果就报告缺口。预览速度仅供筛选，长片按目标分辨率复核，分批保存并留足回传时间。
+
 ## 启动确认与工作会话
 
-所有者可用 `workspace-plan` 和 `workspace-start` 显式指定 `--hardware A100`（实验性）。费率规划下限为 15 CU/小时，实际速率更高时按实测值缩短时段。单次 5 CU 最多可计划 18 个整分钟，另预留 75 秒释放。固定任务配方和 MCP 的硬件范围不变。申请成功后还要核实实际 GPU 和剩余时间。遇到 HTTP 503 时按原 ID 执行 `workspace-stop`，依照回执等待结算，用 `status --account` 核实余额、活动实例与费率。未确认释放前不要再次申请。
+所有者可用 `workspace-plan` 和 `workspace-start` 指定 T4、L4、A100、G4、H100。后三种属实验性规格，分别按至少 15、20、36 CU/小时规划。5 CU 单次上限扣除 75 秒释放预留后，分别最多计划 18、13、7 个整分钟，包含申请和部署。实际速率更高时会缩短时段。固定配方和 MCP 的范围不变。分配失败时按原 ID 执行 `workspace-stop`，用 `status --account` 确认余额、活动实例与费率。未确认释放前不要再次申请。
 
 申请前核对账号、硬件、任务上限、最长时段和释放条件。已有持续授权覆盖本次任务时可直接运行。留机使用以下所有者 CLI。一次性任务使用完工即释放的固定配方。留机没有技能侧的空闲倒计时，子任务结束后也继续保留。空闲期间照常计量 CU。时段从分配前开始，含环境准备与使用时间，另计 75 秒释放余量。要中途休息半小时，请在启动前把准备、实际工作和休息时间都纳入计划。
 
@@ -119,7 +140,7 @@ python3 -B scripts/studio.py campaign --state "$STATE" run --recipe t4-triposr -
 
 官方 CLI 0.8.0 的 `colab new --help` 列出 T4、L4、G4、H100、A100；框架可以用 `colab new -s NAME --gpu G4` 或 `--gpu A100` 指定规格。该命令会申请资源。列入帮助只证明参数受支持，库存、账号权限和价格均需另行确认。[官方会话命令](https://github.com/googlecolab/google-colab-cli/blob/main/docs/01_session_management.md)
 
-`colab usage` 提供账户级余额、当前 CU/h 及活动分配数；官方 CLI 将余额与费率显示到小数点后两位。此接口没有分配前的指定卡报价。当前版本未核实 G4/A100 单价或服务端强制 CU 封顶，因此新卡冷启动关闭；已有 T4/L4 作业的规划费率不用于新卡。预算、超时及 watchdog 无法把任意未知单价变为已知上界。[官方计费显示实现](https://github.com/googlecolab/google-colab-cli/blob/main/src/colab_cli/consumption.py)
+`colab usage` 提供账户级余额、当前 CU/h 及活动分配数。规划费率仅用于预留，无法提前确定指定卡的实际单价，也无法承诺服务端硬性封顶。若任务要求服务端硬封顶，停止申请。[官方计费显示实现](https://github.com/googlecolab/google-colab-cli/blob/main/src/colab_cli/consumption.py)
 
 **运行条件。** 主控已有明确授权、在原有成本控制及释放安排下运行的命名会话，且同一账号只运行这一台。须在该会话已批准的剩余时间内安排取证；脚本不负责延长租期或停止会话。主控选择规格、最低 CUDA compute capability（major.minor）、最低可见总显存（MiB）、允许的账号费率与取证窗口 CU。原 CLI 会话索引需包含所选名字。探针在临时目录使用索引副本。空闲、无费率、费率超限、活动数或会话身份不符都会拒绝。窗口估算使用显示费率加 0.005 CU/h、显示余额减 0.005 CU；取证前后重复读数。这是基于当前费率的 45 秒窗口检查，不能保证服务端最终扣费；要求硬性扣费封顶的任务应继续阻断。
 

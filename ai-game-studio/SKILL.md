@@ -41,6 +41,7 @@ AI Game Studio 是一份独立、可迁移的 Agent Skill。客户端只需读�
 | 制作游戏交互音效、音乐循环，或试听后选更合适的生成方式 | `sound-effects`、`music` 用 `game-audio` CLI。用户选择后可用 ego-browser 操作 Google Flow Music。 | [游戏音效、配乐与可选的 Flow Music 流程](references/game-audio.md) |
 | 构建或测试游戏 | `godot-web`、`godot-linux`、`h5-webgl`、`cocos-web`、`laya-web`、`laya-wechat`、`wechat-build`、`taptap-build`。UE5 按 `ue5-restore`、`ue5-render`、`ue5-compile`、`ue5-package` 查询 | [引擎能力与环境](references/capabilities.md) · [Godot Vulkan](README.md#云端-godot-vulkan-验收) · [平台构建](references/platform-production.md) · [UE5](references/unreal.md) |
 | 检查算力、选账号、恢复项目或更换资源库 | `balance`、`estimate`、`drive-restore`，所有者 CLI `account-list` 及 `profiles copy-snapshot` | [算力账号](references/account-budget.md) · [资源库切换](references/unattended-storage.md#资源库切换) |
+| 长片、Cycles 渲染提速、比较 H100 / G4 / A100 / L4 / T4 | 所有者 CLI `workspace-benchmark`、`workspace-plan --hardware auto` | [渲染前测速与自动选卡](references/compute.md#cycles-渲染前测速与自动选卡) |
 | 连续使用一台云实例，中途离席后继续，或手动关机 | 所有者 CLI `workspace-plan`、`workspace-start`、`workspace-status`、`workspace-stop` | [启动确认与工作会话](references/compute.md#启动确认与工作会话) |
 
 ## 执行与交接

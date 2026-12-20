@@ -264,7 +264,9 @@ class Bridge(unittest.TestCase):
 
     def test_gpu_one_bounded_request_does_not_extend_polling(self):
         with patch.object(bridge.subprocess,"run") as run:
-            for args, deadline, inner in ((["new","-s",self.name,"--gpu","A100"],90,65),
+            for args, deadline, inner in ((["new","-s",self.name,"--gpu","H100"],145,125),
+                                          (["new","-s",self.name,"--gpu","G4"],105,95),
+                                          (["new","-s",self.name,"--gpu","A100"],90,65),
                                           (["new","-s",self.name,"--gpu","A100"],30,20),
                                           (["new","-s",self.name,"--gpu","L4"],90,65),
                                           (["new","-s",self.name,"--gpu","T4"],90,65),
@@ -293,13 +295,13 @@ class Bridge(unittest.TestCase):
 
     def test_argv(self):
         prefix=["-s",self.name]
-        for cmd,tail in [("new",[]),("new",["--gpu","L4"]),("new",["--gpu","A100"]),("stop",[]),
+        for cmd,tail in [("new",[]),("new",["--gpu","L4"]),("new",["--gpu","A100"]),("new",["--gpu","G4"]),("new",["--gpu","H100"]),("stop",[]),
                          ("drivemount",["/content/drive"]),("exec",["--timeout","10"]),
                          ("upload",["/tmp/i","/content/"+self.name+"/input.zip"]),
                          ("download",["/content/"+self.name+"/output.zip","/tmp/o"])]:
             bridge.check_args(self.name,[cmd,*prefix,*tail])
         for args in [["login"],["whoami"],["stop","-s","another"],["usage","--auth=adc"],
-                     ["new",*prefix,"--gpu","A100","--high-mem"],["new",*prefix,"--high-mem"],["exec",*prefix,"--timeout","nan"]]:
+                     ["new",*prefix,"--gpu","A100","--high-mem"],["new",*prefix,"--gpu","H100","--extra"],["new",*prefix,"--gpu","UNKNOWN"],["new",*prefix,"--high-mem"],["exec",*prefix,"--timeout","nan"]]:
             with self.assertRaises(ValueError):bridge.check_args(self.name,args)
 
 if __name__ == "__main__": unittest.main()

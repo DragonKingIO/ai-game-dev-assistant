@@ -31,6 +31,16 @@ class WorkspaceRecovery(unittest.TestCase):
         with self.assertRaises(compute.Failure):
             compute.estimate_workspace_seconds("A100", Decimal("5"), 19)
 
+    def test_premium_workspace_plan_and_recovery_agree(self):
+        for hardware, minutes in (("H100",7),("G4",13)):
+            self.assertNotIn(hardware, compute.FLOOR)
+            quote = workspace_cli.estimate(hardware,Decimal("5"),minutes)
+            self.assertTrue(quote["fits"])
+            self.assertEqual(quote["seconds"], compute.estimate_workspace_seconds(hardware,Decimal("5"),minutes))
+            self.assertFalse(workspace_cli.estimate(hardware,Decimal("5"),minutes+1)["fits"])
+            with self.assertRaises(compute.Failure):
+                compute.estimate_workspace_seconds(hardware,Decimal("5"),minutes+1)
+
     def test_cpu_provider_enum_preserves_exact_lease_matching(self):
         with TemporaryDirectory() as tmp:
             state = Path(tmp)
