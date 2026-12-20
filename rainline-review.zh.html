@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>榛名雨战 · 镜头返修对照 · AI Game Dev Assistant</title>
+<meta name="description" content="在同一时刻对比尾雾和轮胎。用 30 个画面检查 10 个镜头的衔接。">
+<link rel="stylesheet" href="style.css">
+<style>
+video{aspect-ratio:1920/608}
+figure{margin:20px 0 34px}figure img{width:100%;display:block;border-radius:6px}
+figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+h2{font-weight:500;margin:38px 0 8px;font-size:clamp(1.1rem,3vw,1.55rem)}p{max-width:78ch}
+strong,summary,.links a{color:var(--gold)}summary{cursor:pointer;padding:12px 0}
+.links{display:flex;flex-wrap:wrap;gap:1em;margin-top:14px;font-size:14px}footer{margin-top:24px;border-top:1px solid #34363b}
+</style>
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/README.zh-CN.md"><b>AI Game Dev Assistant</b></a><a href="rainline-review.html">English</a></header>
+<h1>榛名雨战 · 镜头返修对照</h1>
+<p>“帮我把雨战拍得更真实，保留原片。” 先看观众最容易注意到的两个细节。</p>
+<h2>01　冲线时，还能看见后车吗？</h2>
+<video controls playsinline muted loop preload="metadata" aria-label="在同一时刻对比尾雾和轮胎。用 30 个画面检查 10 个镜头的衔接。" src="rainline-compare.mp4"></video>
+<p><strong>左为原片，右为返修预览。</strong> 56.667–58.667 秒，48 帧原速无声循环。左侧从已发布的 1080p 版缩小，右侧由 T4 重新渲染。用来观察运动与遮挡，下面的同设置静帧用于比较画质。</p>
+<div class="links"><a href="rainline-compare.mp4">打开对照 MP4 ↗</a><a href="rainline.zh.html">看原版 60 秒正片 ↗</a></div>
+<figure><a href="rainline-wake.jpg"><img alt="三组赛车尾雾修改前后的同帧画面" src="rainline-wake.jpg"></a>
+<figcaption>A 为原设定，C 按距离和高度衰减远端雾幕。第一次修改让雾几乎消失，第二次保留近地水雾和尾灯。轮胎排水缓存保持一致。</figcaption></figure>
+<h2>02　切到前轮时，为什么像停了一帧？</h2>
+<p>原片在镜头首尾把快门时间设为零。直接开快门会产生拖影。最终只用本镜头内部的运动估算边界速度，让车轮转动，同时保留前翼轮廓。</p>
+<figure><a href="rainline-wheel.jpg"><img loading="lazy" alt="第 486 与 617 帧轮胎对照" src="rainline-wheel.jpg"></a>
+<figcaption>第 486、617 帧。两组对照图均在同一台 Colab T4 使用 Blender 5.3.1 Cycles OptiX 渲染，每格 960 × 540，最多 8 采样。</figcaption></figure>
+<details><summary>查看原片 10 个镜头、9 个切点的 30 帧审片表</summary>
+<p>每行一个镜头，按首帧、中间帧和末帧排列。上一行末帧与下一行首帧组成一个切点。</p>
+<a href="rainline-shots.jpg"><img style="width:100%" loading="lazy" src="rainline-shots.jpg" alt="审片表"></a></details>
+<p>本次只验证选定镜头。4K 母版和配乐保持原样。</p>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/ai-game-studio/references/quality.md">创作与审片流程 ↗</a><a href="skill.zip">下载 Skill ↓</a></footer>
+</main>
+</html>

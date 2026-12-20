@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainline · Revising the shot · AI Game Dev Assistant</title>
+<meta name="description" content="Compare the tyre and the spray at matching frames. Inspect 10 shots in 30 stills.">
+<link rel="stylesheet" href="style.css">
+<style>
+video{aspect-ratio:1920/608}
+figure{margin:20px 0 34px}figure img{width:100%;display:block;border-radius:6px}
+figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+h2{font-weight:500;margin:38px 0 8px;font-size:clamp(1.1rem,3vw,1.55rem)}p{max-width:78ch}
+strong,summary,.links a{color:var(--gold)}summary{cursor:pointer;padding:12px 0}
+.links{display:flex;flex-wrap:wrap;gap:1em;margin-top:14px;font-size:14px}footer{margin-top:24px;border-top:1px solid #34363b}
+</style>
+<main>
+<header><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/README.md"><b>AI Game Dev Assistant</b></a><a href="rainline-review.zh.html">中文</a></header>
+<h1>Rainline · Revising the shot</h1>
+<p>“Make the wet race feel more real. Keep the original.” Start with two details the audience can see.</p>
+<h2>01　Can you still see the chasing cars?</h2>
+<video controls playsinline muted loop preload="metadata" aria-label="Compare the tyre and the spray at matching frames. Inspect 10 shots in 30 stills." src="rainline-compare.mp4"></video>
+<p><strong>Original on the left, revision on the right.</strong> A silent 48-frame loop at 24 fps, 56.667–58.667 s. Compare movement and visibility here. The left uses the published HD cut downscaled. The right is a fresh T4 preview. Use the matched stills below for image quality.</p>
+<div class="links"><a href="rainline-compare.mp4">Open comparison MP4 ↗</a><a href="rainline.html">Watch the original 60 s film ↗</a></div>
+<figure><a href="rainline-wake.jpg"><img alt="Three matched views of the spray before and after revision" src="rainline-wake.jpg"></a>
+<figcaption>A uses the original settings. C varies mist density with distance and height. The first revision lost too much spray. The second keeps low mist and visible rear lights. Both use the same tyre spray cache.</figcaption></figure>
+<h2>02　Why does the wheel look frozen at the cut?</h2>
+<p>The shot used zero shutter time at its boundaries. Simply opening the shutter produced streaks. The revised take extends motion from within the shot, preserving the wing outline while the tyre spins.</p>
+<figure><a href="rainline-wheel.jpg"><img loading="lazy" alt="Wheel comparison at frames 486 and 617" src="rainline-wheel.jpg"></a>
+<figcaption>Frames 486 and 617. Both comparison sheets use the same Colab T4 and Blender 5.3.1 Cycles OptiX. Each view is 960 × 540, up to 8 samples.</figcaption></figure>
+<details><summary>Inspect 30 original frames across 10 shots and 9 cuts</summary>
+<p>Each row shows a shot’s first, middle and last frames. Compare the end of one row with the start of the next.</p>
+<a href="rainline-shots.jpg"><img style="width:100%" loading="lazy" src="rainline-shots.jpg" alt="Shot sheet"></a></details>
+<p>This study covers selected shots. The 4K master and soundtrack remain unchanged.</p>
+<footer><a href="https://github.com/DragonKingIO/ai-game-dev-assistant/blob/main/ai-game-studio/references/quality.md">Review workflow ↗</a><a href="skill.zip">Download Skill ↓</a></footer>
+</main>
+</html>
